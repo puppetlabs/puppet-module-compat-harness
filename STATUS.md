@@ -3,7 +3,7 @@
 > Auto-generated from `status/ledger.json` by `scripts/render_status_dashboard.py`.
 > Do not edit by hand — changes will be overwritten on the next run.
 
-**Generated:** 2026-11-30 03:20 UTC  
+**Generated:** 2026-12-01 02:18 UTC  
 **Staleness threshold:** 30 days
 
 ## Summary
