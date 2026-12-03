@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:39:41Z",
+  "generated_at": "2026-12-03T02:48:06Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -3422,7 +3422,7 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-02T02:19:09Z"
+            "tested_at": "2026-12-03T02:19:47Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3432,15 +3432,15 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "73bb2af",
-            "last_run_id": "46793982385",
-            "tested_at": "2026-12-02T02:19:03Z"
+            "last_harness_sha": "aae0b7b",
+            "last_run_id": "47018706654",
+            "tested_at": "2026-12-03T02:19:45Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-21T12:49:49Z",
             "8.22.0": "2026-10-28T02:16:04Z",
             "8.22.2": "2026-11-19T02:32:52Z",
-            "8.22.3": "2026-12-02T02:19:09Z"
+            "8.22.3": "2026-12-03T02:19:47Z"
           }
         },
         "9": {
