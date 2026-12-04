@@ -3,7 +3,7 @@
 > Auto-generated from `status/ledger.json` by `scripts/render_status_dashboard.py`.
 > Do not edit by hand — changes will be overwritten on the next run.
 
-**Generated:** 2026-12-03 03:42 UTC  
+**Generated:** 2026-12-04 02:30 UTC  
 **Staleness threshold:** 30 days
 
 ## Summary
@@ -67,8 +67,8 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | Module | 8: Unit | 8: Acceptance | 8: Versions | 9: Unit | 9: Acceptance | 9: Versions | Last Tested |
 |---|---|---|---|---|---|---|---|
 | [puppet-alternatives](https://github.com/voxpupuli/puppet-alternatives) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
-| [puppet-archive](https://github.com/voxpupuli/puppet-archive) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
-| [puppet-augeas](https://github.com/voxpupuli/puppet-augeas) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
+| [puppet-archive](https://github.com/voxpupuli/puppet-archive) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-04 |
+| [puppet-augeas](https://github.com/voxpupuli/puppet-augeas) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-04 |
 | [puppet-augeasproviders_core](https://github.com/voxpupuli/puppet-augeasproviders_core) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
 | [puppet-augeasproviders_grub](https://github.com/voxpupuli/puppet-augeasproviders_grub) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-11-22 |
 | [puppet-augeasproviders_pam](https://github.com/voxpupuli/puppet-augeasproviders_pam) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
@@ -115,12 +115,12 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | [puppet-prometheus_reporter](https://github.com/voxpupuli/puppet-prometheus_reporter) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
 | [puppet-python](https://github.com/voxpupuli/puppet-python) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
 | [puppet-r10k](https://github.com/voxpupuli/puppet-r10k) | ✅ | el9-systemd:✅ | 8.20.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
-| [puppet-redis](https://github.com/voxpupuli/puppet-redis) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
+| [puppet-redis](https://github.com/voxpupuli/puppet-redis) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-04 |
 | [puppet-rsyslog](https://github.com/voxpupuli/puppet-rsyslog) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-11-22 |
 | [puppet-selinux](https://github.com/voxpupuli/puppet-selinux) | ✅ | el9-gcp:✅ | 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-gcp:✅ | 9.1.0, 9.1.3, 9.1.4 | 2026-11-23 |
 | [puppet-snmp](https://github.com/voxpupuli/puppet-snmp) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
 | [puppet-squid](https://github.com/voxpupuli/puppet-squid) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |
-| [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-29 |
+| [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-04 |
 | [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-27 |
 | [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-03 |
 | [puppet-telegraf](https://github.com/voxpupuli/puppet-telegraf) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-11-22 |

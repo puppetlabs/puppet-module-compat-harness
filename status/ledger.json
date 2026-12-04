@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:42:14Z",
+  "generated_at": "2026-12-04T02:30:57Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -78,7 +78,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-04T02:15:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -88,16 +88,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "af8722e",
+            "last_run_id": "47250090714",
+            "tested_at": "2026-12-04T02:15:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
             "8.21.0": "2026-09-10T02:21:14Z",
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:11Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-12-04T02:15:45Z"
           }
         },
         "9": {
@@ -143,7 +143,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:14Z"
+            "tested_at": "2026-12-04T02:15:54Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -153,16 +153,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:09Z"
+            "last_harness_sha": "af8722e",
+            "last_run_id": "47250090714",
+            "tested_at": "2026-12-04T02:15:58Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:54Z",
             "8.21.0": "2026-09-10T02:21:20Z",
             "8.22.0": "2026-10-31T02:13:34Z",
             "8.22.2": "2026-11-19T02:14:21Z",
-            "8.22.3": "2026-11-22T02:14:14Z"
+            "8.22.3": "2026-12-04T02:15:58Z"
           }
         },
         "9": {
@@ -3007,7 +3007,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:16Z"
+            "tested_at": "2026-12-04T02:15:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3017,16 +3017,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:13Z"
+            "last_harness_sha": "af8722e",
+            "last_run_id": "47250090714",
+            "tested_at": "2026-12-04T02:15:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
             "8.21.0": "2026-09-16T02:21:12Z",
             "8.22.0": "2026-10-30T02:16:23Z",
             "8.22.2": "2026-11-19T02:14:13Z",
-            "8.22.3": "2026-11-22T02:14:16Z"
+            "8.22.3": "2026-12-04T02:15:55Z"
           }
         },
         "9": {
@@ -3309,16 +3309,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "c8208ee",
-            "last_run_id": "46214795113",
-            "tested_at": "2026-11-29T02:14:17Z"
+            "last_harness_sha": "af8722e",
+            "last_run_id": "47250090714",
+            "tested_at": "2026-12-04T02:15:42Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-10T02:21:11Z",
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-29T02:14:17Z"
+            "8.22.3": "2026-12-04T02:15:42Z"
           }
         },
         "9": {
