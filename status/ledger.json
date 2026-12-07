@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T03:18:47Z",
+  "generated_at": "2026-12-07T02:23:24Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -1480,7 +1480,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:04Z"
+            "tested_at": "2026-12-07T02:14:40Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1490,16 +1490,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "6d6d350",
+            "last_run_id": "47734187595",
+            "tested_at": "2026-12-07T02:14:43Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:09Z",
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-12-07T02:14:43Z"
           }
         },
         "9": {
