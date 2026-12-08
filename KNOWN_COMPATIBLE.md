@@ -43,7 +43,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-filemapper](https://github.com/voxpupuli/puppet-filemapper) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4 |
 | [puppet-firewalld](https://github.com/voxpupuli/puppet-firewalld) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4 |
 | [puppet-format](https://github.com/voxpupuli/puppet-format) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4 |
-| [puppet-gitlab](https://github.com/voxpupuli/puppet-gitlab) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ❌ |
+| [puppet-gitlab](https://github.com/voxpupuli/puppet-gitlab) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.1.4 |
 | [puppet-gitlab_ci_runner](https://github.com/voxpupuli/puppet-gitlab_ci_runner) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4 |
 | [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4 |
 | [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4 |
