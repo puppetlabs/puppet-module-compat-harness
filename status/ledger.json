@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:20:30Z",
+  "generated_at": "2026-12-09T02:26:23Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -1364,7 +1364,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-08T02:14:18Z"
+            "tested_at": "2026-12-09T02:13:24Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1374,16 +1374,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "0714854",
-            "last_run_id": "47969053748",
-            "tested_at": "2026-12-08T02:14:18Z"
+            "last_harness_sha": "f1b2f99",
+            "last_run_id": "48211181081",
+            "tested_at": "2026-12-09T02:13:20Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-19T02:20:36Z",
             "8.22.0": "2026-10-31T02:13:19Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-12-08T02:14:18Z"
+            "8.22.3": "2026-12-09T02:13:24Z"
           }
         },
         "9": {
@@ -1480,7 +1480,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-08T02:14:19Z"
+            "tested_at": "2026-12-09T02:13:21Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1490,16 +1490,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "0714854",
-            "last_run_id": "47969053748",
-            "tested_at": "2026-12-08T02:14:19Z"
+            "last_harness_sha": "f1b2f99",
+            "last_run_id": "48211181081",
+            "tested_at": "2026-12-09T02:13:21Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:09Z",
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-12-08T02:14:19Z"
+            "8.22.3": "2026-12-09T02:13:21Z"
           }
         },
         "9": {
@@ -1723,7 +1723,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-08T02:14:16Z"
+            "tested_at": "2026-12-09T02:13:23Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1733,16 +1733,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "0714854",
-            "last_run_id": "47969053748",
-            "tested_at": "2026-12-08T02:14:17Z"
+            "last_harness_sha": "f1b2f99",
+            "last_run_id": "48211181081",
+            "tested_at": "2026-12-09T02:13:23Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-31T02:13:29Z",
             "8.22.2": "2026-11-19T02:14:13Z",
-            "8.22.3": "2026-12-08T02:14:17Z"
+            "8.22.3": "2026-12-09T02:13:23Z"
           }
         },
         "9": {
@@ -2764,7 +2764,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-08T02:14:18Z"
+            "tested_at": "2026-12-09T02:13:21Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2774,16 +2774,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "0714854",
-            "last_run_id": "47969053748",
-            "tested_at": "2026-12-08T02:14:19Z"
+            "last_harness_sha": "f1b2f99",
+            "last_run_id": "48211181081",
+            "tested_at": "2026-12-09T02:13:20Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-06T02:59:58Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-12-08T02:14:19Z"
+            "8.22.3": "2026-12-09T02:13:21Z"
           }
         },
         "9": {
