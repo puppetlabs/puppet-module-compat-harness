@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:35:02Z",
+  "generated_at": "2026-12-10T16:42:07Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -13,26 +13,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:00Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
             "8.21.0": "2026-09-10T02:21:14Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:04Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -79,26 +80,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-05T02:14:07Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "d88c34f",
-            "last_run_id": "47466193316",
-            "tested_at": "2026-12-05T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
             "8.21.0": "2026-09-10T02:21:14Z",
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:11Z",
-            "8.22.3": "2026-12-05T02:14:07Z"
+            "8.22.3": "2026-12-05T02:14:07Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -145,26 +147,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-05T02:14:14Z"
+            "tested_at": "2026-12-10T15:36:52Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "d88c34f",
-            "last_run_id": "47466193316",
-            "tested_at": "2026-12-05T02:14:26Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:56Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:54Z",
             "8.21.0": "2026-09-10T02:21:20Z",
             "8.22.0": "2026-10-31T02:13:34Z",
             "8.22.2": "2026-11-19T02:14:21Z",
-            "8.22.3": "2026-12-05T02:14:26Z"
+            "8.22.3": "2026-12-05T02:14:26Z",
+            "8.22.4": "2026-12-10T15:36:56Z"
           }
         },
         "9": {
@@ -210,20 +213,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:12Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:59Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:53Z",
             "8.21.0": "2026-09-10T02:21:30Z",
             "8.22.0": "2026-11-03T02:14:08Z",
             "8.22.2": "2026-11-19T02:14:14Z",
-            "8.22.3": "2026-11-22T02:14:12Z"
+            "8.22.3": "2026-11-22T02:14:12Z",
+            "8.22.4": "2026-12-10T15:36:59Z"
           }
         },
         "9": {
@@ -263,13 +267,13 @@
           "dependency_status": "none",
           "documentation_status": "warning",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:12Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:56Z"
           },
           "validated_versions": {}
         },
@@ -303,20 +307,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:09Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:51Z",
             "8.21.0": "2026-09-10T02:21:26Z",
             "8.22.0": "2026-11-03T02:14:06Z",
             "8.22.2": "2026-11-19T02:14:14Z",
-            "8.22.3": "2026-11-22T02:14:09Z"
+            "8.22.3": "2026-11-22T02:14:09Z",
+            "8.22.4": "2026-12-10T15:36:53Z"
           }
         },
         "9": {
@@ -355,20 +360,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:24Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:55Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:48Z",
             "8.21.0": "2026-09-10T02:21:33Z",
             "8.22.0": "2026-10-31T02:13:27Z",
             "8.22.2": "2026-11-19T02:14:17Z",
-            "8.22.3": "2026-11-22T02:14:24Z"
+            "8.22.3": "2026-11-22T02:14:24Z",
+            "8.22.4": "2026-12-10T15:36:55Z"
           }
         },
         "9": {
@@ -408,26 +414,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:13Z"
+            "tested_at": "2026-12-10T15:36:56Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:10Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:54Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:55Z",
             "8.21.0": "2026-09-10T02:21:28Z",
             "8.22.0": "2026-11-03T02:14:16Z",
             "8.22.2": "2026-11-19T02:14:13Z",
-            "8.22.3": "2026-11-22T02:14:13Z"
+            "8.22.3": "2026-11-22T02:14:13Z",
+            "8.22.4": "2026-12-10T15:36:56Z"
           }
         },
         "9": {
@@ -474,26 +481,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:13Z"
+            "tested_at": "2026-12-10T15:36:56Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:12Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:54Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
             "8.21.0": "2026-09-10T02:21:30Z",
             "8.22.0": "2026-10-18T02:19:36Z",
             "8.22.2": "2026-11-19T02:14:17Z",
-            "8.22.3": "2026-11-22T02:14:13Z"
+            "8.22.3": "2026-11-22T02:14:13Z",
+            "8.22.4": "2026-12-10T15:36:56Z"
           }
         },
         "9": {
@@ -540,26 +548,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
             "8.21.0": "2026-09-17T02:21:30Z",
             "8.22.0": "2026-10-22T11:35:47Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -605,20 +614,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -652,26 +662,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
             "8.21.0": "2026-09-10T02:21:18Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -718,26 +729,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:09Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-20T02:23:44Z",
             "8.21.0": "2026-09-10T02:21:13Z",
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:09Z"
+            "8.22.3": "2026-11-22T02:14:09Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -784,26 +796,27 @@
             "targets": {
               "debian12-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:01Z"
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-13T02:51:37Z",
             "8.21.0": "2026-09-16T02:21:04Z",
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:45Z"
           }
         },
         "9": {
@@ -844,26 +857,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-18T02:20:39Z",
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:04Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -910,26 +924,27 @@
             "targets": {
               "debian12-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:04Z"
+            "tested_at": "2026-12-10T15:36:47Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-31T02:13:24Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:47Z"
           }
         },
         "9": {
@@ -970,26 +985,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:04Z"
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "warning",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:42Z",
             "8.21.0": "2026-09-10T02:21:13Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:51Z"
           }
         },
         "9": {
@@ -1035,20 +1051,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-31T02:13:16Z",
             "8.22.2": "2026-11-19T02:14:03Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -1089,25 +1106,26 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-11-22T02:14:07Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-10T02:21:16Z",
             "8.22.0": "2026-10-18T02:19:33Z",
             "8.22.2": "2026-11-19T02:14:13Z",
-            "8.22.3": "2026-11-22T02:14:07Z"
+            "8.22.3": "2026-11-22T02:14:07Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -1155,24 +1173,25 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-11-23T02:15:23Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "9424ae8",
-            "last_run_id": "45099056133",
-            "tested_at": "2026-11-23T02:15:17Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:43Z"
           },
           "validated_versions": {
             "8.22.0": "2026-10-18T02:19:29Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-23T02:15:23Z"
+            "8.22.3": "2026-11-23T02:15:23Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -1218,26 +1237,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
             "8.21.0": "2026-09-21T12:49:42Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:10Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:51Z"
           }
         },
         "9": {
@@ -1283,20 +1303,21 @@
           "dependency_status": "warning",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:06Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-18T02:20:40Z",
             "8.22.0": "2026-10-18T02:19:22Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:06Z"
+            "8.22.3": "2026-11-22T02:14:06Z",
+            "8.22.4": "2026-12-10T15:36:45Z"
           }
         },
         "9": {
@@ -1329,20 +1350,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-18T02:19:22Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:01Z"
+            "8.22.3": "2026-11-22T02:14:01Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -1382,26 +1404,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-10T02:18:08Z"
+            "tested_at": "2026-12-10T15:36:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "dd9f124",
-            "last_run_id": "48455250242",
-            "tested_at": "2026-12-10T02:18:11Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-19T02:20:36Z",
             "8.22.0": "2026-10-31T02:13:19Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-12-10T02:18:11Z"
+            "8.22.3": "2026-12-10T02:18:11Z",
+            "8.22.4": "2026-12-10T15:36:50Z"
           }
         },
         "9": {
@@ -1447,20 +1470,21 @@
           "dependency_status": "none",
           "documentation_status": "warning",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-15T02:21:07Z",
             "8.21.0": "2026-09-10T02:21:08Z",
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -1500,26 +1524,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-09T02:13:21Z"
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "f1b2f99",
-            "last_run_id": "48211181081",
-            "tested_at": "2026-12-09T02:13:21Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:09Z",
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-12-09T02:13:21Z"
+            "8.22.3": "2026-12-09T02:13:21Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -1563,26 +1588,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:06Z"
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:17Z",
             "8.22.0": "2026-10-21T02:21:29Z",
             "8.22.2": "2026-11-19T02:14:03Z",
-            "8.22.3": "2026-11-22T02:14:06Z"
+            "8.22.3": "2026-11-22T02:14:06Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -1629,26 +1655,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:44Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-09T02:40:53Z",
             "8.21.0": "2026-09-10T02:21:13Z",
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:02Z"
+            "8.22.3": "2026-11-22T02:14:02Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -1694,20 +1721,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-21T12:49:41Z",
             "8.22.0": "2026-10-30T02:16:18Z",
             "8.22.2": "2026-11-19T02:14:03Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -1747,26 +1775,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-09T02:13:23Z"
+            "tested_at": "2026-12-10T15:36:53Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "f1b2f99",
-            "last_run_id": "48211181081",
-            "tested_at": "2026-12-09T02:13:23Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-31T02:13:29Z",
             "8.22.2": "2026-11-19T02:14:13Z",
-            "8.22.3": "2026-12-09T02:13:23Z"
+            "8.22.3": "2026-12-09T02:13:23Z",
+            "8.22.4": "2026-12-10T15:36:53Z"
           }
         },
         "9": {
@@ -1813,23 +1842,24 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-10T15:36:44Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.22.2": "2026-11-19T02:14:07Z",
-            "8.22.3": "2026-11-22T02:14:02Z"
+            "8.22.3": "2026-11-22T02:14:02Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -1874,26 +1904,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-17T02:21:31Z",
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -1940,26 +1971,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:47Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -2005,20 +2037,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:12Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:55Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:47Z",
             "8.21.0": "2026-09-10T02:21:18Z",
             "8.22.0": "2026-11-03T02:14:06Z",
             "8.22.2": "2026-11-19T02:14:11Z",
-            "8.22.3": "2026-11-22T02:14:12Z"
+            "8.22.3": "2026-11-22T02:14:12Z",
+            "8.22.4": "2026-12-10T15:36:55Z"
           }
         },
         "9": {
@@ -2058,26 +2091,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-11-01T02:14:25Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:45Z"
           }
         },
         "9": {
@@ -2124,26 +2158,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:21Z"
+            "tested_at": "2026-12-10T15:37:03Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:15Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:57Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-12T02:50:48Z",
             "8.21.0": "2026-09-10T02:21:26Z",
             "8.22.0": "2026-10-23T02:21:55Z",
             "8.22.2": "2026-11-19T02:14:33Z",
-            "8.22.3": "2026-11-22T02:14:21Z"
+            "8.22.3": "2026-11-22T02:14:21Z",
+            "8.22.4": "2026-12-10T15:37:03Z"
           }
         },
         "9": {
@@ -2190,26 +2225,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:06Z"
+            "tested_at": "2026-12-10T15:36:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:51Z",
             "8.21.0": "2026-09-16T02:21:07Z",
             "8.22.0": "2026-10-30T02:16:32Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:06Z"
+            "8.22.3": "2026-11-22T02:14:06Z",
+            "8.22.4": "2026-12-10T15:36:55Z"
           }
         },
         "9": {
@@ -2256,26 +2292,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:44Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:42Z",
             "8.21.0": "2026-09-21T12:49:42Z",
             "8.22.0": "2026-10-21T02:21:31Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:51Z"
           }
         },
         "9": {
@@ -2322,26 +2359,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
             "8.21.0": "2026-09-10T02:21:09Z",
             "8.22.0": "2026-11-02T02:15:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:50Z"
           }
         },
         "9": {
@@ -2388,26 +2426,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-10T02:21:47Z",
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -2455,23 +2494,24 @@
             "targets": {
               "debian12-gcp": "warning"
             },
-            "tested_at": "2026-11-23T02:15:27Z"
+            "tested_at": "2026-12-10T15:36:56Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "9424ae8",
-            "last_run_id": "45099056133",
-            "tested_at": "2026-11-23T02:15:25Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:55Z"
           },
           "validated_versions": {
             "8.22.2": "2026-11-19T02:14:16Z",
-            "8.22.3": "2026-11-23T02:15:27Z"
+            "8.22.3": "2026-11-23T02:15:27Z",
+            "8.22.4": "2026-12-10T15:36:56Z"
           }
         },
         "9": {
@@ -2512,26 +2552,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:01Z"
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
             "8.21.0": "2026-09-16T02:21:03Z",
             "8.22.0": "2026-10-31T02:13:22Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -2605,26 +2646,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:09Z"
+            "tested_at": "2026-12-10T15:36:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:09Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:58Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:50Z",
             "8.21.0": "2026-09-17T02:21:38Z",
             "8.22.0": "2026-11-03T02:14:10Z",
             "8.22.2": "2026-11-19T02:14:25Z",
-            "8.22.3": "2026-11-22T02:14:09Z"
+            "8.22.3": "2026-11-22T02:14:09Z",
+            "8.22.4": "2026-12-10T15:36:58Z"
           }
         },
         "9": {
@@ -2671,26 +2713,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-29T02:14:23Z"
+            "tested_at": "2026-12-10T15:36:58Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "c8208ee",
-            "last_run_id": "46214795113",
-            "tested_at": "2026-11-29T02:14:26Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
             "8.21.0": "2026-09-10T02:21:19Z",
             "8.22.0": "2026-10-18T02:19:32Z",
             "8.22.2": "2026-11-19T02:14:10Z",
-            "8.22.3": "2026-11-29T02:14:26Z"
+            "8.22.3": "2026-11-29T02:14:26Z",
+            "8.22.4": "2026-12-10T15:36:58Z"
           }
         },
         "9": {
@@ -2737,26 +2780,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:11Z"
+            "tested_at": "2026-12-10T15:36:53Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:09Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:55Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-07T02:59:43Z",
             "8.21.0": "2026-09-17T02:21:52Z",
             "8.22.0": "2026-11-03T02:14:09Z",
             "8.22.2": "2026-11-19T02:14:20Z",
-            "8.22.3": "2026-11-22T02:14:11Z"
+            "8.22.3": "2026-11-22T02:14:11Z",
+            "8.22.4": "2026-12-10T15:36:55Z"
           }
         },
         "9": {
@@ -2803,26 +2847,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-09T02:13:21Z"
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "f1b2f99",
-            "last_run_id": "48211181081",
-            "tested_at": "2026-12-09T02:13:20Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-06T02:59:58Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-12-09T02:13:21Z"
+            "8.22.3": "2026-12-09T02:13:21Z",
+            "8.22.4": "2026-12-10T15:36:51Z"
           }
         },
         "9": {
@@ -2868,20 +2913,21 @@
           "dependency_status": "none",
           "documentation_status": "warning",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
             "8.21.0": "2026-09-10T02:21:10Z",
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:10Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -2921,26 +2967,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-16T02:21:03Z",
             "8.22.0": "2026-10-28T02:16:04Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:51Z"
           }
         },
         "9": {
@@ -2987,25 +3034,26 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "warning",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:35Z",
             "8.22.0": "2026-10-30T02:16:18Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:02Z"
+            "8.22.3": "2026-11-22T02:14:02Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -3052,26 +3100,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-05T02:14:13Z"
+            "tested_at": "2026-12-10T15:36:56Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "d88c34f",
-            "last_run_id": "47466193316",
-            "tested_at": "2026-12-05T02:14:15Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:58Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
             "8.21.0": "2026-09-16T02:21:12Z",
             "8.22.0": "2026-10-30T02:16:23Z",
             "8.22.2": "2026-11-19T02:14:13Z",
-            "8.22.3": "2026-12-05T02:14:15Z"
+            "8.22.3": "2026-12-05T02:14:15Z",
+            "8.22.4": "2026-12-10T15:36:58Z"
           }
         },
         "9": {
@@ -3118,13 +3167,13 @@
           "dependency_status": "none",
           "documentation_status": "warning",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {}
         },
@@ -3160,24 +3209,25 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-11-22T02:15:02Z"
+            "tested_at": "2026-12-10T15:42:35Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:06Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.22.0": "2026-10-31T02:13:21Z",
             "8.22.2": "2026-11-19T02:19:40Z",
-            "8.22.3": "2026-11-22T02:15:02Z"
+            "8.22.3": "2026-11-22T02:15:02Z",
+            "8.22.4": "2026-12-10T15:42:35Z"
           }
         },
         "9": {
@@ -3223,26 +3273,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-31T02:13:27Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -3289,26 +3340,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:11Z"
+            "tested_at": "2026-12-10T15:37:17Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:20Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:37:56Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:52Z",
             "8.21.0": "2026-09-10T02:21:25Z",
             "8.22.0": "2026-11-03T02:14:13Z",
             "8.22.2": "2026-11-19T02:14:15Z",
-            "8.22.3": "2026-11-22T02:14:20Z"
+            "8.22.3": "2026-11-22T02:14:20Z",
+            "8.22.4": "2026-12-10T15:37:56Z"
           }
         },
         "9": {
@@ -3354,20 +3406,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "d88c34f",
-            "last_run_id": "47466193316",
-            "tested_at": "2026-12-05T02:14:06Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-10T02:21:11Z",
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-12-05T02:14:06Z"
+            "8.22.3": "2026-12-05T02:14:06Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -3407,25 +3460,26 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-11-27T02:14:37Z"
+            "tested_at": "2026-12-10T15:46:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "e55c4e3",
-            "last_run_id": "45927077677",
-            "tested_at": "2026-11-27T02:14:30Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:54Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-17T02:21:39Z",
             "8.22.0": "2026-10-18T02:25:05Z",
             "8.22.2": "2026-11-19T02:24:38Z",
-            "8.22.3": "2026-11-27T02:14:37Z"
+            "8.22.3": "2026-11-27T02:14:37Z",
+            "8.22.4": "2026-12-10T15:46:50Z"
           }
         },
         "9": {
@@ -3473,25 +3527,26 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-03T02:19:47Z"
+            "tested_at": "2026-12-10T15:54:33Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "aae0b7b",
-            "last_run_id": "47018706654",
-            "tested_at": "2026-12-03T02:19:45Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:47Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-21T12:49:49Z",
             "8.22.0": "2026-10-28T02:16:04Z",
             "8.22.2": "2026-11-19T02:32:52Z",
-            "8.22.3": "2026-12-03T02:19:47Z"
+            "8.22.3": "2026-12-03T02:19:47Z",
+            "8.22.4": "2026-12-10T15:54:33Z"
           }
         },
         "9": {
@@ -3538,26 +3593,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-10T02:21:11Z",
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:04Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -3604,26 +3660,27 @@
             "targets": {
               "ubuntu24-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:43Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
             "8.21.0": "2026-09-10T02:21:12Z",
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -3670,13 +3727,13 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {}
         },
@@ -3711,13 +3768,13 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {}
         },
@@ -3751,17 +3808,18 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:53Z"
           },
           "validated_versions": {
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:53Z"
           }
         },
         "9": {
@@ -3799,13 +3857,13 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {}
         },
@@ -3840,26 +3898,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:47Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-17T02:21:27Z",
             "8.22.0": "2026-10-22T03:03:13Z",
             "8.22.2": "2026-11-19T02:14:07Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -3905,20 +3964,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:47Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-10T02:21:11Z",
             "8.22.0": "2026-10-22T03:03:14Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:47Z"
           }
         },
         "9": {
@@ -3958,26 +4018,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:45Z",
             "8.21.0": "2026-09-10T02:21:20Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:02Z"
+            "8.22.3": "2026-11-22T02:14:02Z",
+            "8.22.4": "2026-12-10T15:36:51Z"
           }
         },
         "9": {
@@ -4018,26 +4079,27 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:03Z"
+            "tested_at": "2026-12-10T15:36:52Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:47Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
             "8.21.0": "2026-09-10T02:21:13Z",
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:08Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:52Z"
           }
         },
         "9": {
@@ -4078,26 +4140,27 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-11-22T02:14:05Z"
+            "tested_at": "2026-12-10T15:36:44Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:07Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-10T02:21:11Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:07Z"
+            "8.22.3": "2026-11-22T02:14:07Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -4134,30 +4197,31 @@
       "puppet_majors": {
         "8": {
           "acceptance": {
-            "class": "clean",
+            "class": "warning",
             "targets": {
-              "el9-systemd": "clean"
+              "el9-systemd": "warning"
             },
-            "tested_at": "2026-11-22T02:14:02Z"
+            "tested_at": "2026-12-10T15:36:47Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
-          "metadata_status": "supported",
-          "puppet_core_version": "8.22.3",
+          "metadata_status": "unsupported_by_metadata",
+          "puppet_core_version": "8.22.4",
           "unit": {
-            "class": "clean",
-            "compatibility_state": "compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "class": "warning",
+            "compatibility_state": "conditionally_compatible",
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:10Z",
             "8.22.0": "2026-10-18T02:19:27Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:03Z"
+            "8.22.3": "2026-11-22T02:14:03Z",
+            "8.22.4": "2026-12-10T15:36:47Z"
           }
         },
         "9": {
@@ -4197,20 +4261,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:04Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
             "8.21.0": "2026-09-10T02:21:13Z",
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:04Z"
+            "8.22.3": "2026-11-22T02:14:04Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -4243,20 +4308,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "supported",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:05Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-10T15:36:48Z"
           }
         },
         "9": {
@@ -4289,20 +4355,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "supported",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:01Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:07Z",
-            "8.22.3": "2026-11-22T02:14:01Z"
+            "8.22.3": "2026-11-22T02:14:01Z",
+            "8.22.4": "2026-12-10T15:36:49Z"
           }
         },
         "9": {
@@ -4335,20 +4402,21 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "supported",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:02Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:46Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
             "8.21.0": "2026-09-10T02:21:13Z",
             "8.22.0": "2026-10-18T02:19:26Z",
             "8.22.2": "2026-11-19T02:14:07Z",
-            "8.22.3": "2026-11-22T02:14:02Z"
+            "8.22.3": "2026-11-22T02:14:02Z",
+            "8.22.4": "2026-12-10T15:36:46Z"
           }
         },
         "9": {
@@ -4382,13 +4450,13 @@
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "supported",
-          "puppet_core_version": "8.22.3",
+          "puppet_core_version": "8.22.4",
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "10f7871",
-            "last_run_id": "44975085877",
-            "tested_at": "2026-11-22T02:14:03Z"
+            "last_harness_sha": "e955815",
+            "last_run_id": "48582422891",
+            "tested_at": "2026-12-10T15:36:45Z"
           },
           "validated_versions": {}
         },
