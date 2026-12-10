@@ -643,6 +643,13 @@
       }
     },
     {
+      "repo": "https://github.com/voxpupuli/puppet-patching_as_code",
+      "acceptance": {
+        "enabled": false,
+        "status": "none"
+      }
+    },
+    {
       "repo": "https://github.com/voxpupuli/puppet-php",
       "ref": "master",
       "prereqs": {
