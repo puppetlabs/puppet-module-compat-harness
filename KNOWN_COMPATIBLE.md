@@ -72,7 +72,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-squid](https://github.com/voxpupuli/puppet-squid) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ✅ 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
+| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [puppet-telegraf](https://github.com/voxpupuli/puppet-telegraf) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-unattended_upgrades](https://github.com/voxpupuli/puppet-unattended_upgrades) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-windows_firewall](https://github.com/voxpupuli/puppet-windows_firewall) | ✅ 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.3, 9.1.4, 9.1.5 |
@@ -81,7 +81,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [saz-puppet-limits](https://github.com/saz/puppet-limits) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [saz-puppet-memcached](https://github.com/jst-cyr/puppet-memcached) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [saz-puppet-sudo](https://github.com/saz/puppet-sudo) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
-| [saz-puppet-timezone](https://github.com/saz/puppet-timezone) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
+| [saz-puppet-timezone](https://github.com/saz/puppet-timezone) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.5 |
 | [smoeding-puppet-debconf](https://github.com/smoeding/puppet-debconf) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [stschulte-puppet-oracle](https://github.com/stschulte/puppet-oracle) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [suchpuppet-puppet-resolvconf](https://github.com/suchpuppet/puppet-resolvconf) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
