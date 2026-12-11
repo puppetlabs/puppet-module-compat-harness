@@ -999,8 +999,8 @@
       }
     },
     {
-      "repo": "https://github.com/jst-cyr/puppet-memcached",
-      "ref": "fix-systemd-servicelimits-type",
+      "repo": "https://github.com/saz/puppet-memcached",
+      "ref": "master",
       "id": "saz-puppet-memcached",
       "acceptance": {
         "enabled": true,
