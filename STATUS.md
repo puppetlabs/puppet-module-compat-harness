@@ -3,7 +3,7 @@
 > Auto-generated from `status/ledger.json` by `scripts/render_status_dashboard.py`.
 > Do not edit by hand — changes will be overwritten on the next run.
 
-**Generated:** 2026-12-11 04:24 UTC  
+**Generated:** 2026-12-12 03:21 UTC  
 **Staleness threshold:** 30 days
 
 ## Summary
@@ -66,80 +66,80 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 
 | Module | 8: Unit | 8: Acceptance | 8: Versions | 9: Unit | 9: Acceptance | 9: Versions | Last Tested |
 |---|---|---|---|---|---|---|---|
-| [puppet-alternatives](https://github.com/voxpupuli/puppet-alternatives) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-archive](https://github.com/voxpupuli/puppet-archive) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-augeas](https://github.com/voxpupuli/puppet-augeas) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-augeasproviders_core](https://github.com/voxpupuli/puppet-augeasproviders_core) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-augeasproviders_grub](https://github.com/voxpupuli/puppet-augeasproviders_grub) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-11 |
-| [puppet-augeasproviders_pam](https://github.com/voxpupuli/puppet-augeasproviders_pam) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-augeasproviders_shellvar](https://github.com/voxpupuli/puppet-augeasproviders_shellvar) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-augeasproviders_ssh](https://github.com/voxpupuli/puppet-augeasproviders_ssh) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-augeasproviders_sysctl](https://github.com/voxpupuli/puppet-augeasproviders_sysctl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-autofs](https://github.com/voxpupuli/puppet-autofs) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-boolean](https://github.com/voxpupuli/puppet-boolean) ⚠️ | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-11 |
-| [puppet-ca_cert](https://github.com/voxpupuli/puppet-ca_cert) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-chrony](https://github.com/voxpupuli/puppet-chrony) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-collectd](https://github.com/voxpupuli/puppet-collectd) | ✅ | debian12-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-systemd:❌ | — | 2026-12-11 |
-| [puppet-confluence](https://github.com/voxpupuli/puppet-confluence) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-corosync](https://github.com/voxpupuli/puppet-corosync) | ✅ | debian12-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-systemd:❌ | — | 2026-12-11 |
-| [puppet-cron](https://github.com/voxpupuli/puppet-cron) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-dnsquery](https://github.com/voxpupuli/puppet-dnsquery) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-elastic_stack](https://github.com/voxpupuli/puppet-elastic_stack) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-elasticsearch](https://github.com/voxpupuli/puppet-elasticsearch) | ✅ | el9-gcp:✅ | 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-epel](https://github.com/voxpupuli/puppet-epel) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-extlib](https://github.com/voxpupuli/puppet-extlib) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-11 |
-| [puppet-filemapper](https://github.com/voxpupuli/puppet-filemapper) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-firewalld](https://github.com/voxpupuli/puppet-firewalld) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-format](https://github.com/voxpupuli/puppet-format) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-gitlab](https://github.com/voxpupuli/puppet-gitlab) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-gitlab_ci_runner](https://github.com/voxpupuli/puppet-gitlab_ci_runner) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-hiera](https://github.com/voxpupuli/puppet-hiera) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ | el9-systemd:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-keepalived](https://github.com/voxpupuli/puppet-keepalived) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-kibana](https://github.com/jst-cyr/puppet-kibana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-logrotate](https://github.com/voxpupuli/puppet-logrotate) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-nfs](https://github.com/voxpupuli/puppet-nfs) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-nftables](https://github.com/voxpupuli/puppet-nftables) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-nginx](https://github.com/voxpupuli/puppet-nginx) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-nodejs](https://github.com/voxpupuli/puppet-nodejs) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-nsswitch](https://github.com/voxpupuli/puppet-nsswitch) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-openldap](https://github.com/voxpupuli/puppet-openldap) | ✅ | debian12-gcp:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-gcp:❌ | — | 2026-12-11 |
-| [puppet-openssl](https://github.com/voxpupuli/puppet-openssl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-php](https://github.com/voxpupuli/puppet-php) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-posix_acl](https://github.com/voxpupuli/puppet-posix_acl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-postfix](https://github.com/voxpupuli/puppet-postfix) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-prometheus](https://github.com/voxpupuli/puppet-prometheus) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-prometheus_reporter](https://github.com/voxpupuli/puppet-prometheus_reporter) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-python](https://github.com/voxpupuli/puppet-python) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-r10k](https://github.com/voxpupuli/puppet-r10k) | ✅ | el9-systemd:✅ | 8.20.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-redis](https://github.com/voxpupuli/puppet-redis) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-rsyslog](https://github.com/voxpupuli/puppet-rsyslog) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-11 |
-| [puppet-selinux](https://github.com/voxpupuli/puppet-selinux) | ✅ | el9-gcp:✅ | 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-snmp](https://github.com/voxpupuli/puppet-snmp) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-squid](https://github.com/voxpupuli/puppet-squid) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:❌ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-11 |
-| [puppet-telegraf](https://github.com/voxpupuli/puppet-telegraf) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-unattended_upgrades](https://github.com/voxpupuli/puppet-unattended_upgrades) | ✅ | ubuntu24-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | ubuntu24-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-vault_lookup](https://github.com/voxpupuli/puppet-vault_lookup) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-11 |
-| [puppet-wget](https://github.com/voxpupuli/puppet-wget) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-11 |
-| [puppet-windows_firewall](https://github.com/voxpupuli/puppet-windows_firewall) | ✅ | N/A | 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-windowsfeature](https://github.com/voxpupuli/puppet-windowsfeature) | ✅ | 🚧 pending | — | ✅ | 🚧 pending | — | 2026-12-11 |
-| [puppet-yum](https://github.com/voxpupuli/puppet-yum) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [puppet-zypprepo](https://github.com/voxpupuli/puppet-zypprepo) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-11 |
-| [saz-puppet-limits](https://github.com/saz/puppet-limits) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | el9:❌ | — | 2026-12-11 |
-| [saz-puppet-memcached](https://github.com/jst-cyr/puppet-memcached) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | el9-systemd:❌ | — | 2026-12-11 |
-| [saz-puppet-sudo](https://github.com/saz/puppet-sudo) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | el9:❌ | — | 2026-12-11 |
-| [saz-puppet-timezone](https://github.com/saz/puppet-timezone) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.5 | 2026-12-11 |
-| [smoeding-puppet-debconf](https://github.com/smoeding/puppet-debconf) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-11 |
-| [stschulte-puppet-oracle](https://github.com/stschulte/puppet-oracle) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-11 |
-| [suchpuppet-puppet-resolvconf](https://github.com/suchpuppet/puppet-resolvconf) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-11 |
-| [tragiccode-azure_key_vault](https://github.com/TraGicCode/tragiccode-azure_key_vault) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-11 |
-| [treydock-puppet-kdump](https://github.com/treydock/puppet-kdump) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-11 |
+| [puppet-alternatives](https://github.com/voxpupuli/puppet-alternatives) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-archive](https://github.com/voxpupuli/puppet-archive) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-augeas](https://github.com/voxpupuli/puppet-augeas) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-augeasproviders_core](https://github.com/voxpupuli/puppet-augeasproviders_core) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-augeasproviders_grub](https://github.com/voxpupuli/puppet-augeasproviders_grub) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-12 |
+| [puppet-augeasproviders_pam](https://github.com/voxpupuli/puppet-augeasproviders_pam) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-augeasproviders_shellvar](https://github.com/voxpupuli/puppet-augeasproviders_shellvar) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-augeasproviders_ssh](https://github.com/voxpupuli/puppet-augeasproviders_ssh) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-augeasproviders_sysctl](https://github.com/voxpupuli/puppet-augeasproviders_sysctl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-autofs](https://github.com/voxpupuli/puppet-autofs) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-boolean](https://github.com/voxpupuli/puppet-boolean) ⚠️ | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-12 |
+| [puppet-ca_cert](https://github.com/voxpupuli/puppet-ca_cert) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-chrony](https://github.com/voxpupuli/puppet-chrony) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-collectd](https://github.com/voxpupuli/puppet-collectd) | ✅ | debian12-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-systemd:❌ | — | 2026-12-12 |
+| [puppet-confluence](https://github.com/voxpupuli/puppet-confluence) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-corosync](https://github.com/voxpupuli/puppet-corosync) | ✅ | debian12-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-systemd:❌ | — | 2026-12-12 |
+| [puppet-cron](https://github.com/voxpupuli/puppet-cron) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-dnsquery](https://github.com/voxpupuli/puppet-dnsquery) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-elastic_stack](https://github.com/voxpupuli/puppet-elastic_stack) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-elasticsearch](https://github.com/voxpupuli/puppet-elasticsearch) | ✅ | el9-gcp:✅ | 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-epel](https://github.com/voxpupuli/puppet-epel) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-extlib](https://github.com/voxpupuli/puppet-extlib) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-12 |
+| [puppet-filemapper](https://github.com/voxpupuli/puppet-filemapper) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-firewalld](https://github.com/voxpupuli/puppet-firewalld) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-format](https://github.com/voxpupuli/puppet-format) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-gitlab](https://github.com/voxpupuli/puppet-gitlab) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-gitlab_ci_runner](https://github.com/voxpupuli/puppet-gitlab_ci_runner) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-hiera](https://github.com/voxpupuli/puppet-hiera) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ | el9-systemd:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-keepalived](https://github.com/voxpupuli/puppet-keepalived) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-kibana](https://github.com/jst-cyr/puppet-kibana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-logrotate](https://github.com/voxpupuli/puppet-logrotate) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-nfs](https://github.com/voxpupuli/puppet-nfs) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-nftables](https://github.com/voxpupuli/puppet-nftables) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-nginx](https://github.com/voxpupuli/puppet-nginx) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-nodejs](https://github.com/voxpupuli/puppet-nodejs) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-nsswitch](https://github.com/voxpupuli/puppet-nsswitch) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-openldap](https://github.com/voxpupuli/puppet-openldap) | ✅ | debian12-gcp:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-gcp:❌ | — | 2026-12-12 |
+| [puppet-openssl](https://github.com/voxpupuli/puppet-openssl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-php](https://github.com/voxpupuli/puppet-php) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-posix_acl](https://github.com/voxpupuli/puppet-posix_acl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-postfix](https://github.com/voxpupuli/puppet-postfix) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-prometheus](https://github.com/voxpupuli/puppet-prometheus) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-prometheus_reporter](https://github.com/voxpupuli/puppet-prometheus_reporter) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-python](https://github.com/voxpupuli/puppet-python) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-r10k](https://github.com/voxpupuli/puppet-r10k) | ✅ | el9-systemd:✅ | 8.20.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-redis](https://github.com/voxpupuli/puppet-redis) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-rsyslog](https://github.com/voxpupuli/puppet-rsyslog) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-12 |
+| [puppet-selinux](https://github.com/voxpupuli/puppet-selinux) | ✅ | el9-gcp:✅ | 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-snmp](https://github.com/voxpupuli/puppet-snmp) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-squid](https://github.com/voxpupuli/puppet-squid) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:❌ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-12 |
+| [puppet-telegraf](https://github.com/voxpupuli/puppet-telegraf) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-unattended_upgrades](https://github.com/voxpupuli/puppet-unattended_upgrades) | ✅ | ubuntu24-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | ubuntu24-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-vault_lookup](https://github.com/voxpupuli/puppet-vault_lookup) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-12 |
+| [puppet-wget](https://github.com/voxpupuli/puppet-wget) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-12 |
+| [puppet-windows_firewall](https://github.com/voxpupuli/puppet-windows_firewall) | ✅ | N/A | 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-windowsfeature](https://github.com/voxpupuli/puppet-windowsfeature) | ✅ | 🚧 pending | — | ✅ | 🚧 pending | — | 2026-12-12 |
+| [puppet-yum](https://github.com/voxpupuli/puppet-yum) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [puppet-zypprepo](https://github.com/voxpupuli/puppet-zypprepo) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-12 |
+| [saz-puppet-limits](https://github.com/saz/puppet-limits) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | el9:❌ | — | 2026-12-12 |
+| [saz-puppet-memcached](https://github.com/saz/puppet-memcached) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | el9-systemd:❌ | — | 2026-12-12 |
+| [saz-puppet-sudo](https://github.com/saz/puppet-sudo) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | el9:❌ | — | 2026-12-12 |
+| [saz-puppet-timezone](https://github.com/saz/puppet-timezone) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.5 | 2026-12-12 |
+| [smoeding-puppet-debconf](https://github.com/smoeding/puppet-debconf) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-12 |
+| [stschulte-puppet-oracle](https://github.com/stschulte/puppet-oracle) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-12 |
+| [suchpuppet-puppet-resolvconf](https://github.com/suchpuppet/puppet-resolvconf) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-12 |
+| [tragiccode-azure_key_vault](https://github.com/TraGicCode/tragiccode-azure_key_vault) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ | N/A | — | 2026-12-12 |
+| [treydock-puppet-kdump](https://github.com/treydock/puppet-kdump) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-12 |
 
 > ⛔ **blocked** / 🚧 **pending** modules have acceptance tests upstream that the harness did not run, so their compatibility is confirmed by unit tests only — not fully. The per-module reasons are documented in [docs/available-acceptance-tests.md](docs/available-acceptance-tests.md).
 

@@ -63,7 +63,7 @@ Modules whose upstream repository contains acceptance tests. ✅ run in CI; ⛔ 
 | 🚧 | [puppet-windowsfeature](https://github.com/voxpupuli/puppet-windowsfeature) |
 | ✅ | [puppet-yum](https://github.com/voxpupuli/puppet-yum) |
 | ✅ | [saz-puppet-limits](https://github.com/saz/puppet-limits) |
-| ✅ | [saz-puppet-memcached](https://github.com/jst-cyr/puppet-memcached) |
+| ✅ | [saz-puppet-memcached](https://github.com/saz/puppet-memcached) |
 | ✅ | [saz-puppet-sudo](https://github.com/saz/puppet-sudo) |
 | ✅ | [saz-puppet-timezone](https://github.com/saz/puppet-timezone) |
 | ⛔ | [treydock-puppet-kdump](https://github.com/treydock/puppet-kdump) |

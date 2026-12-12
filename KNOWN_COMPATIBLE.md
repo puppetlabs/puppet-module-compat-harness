@@ -79,7 +79,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-yum](https://github.com/voxpupuli/puppet-yum) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-zypprepo](https://github.com/voxpupuli/puppet-zypprepo) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [saz-puppet-limits](https://github.com/saz/puppet-limits) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
-| [saz-puppet-memcached](https://github.com/jst-cyr/puppet-memcached) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
+| [saz-puppet-memcached](https://github.com/saz/puppet-memcached) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [saz-puppet-sudo](https://github.com/saz/puppet-sudo) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [saz-puppet-timezone](https://github.com/saz/puppet-timezone) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.5 |
 | [smoeding-puppet-debconf](https://github.com/smoeding/puppet-debconf) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
