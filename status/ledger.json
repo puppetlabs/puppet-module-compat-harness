@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:40:14Z",
+  "generated_at": "2026-12-16T02:49:51Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -3527,7 +3527,7 @@
             "targets": {
               "el9-gcp": "failure"
             },
-            "tested_at": "2026-12-16T02:11:56Z"
+            "tested_at": "2026-12-16T02:44:22Z"
           },
           "coverage_state": "acceptance-failing",
           "dependency_status": "none",
