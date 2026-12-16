@@ -643,6 +643,14 @@
       }
     },
     {
+      "repo": "https://github.com/jst-cyr/puppet-patching_as_code",
+      "ref": "add-unit-test-baseline",
+      "acceptance": {
+        "enabled": false,
+        "status": "none"
+      }
+    },
+    {
       "repo": "https://github.com/voxpupuli/puppet-php",
       "ref": "master",
       "prereqs": {
@@ -978,15 +986,6 @@
     {
       "repo": "https://github.com/voxpupuli/puppet-zypprepo",
       "ref": "master",
-      "acceptance": {
-        "enabled": false,
-        "status": "none"
-      }
-    },
-    {
-      "repo": "https://github.com/jst-cyr/puppet-patching_as_code",
-      "ref": "add-unit-test-baseline",
-      "id": "jst-cyr-patching_as_code",
       "acceptance": {
         "enabled": false,
         "status": "none"
