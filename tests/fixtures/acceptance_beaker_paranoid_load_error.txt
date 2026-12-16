@@ -1,0 +1,92 @@
+[00;00m[00;31m/home/runner/work/puppet-module-compat-harness/puppet-module-compat-harness/w/modules/puppet-systemd/<internal:/opt/hostedtoolcache/Ruby/3.2.11/x64/lib/ruby/3.2.0/rubygems/core_ext/kernel_require.rb>
+[00;00m[00;31m/home/runner/work/puppet-module-compat-harness/puppet-module-compat-harness/w/modules/puppet-systemd/.b/ruby/3.2.0/gems/voxpupuli-acceptance-4.4.1/lib/voxpupuli/acceptance/spec_helper_acceptance.rb:17
+[00;00m[00;31m/home/runner/work/puppet-module-compat-harness/puppet-module-compat-harness/w/modules/puppet-systemd/spec/spec_helper_acceptance.rb:8
+
+An error occurred while loading ./spec/acceptance/sysuser_spec.rb.
+Failure/Error: configure_beaker(modules: :metadata)
+ArgumentError:
+  :paranoid has been removed, use :verify_host_key (same values)
+  
+# ./.b/ruby/3.2.0/gems/net-ssh-8.3.0/lib/net/ssh.rb:467:in `validate_options!'
+# ./.b/ruby/3.2.0/gems/net-ssh-8.3.0/lib/net/ssh.rb:330:in `start'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/ssh_connection.rb:85:in `connect_block'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/ssh_connection.rb:116:in `connect'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/ssh_connection.rb:41:in `connect'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:269:in `connection'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:323:in `block (2 levels) in exec'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/logger.rb:232:in `with_indent'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:322:in `block in exec'
+# ./.b/ruby/3.2.0/gems/benchmark-0.5.0/lib/benchmark.rb:324:in `realtime'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:321:in `exec'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/command_factory.rb:37:in `execute'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host/unix/pkg.rb:41:in `check_for_package'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:139:in `block (2 levels) in check_and_install_packages_if_needed'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:139:in `any?'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:139:in `block in check_and_install_packages_if_needed'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:137:in `each'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:137:in `check_and_install_packages_if_needed'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:81:in `block in validate_host'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:125:in `run_block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:115:in `block in run_block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:114:in `map'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:114:in `run_block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/dsl/patterns.rb:36:in `block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:80:in `validate_host'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/hypervisor.rb:106:in `validate'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/network_manager.rb:85:in `block in validate'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/network_manager.rb:84:in `each_key'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/network_manager.rb:84:in `validate'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec/beaker_shim.rb:45:in `validate'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec/spec_helper.rb:69:in `block in <top (required)>'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec/spec_helper.rb:7:in `<top (required)>'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec.rb:7:in `<module:BeakerRSpec>'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec.rb:3:in `<top (required)>'
+# ./.b/ruby/3.2.0/gems/voxpupuli-acceptance-4.4.1/lib/voxpupuli/acceptance/spec_helper_acceptance.rb:17:in `configure_beaker'
+# ./spec/spec_helper_acceptance.rb:8:in `<top (required)>'
+# ./spec/acceptance/sysuser_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/acceptance/user_service_spec.rb.
+Failure/Error: configure_beaker(modules: :metadata)
+ArgumentError:
+  :paranoid has been removed, use :verify_host_key (same values)
+  
+# ./.b/ruby/3.2.0/gems/net-ssh-8.3.0/lib/net/ssh.rb:467:in `validate_options!'
+# ./.b/ruby/3.2.0/gems/net-ssh-8.3.0/lib/net/ssh.rb:330:in `start'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/ssh_connection.rb:85:in `connect_block'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/ssh_connection.rb:116:in `connect'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/ssh_connection.rb:41:in `connect'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:269:in `connection'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:323:in `block (2 levels) in exec'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/logger.rb:232:in `with_indent'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:322:in `block in exec'
+# ./.b/ruby/3.2.0/gems/benchmark-0.5.0/lib/benchmark.rb:324:in `realtime'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host.rb:321:in `exec'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/command_factory.rb:37:in `execute'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host/unix/pkg.rb:41:in `check_for_package'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:139:in `block (2 levels) in check_and_install_packages_if_needed'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:139:in `any?'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:139:in `block in check_and_install_packages_if_needed'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:137:in `each'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:137:in `check_and_install_packages_if_needed'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:81:in `block in validate_host'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:125:in `run_block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:115:in `block in run_block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:114:in `map'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/shared/host_manager.rb:114:in `run_block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/dsl/patterns.rb:36:in `block_on'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/host_prebuilt_steps.rb:80:in `validate_host'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/hypervisor.rb:106:in `validate'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/network_manager.rb:85:in `block in validate'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/network_manager.rb:84:in `each_key'
+# ./.b/ruby/3.2.0/gems/beaker-7.10.0/lib/beaker/network_manager.rb:84:in `validate'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec/beaker_shim.rb:45:in `validate'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec/spec_helper.rb:69:in `block in <top (required)>'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec/spec_helper.rb:7:in `<top (required)>'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec.rb:7:in `<module:BeakerRSpec>'
+# ./.b/ruby/3.2.0/gems/beaker-rspec-9.1.0/lib/beaker-rspec.rb:3:in `<top (required)>'
+# ./.b/ruby/3.2.0/gems/voxpupuli-acceptance-4.4.1/lib/voxpupuli/acceptance/spec_helper_acceptance.rb:17:in `configure_beaker'
+# ./spec/spec_helper_acceptance.rb:8:in `<top (required)>'
+# ./spec/acceptance/user_service_spec.rb:3:in `<top (required)>'
+
+No examples found.
+/opt/hostedtoolcache/Ruby/3.2.11/x64/bin/ruby ... rspec-core-3.13.7/exe/rspec --pattern spec/acceptance/\*\*/\*_spec.rb failed

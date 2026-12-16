@@ -838,7 +838,8 @@ checked 2026-09-18 against `Beaker::Host::Unix::Exec#reboot`
 already handled entirely inside Beaker itself**, via its own `net-ssh`
 connection object retrying with a fibonacci backoff
 (`Beaker::SshConnection#connect_block`), independent of hypervisor. A `gcp`
-target's setfile (`hypervisor: none`, `ssh.keys`, `paranoid: false`) is
+target's setfile (`hypervisor: none`, `ssh.keys`; no `paranoid` key -- net-ssh 8.x
+removed it and Beaker already defaults `verify_host_key: :never`) is
 exactly the config that mechanism already reads. No new code landed in
 `lib/module_tester/vm.rb` or `classifier.rb` for this — `puppet-selinux` is a
 config-only enable, the same shape as `elastic_stack`'s §7.4 landing. Still

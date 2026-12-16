@@ -274,8 +274,7 @@ module ModuleTester
             'user' => 'root',
             'roles' => ['agent'],
             'ssh' => {
-              'keys' => [key_path],
-              'paranoid' => false
+              'keys' => [key_path]
             }
           }
         },
