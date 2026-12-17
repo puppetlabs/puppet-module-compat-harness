@@ -1,6 +1,6 @@
 # Per-module Ruby version override — plan
 
-Status: **draft plan**, not implemented. Test subject: `overlookinfra-file_transfer-agent` (PR #44).
+Status: **implemented** on branch `module-ruby-version-override` (pending live validation, see Validation §3-5). Test subject: `overlookinfra-file_transfer-agent` (PR #44).
 
 ## Problem
 

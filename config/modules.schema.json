@@ -45,6 +45,15 @@
               "macos-latest"
             ]
           },
+          "ruby_version": {
+            "type": "object",
+            "description": "Optional per-module Ruby override, keyed by profile name (a key must be a profile name in profiles/puppet_profiles.json — enforced by scripts/validate_modules_config.py). When the active profile has an entry, that X.Y Ruby replaces the profile's own ruby_version for this module's jobs; profiles without an entry are unchanged. Use only when the module's own toolchain needs a Ruby the profile does not provide, and say why in the PR.",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+$"
+            }
+          },
           "prereqs": {
             "type": "object",
             "additionalProperties": false,

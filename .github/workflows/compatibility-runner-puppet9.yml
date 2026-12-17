@@ -140,6 +140,7 @@ jobs:
           test-lane: unit
           acceptance-target: unit
           prereqs-json: ${{ toJson(matrix.module.prereqs) }}
+          ruby-version-overrides: ${{ toJson(matrix.module.ruby_version) }}
 
       - name: Upload module artifacts (unit)
         if: always()
@@ -237,6 +238,7 @@ jobs:
           test-lane: acceptance
           acceptance-target: ${{ matrix.module.target }}
           prereqs-json: ${{ toJson(matrix.module.prereqs) }}
+          ruby-version-overrides: ${{ toJson(matrix.module.ruby_version) }}
           docker-mode: ${{ matrix.module.docker_mode || 'sshd' }}
           install-puppetserver: ${{ matrix.module.install_puppetserver || 'false' }}
           setup-commands: ${{ toJson(matrix.module.setup_commands) }}
@@ -316,6 +318,7 @@ jobs:
           test-lane: acceptance
           acceptance-target: ${{ matrix.module.target }}
           prereqs-json: ${{ toJson(matrix.module.prereqs) }}
+          ruby-version-overrides: ${{ toJson(matrix.module.ruby_version) }}
           install-puppetserver: ${{ matrix.module.install_puppetserver || 'false' }}
           pre-acceptance-commands: ${{ toJson(matrix.module.pre_acceptance_commands) }}
           beaker-env-json: ${{ toJson(matrix.module.beaker_env) }}

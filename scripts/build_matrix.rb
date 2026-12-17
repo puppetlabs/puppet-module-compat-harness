@@ -64,6 +64,9 @@ modules.each do |m|
 
   os = m.fetch('os', 'ubuntu-latest')
   prereqs = m.fetch('prereqs', {})
+  # Per-module Ruby override, keyed by profile name; resolved against the active
+  # profile in .github/actions/run-module-test. {} = no override.
+  ruby_version = m.fetch('ruby_version', {})
 
   unit << {
     'repo' => repo,
@@ -71,6 +74,7 @@ modules.each do |m|
     'id' => id,
     'os' => os,
     'prereqs' => prereqs,
+    'ruby_version' => ruby_version,
     'lane' => 'unit',
     'target' => 'unit'
   }
@@ -94,6 +98,7 @@ modules.each do |m|
       'id' => id,
       'os' => 'ubuntu-latest',
       'prereqs' => prereqs,
+      'ruby_version' => ruby_version,
       'lane' => 'acceptance',
       'target' => target_name,
       'target_id' => target_id,
