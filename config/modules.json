@@ -992,6 +992,15 @@
       }
     },
     {
+      "repo": "https://github.com/overlookinfra/file_transfer-agent",
+      "ref": "main",
+      "id": "overlookinfra-file_transfer-agent",
+      "acceptance": {
+        "enabled": false,
+        "status": "none"
+      }
+    },
+    {
       "repo": "https://github.com/saz/puppet-limits",
       "ref": "master",
       "id": "saz-puppet-limits",

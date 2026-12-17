@@ -68,12 +68,13 @@ Modules whose upstream repository contains acceptance tests. ✅ run in CI; ⛔ 
 | ✅ | [saz-puppet-timezone](https://github.com/saz/puppet-timezone) |
 | ⛔ | [treydock-puppet-kdump](https://github.com/treydock/puppet-kdump) |
 
-## Modules Without Acceptance Tests (19)
+## Modules Without Acceptance Tests (20)
 
 Repos where no acceptance-test entrypoint exists upstream. Unit coverage alone is full coverage for these modules.
 
 | Module |
 |--------|
+| [overlookinfra-file_transfer-agent](https://github.com/overlookinfra/file_transfer-agent) |
 | [puppet-augeasproviders_core](https://github.com/voxpupuli/puppet-augeasproviders_core) |
 | [puppet-augeasproviders_pam](https://github.com/voxpupuli/puppet-augeasproviders_pam) |
 | [puppet-augeasproviders_shellvar](https://github.com/voxpupuli/puppet-augeasproviders_shellvar) |
