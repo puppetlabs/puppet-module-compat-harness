@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:49:38Z",
+  "generated_at": "2026-12-17T03:09:47Z",
   "modules": {
     "puppet-alternatives": {
       "acceptance_configured": true,
@@ -13,7 +13,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:27Z"
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -23,9 +23,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
@@ -33,7 +33,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:04Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:49Z"
           }
         },
         "9": {
@@ -80,7 +80,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:25Z"
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -90,9 +90,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:22Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
@@ -100,7 +100,7 @@
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:11Z",
             "8.22.3": "2026-12-05T02:14:07Z",
-            "8.22.4": "2026-12-12T02:15:25Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -147,7 +147,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:30Z"
+            "tested_at": "2026-12-17T02:13:01Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -157,9 +157,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:32Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:03Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:54Z",
@@ -167,7 +167,7 @@
             "8.22.0": "2026-10-31T02:13:34Z",
             "8.22.2": "2026-11-19T02:14:21Z",
             "8.22.3": "2026-12-05T02:14:26Z",
-            "8.22.4": "2026-12-12T02:15:32Z"
+            "8.22.4": "2026-12-17T02:13:03Z"
           }
         },
         "9": {
@@ -217,9 +217,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:42Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:00Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:53Z",
@@ -227,7 +227,7 @@
             "8.22.0": "2026-11-03T02:14:08Z",
             "8.22.2": "2026-11-19T02:14:14Z",
             "8.22.3": "2026-11-22T02:14:12Z",
-            "8.22.4": "2026-12-12T02:15:42Z"
+            "8.22.4": "2026-12-17T02:13:00Z"
           }
         },
         "9": {
@@ -271,9 +271,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "2540162",
-            "last_run_id": "49445210640",
-            "tested_at": "2026-12-15T02:16:28Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:54Z"
           },
           "validated_versions": {}
         },
@@ -311,9 +311,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:57Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:59Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:51Z",
@@ -321,7 +321,7 @@
             "8.22.0": "2026-11-03T02:14:06Z",
             "8.22.2": "2026-11-19T02:14:14Z",
             "8.22.3": "2026-11-22T02:14:09Z",
-            "8.22.4": "2026-12-16T02:11:57Z"
+            "8.22.4": "2026-12-17T02:12:59Z"
           }
         },
         "9": {
@@ -364,9 +364,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:32Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:08Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:48Z",
@@ -374,7 +374,7 @@
             "8.22.0": "2026-10-31T02:13:27Z",
             "8.22.2": "2026-11-19T02:14:17Z",
             "8.22.3": "2026-11-22T02:14:24Z",
-            "8.22.4": "2026-12-12T02:15:32Z"
+            "8.22.4": "2026-12-17T02:13:08Z"
           }
         },
         "9": {
@@ -414,7 +414,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:32Z"
+            "tested_at": "2026-12-17T02:12:58Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -424,9 +424,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:41Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:11Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:55Z",
@@ -434,7 +434,7 @@
             "8.22.0": "2026-11-03T02:14:16Z",
             "8.22.2": "2026-11-19T02:14:13Z",
             "8.22.3": "2026-11-22T02:14:13Z",
-            "8.22.4": "2026-12-12T02:15:41Z"
+            "8.22.4": "2026-12-17T02:13:11Z"
           }
         },
         "9": {
@@ -481,7 +481,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-16T02:11:57Z"
+            "tested_at": "2026-12-17T02:13:00Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -491,9 +491,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:12:00Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:58Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
@@ -501,7 +501,7 @@
             "8.22.0": "2026-10-18T02:19:36Z",
             "8.22.2": "2026-11-19T02:14:17Z",
             "8.22.3": "2026-11-22T02:14:13Z",
-            "8.22.4": "2026-12-16T02:12:00Z"
+            "8.22.4": "2026-12-17T02:13:00Z"
           }
         },
         "9": {
@@ -548,7 +548,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -558,9 +558,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
@@ -568,7 +568,7 @@
             "8.22.0": "2026-10-22T11:35:47Z",
             "8.22.2": "2026-11-19T02:14:09Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:24Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -618,9 +618,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:55Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -628,7 +628,7 @@
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-12T02:15:23Z"
+            "8.22.4": "2026-12-17T02:12:55Z"
           }
         },
         "9": {
@@ -662,7 +662,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:22Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -672,9 +672,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:43Z",
@@ -682,7 +682,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:23Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -729,7 +729,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-16T02:12:01Z"
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -739,9 +739,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:56Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-20T02:23:44Z",
@@ -749,7 +749,7 @@
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:09Z",
-            "8.22.4": "2026-12-16T02:12:01Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -796,7 +796,7 @@
             "targets": {
               "debian12-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:27Z"
+            "tested_at": "2026-12-17T02:12:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -806,9 +806,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:31Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-13T02:51:37Z",
@@ -816,7 +816,7 @@
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:31Z"
+            "8.22.4": "2026-12-17T02:12:55Z"
           }
         },
         "9": {
@@ -857,7 +857,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -867,9 +867,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -877,7 +877,7 @@
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:04Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:25Z"
+            "8.22.4": "2026-12-17T02:12:49Z"
           }
         },
         "9": {
@@ -924,7 +924,7 @@
             "targets": {
               "debian12-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:25Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -934,9 +934,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
@@ -944,7 +944,7 @@
             "8.22.0": "2026-10-31T02:13:24Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:25Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -985,7 +985,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -995,9 +995,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:24Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:42Z",
@@ -1005,7 +1005,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:24Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -1055,9 +1055,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
@@ -1065,7 +1065,7 @@
             "8.22.0": "2026-10-31T02:13:16Z",
             "8.22.2": "2026-11-19T02:14:03Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:25Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -1106,7 +1106,7 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-12T02:15:29Z"
+            "tested_at": "2026-12-17T02:12:54Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1116,16 +1116,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-10T02:21:16Z",
             "8.22.0": "2026-10-18T02:19:33Z",
             "8.22.2": "2026-11-19T02:14:13Z",
             "8.22.3": "2026-11-22T02:14:07Z",
-            "8.22.4": "2026-12-12T02:15:29Z"
+            "8.22.4": "2026-12-17T02:12:54Z"
           }
         },
         "9": {
@@ -1173,7 +1173,7 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-12T02:15:28Z"
+            "tested_at": "2026-12-17T02:12:58Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1183,15 +1183,15 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.22.0": "2026-10-18T02:19:29Z",
             "8.22.2": "2026-11-19T02:14:09Z",
             "8.22.3": "2026-11-23T02:15:23Z",
-            "8.22.4": "2026-12-12T02:15:28Z"
+            "8.22.4": "2026-12-17T02:12:58Z"
           }
         },
         "9": {
@@ -1237,7 +1237,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:28Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1247,9 +1247,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
@@ -1257,7 +1257,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:10Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:28Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -1307,9 +1307,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -1317,7 +1317,7 @@
             "8.22.0": "2026-10-18T02:19:22Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:06Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -1354,9 +1354,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:22Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:48Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -1364,7 +1364,7 @@
             "8.22.0": "2026-10-18T02:19:22Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:01Z",
-            "8.22.4": "2026-12-12T02:15:22Z"
+            "8.22.4": "2026-12-17T02:12:48Z"
           }
         },
         "9": {
@@ -1404,7 +1404,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:25Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1414,9 +1414,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -1424,7 +1424,7 @@
             "8.22.0": "2026-10-31T02:13:19Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-12-10T02:18:11Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -1474,9 +1474,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:24Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-15T02:21:07Z",
@@ -1484,7 +1484,7 @@
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:24Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -1524,7 +1524,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1534,9 +1534,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
@@ -1544,7 +1544,7 @@
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-12-09T02:13:21Z",
-            "8.22.4": "2026-12-12T02:15:24Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -1588,7 +1588,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1598,9 +1598,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
@@ -1608,7 +1608,7 @@
             "8.22.0": "2026-10-21T02:21:29Z",
             "8.22.2": "2026-11-19T02:14:03Z",
             "8.22.3": "2026-11-22T02:14:06Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -1655,7 +1655,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1665,9 +1665,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-09T02:40:53Z",
@@ -1675,7 +1675,7 @@
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:02Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -1725,9 +1725,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -1735,7 +1735,7 @@
             "8.22.0": "2026-10-30T02:16:18Z",
             "8.22.2": "2026-11-19T02:14:03Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -1775,7 +1775,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-16T02:11:54Z"
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1785,9 +1785,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:49Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
@@ -1795,7 +1795,7 @@
             "8.22.0": "2026-10-31T02:13:29Z",
             "8.22.2": "2026-11-19T02:14:13Z",
             "8.22.3": "2026-12-09T02:13:23Z",
-            "8.22.4": "2026-12-16T02:11:54Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -1842,7 +1842,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:26Z"
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1852,14 +1852,14 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.22.2": "2026-11-19T02:14:07Z",
             "8.22.3": "2026-11-22T02:14:02Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -1904,7 +1904,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-16T02:11:50Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1914,9 +1914,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:49Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -1924,7 +1924,7 @@
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-16T02:11:50Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -1971,7 +1971,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:27Z"
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -1981,9 +1981,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:47Z",
@@ -1991,7 +1991,7 @@
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -2041,9 +2041,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:31Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:58Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:47Z",
@@ -2051,7 +2051,7 @@
             "8.22.0": "2026-11-03T02:14:06Z",
             "8.22.2": "2026-11-19T02:14:11Z",
             "8.22.3": "2026-11-22T02:14:12Z",
-            "8.22.4": "2026-12-12T02:15:31Z"
+            "8.22.4": "2026-12-17T02:12:58Z"
           }
         },
         "9": {
@@ -2091,7 +2091,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-15T02:16:19Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2101,9 +2101,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "2540162",
-            "last_run_id": "49445210640",
-            "tested_at": "2026-12-15T02:16:18Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
@@ -2111,7 +2111,7 @@
             "8.22.0": "2026-11-01T02:14:25Z",
             "8.22.2": "2026-11-19T02:14:09Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-15T02:16:19Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -2158,7 +2158,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:39Z"
+            "tested_at": "2026-12-17T02:12:59Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2168,9 +2168,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:39Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:06Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-12T02:50:48Z",
@@ -2178,7 +2178,7 @@
             "8.22.0": "2026-10-23T02:21:55Z",
             "8.22.2": "2026-11-19T02:14:33Z",
             "8.22.3": "2026-11-22T02:14:21Z",
-            "8.22.4": "2026-12-12T02:15:39Z"
+            "8.22.4": "2026-12-17T02:13:06Z"
           }
         },
         "9": {
@@ -2225,7 +2225,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:29Z"
+            "tested_at": "2026-12-17T02:12:59Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2235,9 +2235,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:29Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:56Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:51Z",
@@ -2245,7 +2245,7 @@
             "8.22.0": "2026-10-30T02:16:32Z",
             "8.22.2": "2026-11-19T02:14:09Z",
             "8.22.3": "2026-11-22T02:14:06Z",
-            "8.22.4": "2026-12-12T02:15:29Z"
+            "8.22.4": "2026-12-17T02:12:59Z"
           }
         },
         "9": {
@@ -2292,7 +2292,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-15T02:16:23Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2302,9 +2302,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "2540162",
-            "last_run_id": "49445210640",
-            "tested_at": "2026-12-15T02:16:22Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:57Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:42Z",
@@ -2312,7 +2312,7 @@
             "8.22.0": "2026-10-21T02:21:31Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-15T02:16:23Z"
+            "8.22.4": "2026-12-17T02:12:57Z"
           }
         },
         "9": {
@@ -2359,7 +2359,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2369,9 +2369,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:24Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:40Z",
@@ -2379,7 +2379,7 @@
             "8.22.0": "2026-11-02T02:15:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:24Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -2426,7 +2426,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2436,9 +2436,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:28Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -2446,7 +2446,7 @@
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-12T02:15:28Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -2494,7 +2494,7 @@
             "targets": {
               "debian12-gcp": "warning"
             },
-            "tested_at": "2026-12-12T02:15:38Z"
+            "tested_at": "2026-12-17T02:13:02Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2504,14 +2504,14 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:36Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:02Z"
           },
           "validated_versions": {
             "8.22.2": "2026-11-19T02:14:16Z",
             "8.22.3": "2026-11-23T02:15:27Z",
-            "8.22.4": "2026-12-12T02:15:38Z"
+            "8.22.4": "2026-12-17T02:13:02Z"
           }
         },
         "9": {
@@ -2552,7 +2552,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:23Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2562,9 +2562,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
@@ -2572,7 +2572,7 @@
             "8.22.0": "2026-10-31T02:13:22Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -2634,6 +2634,33 @@
       "ref": "main",
       "repo": "https://github.com/voxpupuli/puppet-openvox_bootstrap"
     },
+    "puppet-patching_as_code": {
+      "acceptance_configured": false,
+      "acceptance_status": "none",
+      "deprecated": false,
+      "disposition": "active",
+      "puppet_majors": {
+        "8": {
+          "coverage_state": "unit-only",
+          "dependency_status": "none",
+          "documentation_status": "none",
+          "metadata_status": "unsupported_by_metadata",
+          "puppet_core_version": "8.22.4",
+          "unit": {
+            "class": "warning",
+            "compatibility_state": "conditionally_compatible",
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:00Z"
+          },
+          "validated_versions": {
+            "8.22.4": "2026-12-17T02:13:00Z"
+          }
+        }
+      },
+      "ref": "add-unit-test-baseline",
+      "repo": "https://github.com/jst-cyr/puppet-patching_as_code"
+    },
     "puppet-php": {
       "acceptance_configured": true,
       "acceptance_status": "running",
@@ -2646,7 +2673,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:32Z"
+            "tested_at": "2026-12-17T02:12:59Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2656,9 +2683,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:35Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:58Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:50Z",
@@ -2666,7 +2693,7 @@
             "8.22.0": "2026-11-03T02:14:10Z",
             "8.22.2": "2026-11-19T02:14:25Z",
             "8.22.3": "2026-11-22T02:14:09Z",
-            "8.22.4": "2026-12-12T02:15:35Z"
+            "8.22.4": "2026-12-17T02:12:59Z"
           }
         },
         "9": {
@@ -2713,7 +2740,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:28Z"
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2723,9 +2750,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:28Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
@@ -2733,7 +2760,7 @@
             "8.22.0": "2026-10-18T02:19:32Z",
             "8.22.2": "2026-11-19T02:14:10Z",
             "8.22.3": "2026-11-29T02:14:26Z",
-            "8.22.4": "2026-12-12T02:15:28Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -2780,7 +2807,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-16T02:11:56Z"
+            "tested_at": "2026-12-17T02:13:11Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2790,9 +2817,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:56Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:56Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-07T02:59:43Z",
@@ -2800,7 +2827,7 @@
             "8.22.0": "2026-11-03T02:14:09Z",
             "8.22.2": "2026-11-19T02:14:20Z",
             "8.22.3": "2026-11-22T02:14:11Z",
-            "8.22.4": "2026-12-16T02:11:56Z"
+            "8.22.4": "2026-12-17T02:13:11Z"
           }
         },
         "9": {
@@ -2847,7 +2874,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-16T02:11:52Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2857,9 +2884,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:48Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-06T02:59:58Z",
@@ -2867,7 +2894,7 @@
             "8.22.0": "2026-11-03T02:14:00Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-12-09T02:13:21Z",
-            "8.22.4": "2026-12-16T02:11:52Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -2917,9 +2944,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:22Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:57Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
@@ -2927,7 +2954,7 @@
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:10Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-12T02:15:22Z"
+            "8.22.4": "2026-12-17T02:12:57Z"
           }
         },
         "9": {
@@ -2967,7 +2994,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:28Z"
+            "tested_at": "2026-12-17T02:12:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2977,9 +3004,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:29Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
@@ -2987,7 +3014,7 @@
             "8.22.0": "2026-10-28T02:16:04Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:29Z"
+            "8.22.4": "2026-12-17T02:12:55Z"
           }
         },
         "9": {
@@ -3034,7 +3061,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:24Z"
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "warning",
@@ -3044,16 +3071,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:35Z",
             "8.22.0": "2026-10-30T02:16:18Z",
             "8.22.2": "2026-11-19T02:14:09Z",
             "8.22.3": "2026-11-22T02:14:02Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -3100,7 +3127,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:28Z"
+            "tested_at": "2026-12-17T02:12:59Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3110,9 +3137,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:33Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:59Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
@@ -3120,7 +3147,7 @@
             "8.22.0": "2026-10-30T02:16:23Z",
             "8.22.2": "2026-11-19T02:14:13Z",
             "8.22.3": "2026-12-05T02:14:15Z",
-            "8.22.4": "2026-12-12T02:15:33Z"
+            "8.22.4": "2026-12-17T02:12:59Z"
           }
         },
         "9": {
@@ -3171,9 +3198,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:23Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {}
         },
@@ -3209,7 +3236,7 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-12T02:20:58Z"
+            "tested_at": "2026-12-17T02:18:31Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3219,15 +3246,15 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.22.0": "2026-10-31T02:13:21Z",
             "8.22.2": "2026-11-19T02:19:40Z",
             "8.22.3": "2026-11-22T02:15:02Z",
-            "8.22.4": "2026-12-12T02:20:58Z"
+            "8.22.4": "2026-12-17T02:18:31Z"
           }
         },
         "9": {
@@ -3273,7 +3300,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-13T02:16:23Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3283,9 +3310,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7913777",
-            "last_run_id": "49055408979",
-            "tested_at": "2026-12-13T02:16:21Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -3293,7 +3320,7 @@
             "8.22.0": "2026-10-31T02:13:27Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-13T02:16:23Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -3340,7 +3367,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:30Z"
+            "tested_at": "2026-12-17T02:13:07Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3350,9 +3377,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:35Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:13:00Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:52Z",
@@ -3360,7 +3387,7 @@
             "8.22.0": "2026-11-03T02:14:13Z",
             "8.22.2": "2026-11-19T02:14:15Z",
             "8.22.3": "2026-11-22T02:14:20Z",
-            "8.22.4": "2026-12-12T02:15:35Z"
+            "8.22.4": "2026-12-17T02:13:07Z"
           }
         },
         "9": {
@@ -3410,9 +3437,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -3420,7 +3447,7 @@
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-12-05T02:14:06Z",
-            "8.22.4": "2026-12-12T02:15:25Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -3460,7 +3487,7 @@
             "targets": {
               "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-12T02:25:27Z"
+            "tested_at": "2026-12-17T02:23:24Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3470,16 +3497,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:36Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:56Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-17T02:21:39Z",
             "8.22.0": "2026-10-18T02:25:05Z",
             "8.22.2": "2026-11-19T02:24:38Z",
             "8.22.3": "2026-11-27T02:14:37Z",
-            "8.22.4": "2026-12-12T02:25:27Z"
+            "8.22.4": "2026-12-17T02:23:24Z"
           }
         },
         "9": {
@@ -3523,13 +3550,13 @@
       "puppet_majors": {
         "8": {
           "acceptance": {
-            "class": "failure",
+            "class": "warning",
             "targets": {
-              "el9-gcp": "failure"
+              "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-16T21:43:47Z"
+            "tested_at": "2026-12-17T02:30:32Z"
           },
-          "coverage_state": "acceptance-failing",
+          "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
@@ -3537,15 +3564,16 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:48Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-21T12:49:49Z",
             "8.22.0": "2026-10-28T02:16:04Z",
             "8.22.2": "2026-11-19T02:32:52Z",
-            "8.22.3": "2026-12-03T02:19:47Z"
+            "8.22.3": "2026-12-03T02:19:47Z",
+            "8.22.4": "2026-12-17T02:30:32Z"
           }
         },
         "9": {
@@ -3591,7 +3619,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:23Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3601,9 +3629,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -3611,7 +3639,7 @@
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:04Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -3658,7 +3686,7 @@
             "targets": {
               "ubuntu24-systemd": "warning"
             },
-            "tested_at": "2026-12-16T02:11:49Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3668,9 +3696,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:49Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
@@ -3678,7 +3706,7 @@
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-16T02:11:49Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -3729,9 +3757,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:24Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {}
         },
@@ -3770,9 +3798,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {}
         },
@@ -3810,14 +3838,14 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -3859,9 +3887,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {}
         },
@@ -3896,7 +3924,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-12T02:15:26Z"
+            "tested_at": "2026-12-17T02:12:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3906,9 +3934,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:30Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -3916,7 +3944,7 @@
             "8.22.0": "2026-10-22T03:03:13Z",
             "8.22.2": "2026-11-19T02:14:07Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:30Z"
+            "8.22.4": "2026-12-17T02:12:55Z"
           }
         },
         "9": {
@@ -3966,9 +3994,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:54Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -3976,7 +4004,7 @@
             "8.22.0": "2026-10-22T03:03:14Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:54Z"
           }
         },
         "9": {
@@ -4016,7 +4044,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-16T02:11:50Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -4026,9 +4054,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "10f6179",
-            "last_run_id": "49699227660",
-            "tested_at": "2026-12-16T02:11:51Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:45Z",
@@ -4036,7 +4064,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:02Z",
-            "8.22.4": "2026-12-16T02:11:51Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -4079,7 +4107,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-13T02:16:25Z"
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -4089,9 +4117,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7913777",
-            "last_run_id": "49055408979",
-            "tested_at": "2026-12-13T02:16:22Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
@@ -4099,7 +4127,7 @@
             "8.22.0": "2026-10-18T02:19:25Z",
             "8.22.2": "2026-11-19T02:14:08Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-13T02:16:25Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -4142,7 +4170,7 @@
             "targets": {
               "el9": "warning"
             },
-            "tested_at": "2026-12-13T02:16:23Z"
+            "tested_at": "2026-12-17T02:12:48Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -4152,9 +4180,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7913777",
-            "last_run_id": "49055408979",
-            "tested_at": "2026-12-13T02:16:20Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -4162,7 +4190,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:07Z",
-            "8.22.4": "2026-12-13T02:16:23Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -4205,7 +4233,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-12T02:15:25Z"
+            "tested_at": "2026-12-17T02:12:51Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -4215,9 +4243,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:27Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
@@ -4225,7 +4253,7 @@
             "8.22.0": "2026-10-18T02:19:27Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-12T02:15:27Z"
+            "8.22.4": "2026-12-17T02:12:51Z"
           }
         },
         "9": {
@@ -4271,9 +4299,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:25Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:36Z",
@@ -4281,7 +4309,7 @@
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:09Z",
             "8.22.3": "2026-11-22T02:14:04Z",
-            "8.22.4": "2026-12-12T02:15:25Z"
+            "8.22.4": "2026-12-17T02:12:50Z"
           }
         },
         "9": {
@@ -4318,9 +4346,9 @@
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
@@ -4328,7 +4356,7 @@
             "8.22.0": "2026-10-18T02:19:24Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:53Z"
           }
         },
         "9": {
@@ -4365,9 +4393,9 @@
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:24Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:52Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:38Z",
@@ -4375,7 +4403,7 @@
             "8.22.0": "2026-10-18T02:19:23Z",
             "8.22.2": "2026-11-19T02:14:07Z",
             "8.22.3": "2026-11-22T02:14:01Z",
-            "8.22.4": "2026-12-12T02:15:24Z"
+            "8.22.4": "2026-12-17T02:12:52Z"
           }
         },
         "9": {
@@ -4412,9 +4440,9 @@
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:26Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:49Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -4422,7 +4450,7 @@
             "8.22.0": "2026-10-18T02:19:26Z",
             "8.22.2": "2026-11-19T02:14:07Z",
             "8.22.3": "2026-11-22T02:14:02Z",
-            "8.22.4": "2026-12-12T02:15:26Z"
+            "8.22.4": "2026-12-17T02:12:49Z"
           }
         },
         "9": {
@@ -4460,9 +4488,9 @@
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "7162e88",
-            "last_run_id": "48917990528",
-            "tested_at": "2026-12-12T02:15:24Z"
+            "last_harness_sha": "dc7df62",
+            "last_run_id": "49957272422",
+            "tested_at": "2026-12-17T02:12:50Z"
           },
           "validated_versions": {}
         },

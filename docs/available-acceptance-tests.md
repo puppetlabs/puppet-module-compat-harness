@@ -68,7 +68,7 @@ Modules whose upstream repository contains acceptance tests. ✅ run in CI; ⛔ 
 | ✅ | [saz-puppet-timezone](https://github.com/saz/puppet-timezone) |
 | ⛔ | [treydock-puppet-kdump](https://github.com/treydock/puppet-kdump) |
 
-## Modules Without Acceptance Tests (18)
+## Modules Without Acceptance Tests (19)
 
 Repos where no acceptance-test entrypoint exists upstream. Unit coverage alone is full coverage for these modules.
 
@@ -84,6 +84,7 @@ Repos where no acceptance-test entrypoint exists upstream. Unit coverage alone i
 | [puppet-format](https://github.com/voxpupuli/puppet-format) |
 | [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) |
 | [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) |
+| [puppet-patching_as_code](https://github.com/jst-cyr/puppet-patching_as_code) |
 | [puppet-prometheus_reporter](https://github.com/voxpupuli/puppet-prometheus_reporter) |
 | [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) |
 | [puppet-windows_firewall](https://github.com/voxpupuli/puppet-windows_firewall) |
