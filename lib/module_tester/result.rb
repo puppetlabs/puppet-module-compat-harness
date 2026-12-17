@@ -10,6 +10,8 @@ module ModuleTester
     :ref,
     :test_mode,
     :profile,
+    :ruby_version,
+    :ruby_version_source,
     :started_at,
     :metadata_status,
     :metadata_message,
@@ -34,6 +36,12 @@ module ModuleTester
         ref: ref,
         test_mode: test_mode,
         profile: profile_name,
+        # The Ruby this run actually executed under, and where CI got it from
+        # ('module' = the module's ruby_version override, 'profile' = the
+        # profile's own). CI exports RUNNER_RUBY_VERSION_SOURCE; local runs
+        # have no override mechanism, so they default to 'profile'.
+        ruby_version: RUBY_VERSION,
+        ruby_version_source: ruby_version_source,
         started_at: Time.now.utc.iso8601,
         metadata_status: 'requires_manual_review',
         metadata_message: '',
@@ -47,6 +55,10 @@ module ModuleTester
         stages: [],
         compatibility_state: 'inconclusive'
       )
+    end
+
+    def ruby_version_source
+      ENV['RUNNER_RUBY_VERSION_SOURCE'].to_s.strip == 'module' ? 'module' : 'profile'
     end
 
     def failed_stage(name, message)

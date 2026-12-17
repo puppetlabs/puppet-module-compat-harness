@@ -556,6 +556,19 @@ test."
   pin to `>= 3.2, < 3.5`, since the harness's own bootstrap now runs under
   either Ruby depending on which profile's job it is.
 
+  **Follow-up: per-module override.** A module whose own toolchain needs a
+  different Ruby than its profile provides (e.g.
+  `overlookinfra-file_transfer-agent`, whose `choria-mcorpc-support >= 2.28.0`
+  needs Ruby >= 3.4 and so cannot bundle under the Puppet 8 profiles' 3.2) can
+  set an optional `ruby_version` map in `config/modules.json`, keyed by profile
+  name (`{"8-latest-maintained": "3.4"}`). The "Resolve Ruby version" step looks
+  up the active profile in that map first and falls back to the profile's own
+  `ruby_version`; profiles without an entry are unchanged. The result is
+  recorded as `ruby_version` / `ruby_version_source` (`profile` | `module`) in
+  `compatibility-report.json`. See `docs/module-ruby-version-override.md`. This
+  does not change the §8 finding: whether Puppet 8 survives Ruby 3.4 for a given
+  module (the `openssl` crash above) is exactly what such an override exposes.
+
   **Still genuinely open** (unaffected by any of the above): whether bundler
   2.5.22 behaves correctly under Ruby 3.4, and whether `bootstrap.rb`'s
   split-Gemfile `json '< 2.7.0'` pin still behaves correctly under 3.4 — both

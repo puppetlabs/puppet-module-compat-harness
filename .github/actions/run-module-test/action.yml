@@ -85,6 +85,10 @@ inputs:
     description: "JSON array of root shell commands run over SSH on the GCP VM guest, after Puppet Core is installed and before Beaker starts (provisioner=gcp only; acceptanceTarget.vm_setup_commands)"
     required: false
     default: '[]'
+  ruby-version-overrides:
+    description: "JSON object mapping profile name to a Ruby X.Y version (the module's ruby_version from config/modules.json). When the active profile has an entry it replaces the profile's own ruby_version; otherwise the profile's is used."
+    required: false
+    default: '{}'
 
 runs:
   using: composite
@@ -146,25 +150,42 @@ runs:
         sudo apt-get update -qq
         sudo apt-get install -y -qq sshpass
 
-    - name: Resolve Ruby version from profile
+    - name: Resolve Ruby version (profile, or module override)
       id: resolve_ruby
       shell: bash
+      # Both values reach the script as env vars, never interpolated into the
+      # script text (same hardening as PROFILE_NAME): the overrides map traces
+      # back to config/modules.json content.
       env:
         PROFILE_NAME: ${{ inputs.profile }}
+        RUBY_VERSION_OVERRIDES: ${{ inputs.ruby-version-overrides }}
       run: |
         set -euo pipefail
-        version=$(python -c "
-        import json, os, sys
+        # Prints "<version> <source>"; source is 'module' when the module's
+        # ruby_version map has an entry for the active profile, else 'profile'.
+        resolved=$(python -c "
+        import json, os, re, sys
         with open('profiles/puppet_profiles.json') as f:
             data = json.load(f)
         name = os.environ['PROFILE_NAME']
         match = next((p for p in data['profiles'] if p['name'] == name), None)
         if not match:
             sys.exit(f\"Profile '{name}' not found in profiles/puppet_profiles.json\")
-        print(match['ruby_version'])
+        overrides = json.loads(os.environ.get('RUBY_VERSION_OVERRIDES') or '{}')
+        if not isinstance(overrides, dict):
+            overrides = {}  # e.g. 'null' when the module has no ruby_version
+        if name in overrides:
+            version, source = overrides[name], 'module'
+            if not isinstance(version, str) or not re.fullmatch(r'\d+\.\d+', version):
+                sys.exit(f'Invalid module ruby_version override for profile {name}: {version!r} (expected X.Y)')
+        else:
+            version, source = match['ruby_version'], 'profile'
+        print(version, source)
         ")
-        echo "Resolved ruby_version=$version for profile '$PROFILE_NAME'"
+        read -r version source <<< "$resolved"
+        echo "Resolved ruby_version=$version (source: $source) for profile '$PROFILE_NAME'"
         echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "source=$source" >> "$GITHUB_OUTPUT"
 
     - name: Set up Ruby
       uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
@@ -207,6 +228,8 @@ runs:
         RUNNER_VM_IMAGE: ${{ inputs.vm-image }}
         RUNNER_BEAKER_ENV: ${{ inputs.beaker-env-json }}
         RUNNER_VM_SETUP_COMMANDS: ${{ inputs.vm-setup-commands }}
+        # Recorded as ruby_version_source in compatibility-report.json.
+        RUNNER_RUBY_VERSION_SOURCE: ${{ steps.resolve_ruby.outputs.source }}
       run: |
         runner_args=(
           --modules-file .tmp/single-module.json

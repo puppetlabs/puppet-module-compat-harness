@@ -85,6 +85,7 @@ Field definitions for each module item:
 - `id` (optional, string): Stable identifier for reporting/artifacts. Allowed characters: letters, numbers, `_`, `.`, `-`.
 - `os` (optional, string): Allowed values are `ubuntu-latest`, `windows-latest`, `macos-latest`. The workflow uses this to choose `runs-on`. Defaults to `ubuntu-latest` when omitted.
 - `prereqs` (optional, object): Package-manager specific prerequisites.
+- `ruby_version` (optional, object): Per-module Ruby override, keyed by profile name from `profiles/puppet_profiles.json` (e.g. `{"8-latest-maintained": "3.4"}`). Values are `X.Y` strings (`"3.4"`, not `"3"` or `"3.4.1"`). When the active profile has an entry it replaces that profile's `ruby_version` for the module's jobs; other profiles are unchanged. A key that is not a profile name fails validation. Use only when the module's own toolchain needs a Ruby its profile doesn't provide, and state why in the PR. See `docs/module-ruby-version-override.md`.
 
 `prereqs` subfields (each optional):
 
@@ -106,6 +107,7 @@ Rules for each package list:
 - Missing required `repo`.
 - Extra unexpected keys in module objects.
 - Empty package names in `prereqs` lists.
+- `ruby_version` keyed by a Puppet major (`"8"`) or a typo instead of an exact profile name, or valued `"3"`/`"3.4.1"`.
 - Invalid `id` characters.
 - Invalid `repo` format (must start with `https://` or `git@`).
 

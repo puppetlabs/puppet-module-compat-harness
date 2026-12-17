@@ -57,6 +57,8 @@ module ModuleTester
         ref: result[:ref],
         test_mode: result[:test_mode],
         profile: result[:profile],
+        ruby_version: result[:ruby_version],
+        ruby_version_source: result[:ruby_version_source],
         started_at: result[:started_at],
         metadata_status: result[:metadata_status],
         metadata_message: result[:metadata_message],

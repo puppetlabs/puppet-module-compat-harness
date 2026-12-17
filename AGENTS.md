@@ -51,7 +51,8 @@ must **not** be pre-emptively marked incompatible.
 1. Inspect the target module repository first (do not skip this step). If the module is not present locally, agents MUST fetch and analyze the remote repository (e.g., via GitHub API or by cloning/downloading the repo) to discover acceptance tests and other required files. Acceptance test discovery must NOT be limited to the local workspace.
 2. Add a module object under `modules` in `config/modules.json`.
 3. **Insert Vox Pupuli modules first and alternative maintainers second.** Keep all `voxpupuli/*` entries grouped at the top and sorted alphabetically by repo name (the segment after the final `/`, lowercase, case-insensitive). Keep all non-`voxpupuli` entries grouped at the bottom and sorted alphabetically by explicit `id`. This preserves a clean primary Vox Pupuli block while keeping alternative maintainer jobs easy to identify in the GitHub Actions UI.
-4. Set `repo` (required) and `acceptance` (required — see below), optionally `ref`, `id`, `os`, and `prereqs`.
+4. Set `repo` (required) and `acceptance` (required — see below), optionally `ref`, `id`, `os`, `prereqs`, and `ruby_version`.
+   - `ruby_version` is a per-module Ruby override keyed by exact profile name (e.g. `{"8-latest-maintained": "3.4"}`, values `X.Y`). Add it only with evidence that the module's own toolchain needs a Ruby its profile doesn't provide, and state why in the PR. Do not add it speculatively; keys must be profile names in `profiles/puppet_profiles.json` (validated). See `docs/module-ruby-version-override.md`.
 5. Default behavior when omitted:
    - `ref`: treated as `main` by runner logic.
    - `os`: defaults to `ubuntu-latest` in workflow behavior.
