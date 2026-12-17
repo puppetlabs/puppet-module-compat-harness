@@ -567,7 +567,7 @@ test."
   recorded as `ruby_version` / `ruby_version_source` (`profile` | `module`) in
   `compatibility-report.json`. See `docs/module-ruby-version-override.md`. This
   does not change the §8 finding: whether Puppet 8 survives Ruby 3.4 for a given
-  module (the `openssl` crash above) is exactly what such an override exposes.
+  module (the `openssl` crash above) is exactly what such an override exposes. First result: `overlookinfra-file_transfer-agent` passed on Puppet 8.22.4 under Ruby 3.4.13 (458 examples, 0 failures; the `openssl` crash did not occur for its small Gemfile), while Puppet 9 stayed on the profile's Ruby 4.0.
 
   **Still genuinely open** (unaffected by any of the above): whether bundler
   2.5.22 behaves correctly under Ruby 3.4, and whether `bootstrap.rb`'s

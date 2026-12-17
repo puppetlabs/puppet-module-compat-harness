@@ -1,6 +1,6 @@
 # Per-module Ruby version override — plan
 
-Status: **implemented** on branch `module-ruby-version-override` (pending live validation, see Validation §3-5). Test subject: `overlookinfra-file_transfer-agent` (PR #44).
+Status: **implemented and live-validated** (PR #45). Test subject: `overlookinfra-file_transfer-agent` (PR #44): Puppet 8 on Ruby 3.4 via the override passed (run 50180276087); Puppet 9 stayed on Ruby 4.0 (run 50180281188).
 
 ## Problem
 
