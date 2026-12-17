@@ -995,6 +995,10 @@
       "repo": "https://github.com/overlookinfra/file_transfer-agent",
       "ref": "main",
       "id": "overlookinfra-file_transfer-agent",
+      "ruby_version": {
+        "8-latest-maintained": "3.4",
+        "8-previous-maintained": "3.4"
+      },
       "acceptance": {
         "enabled": false,
         "status": "none"
