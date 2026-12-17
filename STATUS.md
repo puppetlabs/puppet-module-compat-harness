@@ -3,7 +3,7 @@
 > Auto-generated from `status/ledger.json` by `scripts/render_status_dashboard.py`.
 > Do not edit by hand — changes will be overwritten on the next run.
 
-**Generated:** 2026-12-17 03:09 UTC  
+**Generated:** 2026-12-17 04:20 UTC  
 **Staleness threshold:** 30 days
 
 ## Summary
@@ -42,8 +42,8 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 
 | Metric | Count |
 |---|---|
-| Unit-tested | 74 |
-| &nbsp;&nbsp;• unit pass | 68 |
+| Unit-tested | 75 |
+| &nbsp;&nbsp;• unit pass | 69 |
 | &nbsp;&nbsp;• unit fail | 6 |
 | Acceptance-enabled (running) | 50 |
 | &nbsp;&nbsp;• acceptance run | 50 |
@@ -52,8 +52,8 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | ⛔ Acceptance blocked (tests exist, can't run here) | 5 |
 | 🚧 Acceptance pending (tests exist, not yet wired) | 1 |
 | No acceptance tests (N/A) | 19 |
-| **Fully compatible** (unit pass + acceptance pass or N/A) | **58** |
-| Never tested | 1 |
+| **Fully compatible** (unit pass + acceptance pass or N/A) | **59** |
+| Never tested | 0 |
 | Stale | 0 |
 
 ## Active Modules
@@ -96,7 +96,7 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-hiera](https://github.com/voxpupuli/puppet-hiera) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
-| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ | el9-systemd:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
+| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ | el9-systemd:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:❌ | 9.1.3, 9.1.4 | 2026-12-17 |
 | [puppet-keepalived](https://github.com/voxpupuli/puppet-keepalived) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-kibana](https://github.com/jst-cyr/puppet-kibana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
@@ -108,7 +108,7 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | [puppet-nsswitch](https://github.com/voxpupuli/puppet-nsswitch) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-openldap](https://github.com/voxpupuli/puppet-openldap) | ✅ | debian12-gcp:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | debian12-gcp:❌ | — | 2026-12-17 |
 | [puppet-openssl](https://github.com/voxpupuli/puppet-openssl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
-| [puppet-patching_as_code](https://github.com/jst-cyr/puppet-patching_as_code) | ✅ | N/A | 8.22.4 | — | N/A | — | 2026-12-17 |
+| [puppet-patching_as_code](https://github.com/jst-cyr/puppet-patching_as_code) | ✅ | N/A | 8.22.4 | ✅ | N/A | 9.1.5 | 2026-12-17 |
 | [puppet-php](https://github.com/voxpupuli/puppet-php) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-posix_acl](https://github.com/voxpupuli/puppet-posix_acl) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-postfix](https://github.com/voxpupuli/puppet-postfix) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
@@ -123,7 +123,7 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | [puppet-squid](https://github.com/voxpupuli/puppet-squid) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
-| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:❌ | 9.0.0, 9.1.0, 9.1.3, 9.1.4 | 2026-12-17 |
+| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ | el9-gcp:✅ | 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-gcp:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-telegraf](https://github.com/voxpupuli/puppet-telegraf) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-unattended_upgrades](https://github.com/voxpupuli/puppet-unattended_upgrades) | ✅ | ubuntu24-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | ubuntu24-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-17 |
 | [puppet-vault_lookup](https://github.com/voxpupuli/puppet-vault_lookup) | ✅ | ⛔ blocked | — | ✅ | ⛔ blocked | — | 2026-12-17 |
