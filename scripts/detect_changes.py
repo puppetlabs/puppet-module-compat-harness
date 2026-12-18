@@ -7,9 +7,20 @@ See docs/lean-testing-and-status-ledger-design.md. Rules:
       (manual workflow_dispatch AND lean == false)
 
   else include a module IF
-      its ledger status is NOT green (never-tested / unit-failing / acceptance-failing), OR
+      its ledger status is NOT green (never-tested / unit-failing / acceptance-failing)
+        AND it has no known-issue label for this Puppet major (see below), OR
       it is stale (not tested in > STALE_DAYS), OR
       it had an upstream commit on its ref within the window (GitHub API)
+
+Known issues (config/known-issues.json, module id -> Puppet major -> reason/since):
+a label for the CURRENT major only waives the "ledger status is not green" rule —
+a known-red module is not re-tested nightly. Every other rule still applies, so a
+labeled module is re-tested when the harness changes (run_all, which includes any
+profiles/ bump), on an upstream commit in the window, or when stale. Such skips
+are recorded with a `known-issue` reason and `known_issue: true`. An absent file
+means no labels; an unreadable/malformed file also means no labels (fail safe) but
+is reported loudly with a ::warning:: annotation. Labels are added by humans and
+auto-cleared on green by scripts/clear_known_issues.py; this script never edits them.
 
 Everything else is skipped and recorded with a reason. Any indeterminate signal
 (git failure, API error, non-GitHub host) fails safe by INCLUDING the module.
@@ -39,6 +50,7 @@ Outputs:
 Environment:
   MODULES_FILE          config/modules.json
   LEDGER_FILE           status/ledger.json
+  KNOWN_ISSUES_FILE     config/known-issues.json (optional; absent = no labels)
   OUTPUT_FILE           .tmp/change-decisions.json
   WINDOW_HOURS          upstream/harness change window (default 48)
   STALE_DAYS            staleness threshold (default 30)
@@ -63,7 +75,11 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ledger_lib import load_modules_config, sanitize_ledger_modules  # noqa: E402
+from ledger_lib import (  # noqa: E402
+    load_known_issues,
+    load_modules_config,
+    sanitize_ledger_modules,
+)
 
 SHARED_MATERIAL_PATHS = [
     'lib', 'bin', 'profiles', 'scripts', 'Gemfile', 'Gemfile.lock',
@@ -72,6 +88,10 @@ SHARED_MATERIAL_PATHS = [
 NOT_GREEN_STATES = {'never-tested', 'unit-failing', 'acceptance-failing'}
 DEFAULT_MAJOR = '8'
 _GITHUB_URL = re.compile(r'https?://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$')
+
+
+def escape_annotation(value):
+    return value.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
 
 
 def major_slice(entry, major):
@@ -156,6 +176,7 @@ def upstream_changed(repo_url, ref, since_iso, token, api_base):
 def main():
     modules_file = os.environ.get('MODULES_FILE', 'config/modules.json')
     ledger_file = os.environ.get('LEDGER_FILE', 'status/ledger.json')
+    known_issues_file = os.environ.get('KNOWN_ISSUES_FILE', 'config/known-issues.json')
     output_file = os.environ.get('OUTPUT_FILE', '.tmp/change-decisions.json')
     window_hours = int(os.environ.get('WINDOW_HOURS', '48'))
     stale_days = int(os.environ.get('STALE_DAYS', '30'))
@@ -177,6 +198,11 @@ def main():
             # Sanitized: a forged future tested_at must not make lean mode skip a module.
             ledger_modules = sanitize_ledger_modules(json.load(handle).get('modules', {}))
 
+    known_issues, known_issues_error = load_known_issues(known_issues_file)
+    if known_issues_error:
+        print(f'::warning title=Known issues ignored::{escape_annotation(known_issues_error)}')
+        print(f'WARNING: {known_issues_error}', file=sys.stderr)
+
     harness_hit, harness_reason = harness_changed(window_hours, caller_workflow_file)
     if harness_hit:
         run_all, run_all_reason = True, harness_reason
@@ -196,8 +222,11 @@ def main():
             included.append({'id': module_id, 'reason': f'run_all: {run_all_reason}'})
             continue
 
+        known = (known_issues.get(module_id) or {}).get(major)
+        known_waives = bool(known) and coverage in NOT_GREEN_STATES
+
         reason = None
-        if coverage in NOT_GREEN_STATES:
+        if coverage in NOT_GREEN_STATES and not known_waives:
             reason = f'ledger status: {coverage}'
         else:
             stamp = last_tested(major_entry)
@@ -214,10 +243,20 @@ def main():
         else:
             stamp = last_tested(major_entry)
             when = stamp.strftime('%Y-%m-%d') if stamp else 'never'
-            skipped.append({
-                'id': module_id,
-                'reason': f'no upstream change in {window_hours}h; ledger {coverage}; last tested {when}',
-            })
+            if known_waives:
+                skipped.append({
+                    'id': module_id,
+                    'reason': (
+                        f"known-issue (Puppet {major}, since {known.get('since', '?')}): {known['reason']}; "
+                        f'ledger {coverage}; last tested {when}; waits for an upstream change, harness change, or {stale_days}d staleness'
+                    ),
+                    'known_issue': True,
+                })
+            else:
+                skipped.append({
+                    'id': module_id,
+                    'reason': f'no upstream change in {window_hours}h; ledger {coverage}; last tested {when}',
+                })
 
     decisions = {
         'generated_at': iso_z(now),
@@ -246,6 +285,9 @@ def main():
 
     print(f"Change detection (Puppet {major}): run_all={run_all} ({run_all_reason})")
     print(f"  included={len(included)} skipped={len(skipped)} of {len(config)} modules")
+    known_skipped = [item['id'] for item in skipped if item.get('known_issue')]
+    if known_skipped:
+        print(f"  known-issue skips ({len(known_skipped)}): {', '.join(known_skipped)}")
     return 0
 
 

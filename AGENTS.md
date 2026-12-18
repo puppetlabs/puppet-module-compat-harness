@@ -38,6 +38,7 @@ must **not** be pre-emptively marked incompatible.
 - `config/modules.schema.json`: schema for module config validation.
 - `config/beaker/setfiles/`: Beaker host definition files (one per acceptance target, e.g. `el9.yml`).
 - `scripts/validate_modules_config.py`: local schema validation helper.
+- `config/known-issues.json` (+ `config/known-issues.schema.json`, `scripts/validate_known_issues.py`): known-red labels, module id → Puppet **major** (e.g. `"9"`, not a profile name) → `{reason, since}`. See "Known Issues" below.
 - `.github/workflows/compatibility-runner-puppet8.yml` / `compatibility-runner-puppet9.yml`: CI pipeline and matrix execution, one self-contained caller per Puppet major (see `docs/puppet-core-9-dual-major-support.md` §4). They are deliberate near-copies — a diff between them should show only the profile name, concurrency-group suffix, `puppet-major` input, and cron hour; anything else is drift. Shared prepare/publish logic lives in `.github/actions/prepare-test-matrix` and `.github/actions/publish-compatibility-results` — see that doc's §12 for why these are composite actions, not a reusable workflow.
 - `profiles/puppet_profiles.json`: profile constraints used by the runner.
 - `docs/architecture-flow.md`: end-to-end architecture diagram and stage reference. Must be kept in sync with runner logic, classification rules, and CI workflow changes.
@@ -144,6 +145,7 @@ Run:
 ```bash
 python -m pip install --require-hashes -r requirements.txt
 python scripts/validate_modules_config.py --config config/modules.json --schema config/modules.schema.json
+python scripts/validate_known_issues.py
 ```
 
 Expected result:
@@ -177,6 +179,16 @@ When you need a narrow CI run, use workflow input `modules_json` with only new o
   2. **Test stage** (`acceptance`): runs untrusted module test code (Beaker/rspec) with **no secrets in the environment**. The runner strips `PUPPET_CORE_API_KEY`, `PASSWORD`, `USERNAME`, and `BUNDLE_RUBYGEMS___PUPPETCORE__PUPPET__COM` from the env before invoking tests. The setfile references the pre-built local image tag — no credentials are embedded in the setfile.
 - This design ensures third-party module test code cannot exfiltrate the API key.
 - Without an API key, acceptance falls back to the public FOSS puppet-agent from `yum.puppet.com` (capped at 8.10.0).
+
+## Known Issues (known-red labels)
+
+A module that is known-red on a Puppet major can be labeled in `config/known-issues.json` so the lean matrix stops re-testing it nightly on that major (see `docs/lean-testing-and-status-ledger-design.md` §3.1). The label waives only the "ledger status is not green" rule: `run_all` (including any `profiles/` version bump), an upstream commit, or staleness (> 30 days) still retest it.
+
+- **Humans add entries, by PR, with a `reason`** (what fails and why) and `since` (`YYYY-MM-DD`). Never auto-add an entry from a red run or a script. The module id must exist in `config/modules.json` and the key must be a `puppet_major` from `profiles/puppet_profiles.json`.
+- **The workflow only clears.** `scripts/clear_known_issues.py` (publish action, real runs only) removes the entry for the run's major when that module was tested in the run and went green. Do not hand-maintain removal for modules that turn green; do remove entries that are wrong.
+- **A label records a failure; it is not a workaround.** A module that cannot run because of Ruby 4 is incompatible on that major and needs an upstream fix — record that as the label's `reason` if it should stop being retested nightly; never add a `ruby_version` override to make it pass.
+- A label does not change the module's status: it stays red in `STATUS.md` (annotated with 🏷️ and the reason). Removal from the matrix is still a separate decision (see "Adding New Incompatibilities").
+- Run `python scripts/validate_known_issues.py` after any edit to the file. An invalid file is treated as "no labels" by CI (fail safe) and flagged loudly, so fix it promptly.
 
 ## Pinned GitHub Actions
 
@@ -212,6 +224,7 @@ To bump a pinned action:
 | Downgrade override rules (`lib/module_tester/adapters.rb`) | Downgrade overrides table — add, remove, or update trigger conditions and reclassification outcome |
 | Guardrails checks (`lib/module_tester/guardrails.rb`) | Guardrails row in stage table |
 | Acceptance adapter or Docker isolation model (`lib/module_tester/adapters.rb`, `lib/module_tester/docker.rb`) | Two-Stage Docker Isolation Model section; Docker Container Modes table; S1/S2S/S2D node labels in diagram; FOSS fallback description |
+| Known-issue labels (`config/known-issues.json`, `detect_changes.py` skip rule, `clear_known_issues.py`) | CI: Prepare "Known issues" text; CI: Publish step 4; `KI`/`CK` nodes in the diagram |
 | CI workflow (`.github/workflows/compatibility-runner-puppet8.yml`, `compatibility-runner-puppet9.yml`, `.github/actions/prepare-test-matrix/action.yml`, `.github/actions/publish-compatibility-results/action.yml`) | CI: Prepare section; diagram CI subgraph |
 | Reporting outputs (`lib/module_tester/reporting.rb`) | Reporting section |
 

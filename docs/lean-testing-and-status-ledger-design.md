@@ -95,11 +95,47 @@ include module  IF
     run_all, OR
     the module had an upstream commit on its ref within the last 48h, OR
     the module's ledger status is NOT green
-        (fail / not_compatible / never-tested), OR
+        (fail / not_compatible / never-tested)
+        AND it has no known-issue label for this Puppet major, OR
     the module is STALE (not tested in > STALE_DAYS days)
 ```
 
 Everything else is **skipped** and recorded in the skip manifest with a reason.
+
+**Known issues (waives only the "not green" rule).** A module that is known-red on a
+Puppet major would otherwise be re-tested every night to reproduce the same failure.
+`config/known-issues.json` (schema: `config/known-issues.schema.json`) lets a human
+label it:
+
+```json
+{ "puppet-boolean": { "9": { "reason": "Ruby 4: ... caps Ruby < 4", "since": "2026-12-18" } } }
+```
+
+- **Keyed by module id → Puppet major** (`"9"`), not profile name — profiles are rolling
+  current/previous, so a label must survive a patch-version bump. Ids are the same ids
+  used in `modules.json` / the ledger. `validate_known_issues.py` checks the schema, that
+  every id is in `modules.json`, and that every major is a `puppet_major` in
+  `profiles/puppet_profiles.json`.
+- **Only the "not green" rule is waived**, and only for the current major. `run_all`
+  (any material-path change, **including a `profiles/` Puppet version bump**), an upstream
+  commit in the window, and staleness (> `STALE_DAYS`) all still include the module, so
+  the label expires into a retest by itself at most every 30 days, and a labeled module
+  that is included runs and records its result normally. A labeled module that was never
+  tested on the major is included (never-tested has no `tested_at`, i.e. stale). Any
+  other indeterminate signal still fails safe by including.
+- Skips are recorded with a `known-issue` reason (and `known_issue: true`) in the
+  manifest/summary; skipped modules keep their previous ledger result, so the cell stays
+  red, and the dashboard annotates it with the reason.
+- **Humans add, the workflow only clears.** An entry is added by PR with a reason; it is
+  never auto-added on a red. On a real run, `clear_known_issues.py` removes the entry for
+  the run's major when the module was tested that run and its fresh ledger slice is green
+  (unit, plus acceptance when disposition is `running`; warning-class = green). The bot
+  commits the change with the cleared module and old reason in the commit body.
+- A missing file means no labels. A malformed file fails safe — treated as no labels, so
+  everything keeps being tested — with a `::warning::` annotation and a (non-blocking)
+  red validate step so it is fixed, not ignored.
+- Not for Ruby 4 workarounds: a module that cannot run on Ruby 4 is incompatible on that
+  major and needs an upstream fix; never paper over it with a `ruby_version` override.
 
 **Manual runs (`workflow_dispatch`).** A `lean` boolean input (default **true**)
 controls whether manual runs filter. Manual runs are most often used to test a
@@ -175,7 +211,8 @@ usable here — it returns SHAs but no commit dates.
 ### 3.4 Not-green re-inclusion (transient failures + real reds)
 
 The lean matrix reads the ledger and force-includes any module whose last recorded
-status is not green. This makes recovery self-healing:
+status is not green (except a module labeled as a known issue for the major under
+test — see the "Known issues" paragraph in §3.1). This makes recovery self-healing:
 
 - A network/timeout blip fails a run. That module is now "not green" in the ledger.
   It is **automatically re-tested on the next nightly** and included in any full
@@ -452,6 +489,7 @@ empty matrix skips the job instead of failing the workflow (see §3.6).
 | `status/ledger.json`, `STATUS.md` (on `main`) | **New.** Committed by the publish job. |
 | `KNOWN_COMPATIBLE.md` | Becomes generated output (was hand-maintained). |
 | `docs/architecture-flow.md` | Update per project rule when runner/CI stages change. |
+| `config/known-issues.json` + `.schema.json`, `scripts/validate_known_issues.py`, `scripts/clear_known_issues.py` | **New (known issues, §3.1).** Human-owned known-red labels per module/major; validator; publish-step auto-clear on green. `detect_changes.py` and `render_status_dashboard.py` read the file. |
 
 ---
 

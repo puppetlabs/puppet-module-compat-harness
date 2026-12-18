@@ -48,6 +48,10 @@ inputs:
     description: 'Staleness threshold in days (for the dashboard staleness column)'
     required: false
     default: '30'
+  puppet-major:
+    description: "Puppet major this caller tests ('8' | '9'); scopes known-issue auto-clear to that major"
+    required: false
+    default: '8'
 
 runs:
   using: composite
@@ -85,6 +89,7 @@ runs:
     # manual dispatch of the configured fleet). An ad-hoc modules_json
     # override is a throwaway experiment and must not write committed state.
     - name: Update status ledger
+      id: ledger
       if: always() && inputs.modules-json == ''
       shell: bash
       run: |
@@ -97,6 +102,22 @@ runs:
         KNOWN_INCOMPATIBLE_FILE: KNOWN_INCOMPATIBLE.md
         KNOWN_DEPRECATED_FILE: KNOWN_DEPRECATED.md
 
+    # Auto-clear known-issue labels for modules that went green on this major
+    # (never adds labels; humans add them by PR). Runs only on a fresh ledger,
+    # so a failed ledger update can never clear labels from stale data.
+    - name: Clear known issues
+      if: always() && inputs.modules-json == '' && steps.ledger.outcome == 'success'
+      shell: bash
+      run: |
+        set -euo pipefail
+        python scripts/clear_known_issues.py
+      env:
+        STATUS_ROOT: all-artifacts
+        LEDGER_FILE: status/ledger.json
+        KNOWN_ISSUES_FILE: config/known-issues.json
+        PUPPET_MAJOR: ${{ inputs.puppet-major }}
+        CLEARED_NOTES_FILE: .tmp-known-issues-cleared.txt
+
     - name: Render status dashboard
       if: always() && inputs.modules-json == ''
       shell: bash
@@ -104,6 +125,7 @@ runs:
         set -euo pipefail
         python scripts/render_status_dashboard.py
       env:
+        KNOWN_ISSUES_FILE: config/known-issues.json
         LEDGER_FILE: status/ledger.json
         MODULES_FILE: config/modules.json
         STATUS_FILE: STATUS.md
@@ -129,9 +151,14 @@ runs:
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git add status/ledger.json STATUS.md KNOWN_COMPATIBLE.md docs/available-acceptance-tests.md
+        if [ -f config/known-issues.json ]; then git add config/known-issues.json; fi
         if git diff --cached --quiet; then
           echo "No status changes to commit."
           exit 0
         fi
-        git commit -m "chore(status): update compatibility ledger and dashboard [skip ci]"
+        # Body lists any known-issue labels cleared this run (written by clear_known_issues.py).
+        { echo "chore(status): update compatibility ledger and dashboard [skip ci]"
+          if [ -s .tmp-known-issues-cleared.txt ]; then echo; cat .tmp-known-issues-cleared.txt; fi
+        } > .tmp-commit-msg.txt
+        git commit -F .tmp-commit-msg.txt
         git push origin "HEAD:${GITHUB_REF_NAME}"
