@@ -1,6 +1,6 @@
 # Design: Multi-Host Acceptance Testing (GCP VM Topologies)
 
-**Status:** Proposed — no implementation yet. Phase 0 spike gates everything else.
+**Status:** Proposed — no implementation yet. Phase 0 spike complete (2026-12-18): GCP multi-host is viable; see §4.5.
 **Author:** (harness maintainers, via planning discussion with Claude Code)
 **Date:** 2026-12-18
 **Branch:** `multi-host-acceptance`
@@ -93,13 +93,14 @@ Verified against the upstream repository (`simp/pupmod-simp-nfs`):
 These are the non-obvious facts established while planning. Findings 2-3 come
 from reading upstream source and have **not** yet been confirmed by a live run.
 
-### 4.1 Provisioning model is one VM per call
+### 4.1 Provisioning model is one VM per call — **confirmed by spike**
 
 `ProvisionService#provision(image, run_url:)` sends one image and returns the
-first target of the returned inventory. The request body's `VMs` field is an
-array, so the service *may* accept several images per request, but this is
-unverified. The safe design provisions N times sequentially; a single batched
-call is an optimization to take only if the spike shows it works.
+first target of the returned inventory. **Spike result:** a request with two
+`VMs` entries returns HTTP 200 but provisions **one** VM, listed **twice** in
+`ssh_nodes` with the same `uri` and `uuid`. Batching does not work. A consumer
+must therefore provision N times sequentially **and deduplicate by `uuid`** —
+naively trusting the target count would configure one machine as two hosts.
 
 ### 4.2 `beaker:suites` overrides the harness's setfile
 
@@ -128,21 +129,38 @@ matches `(puppet|openvox)\d+`, so calling `install_puppet` would fail.
 `BEAKER_provision=no` changes inside beaker-rspec (e.g. whether it skips
 validate/configure steps the suite relies on). A live run decides this.
 
-### 4.4 Networking is the load-bearing unknown
+### 4.4 Networking — **resolved by spike (see §4.5)**
 
-Nothing in the existing docs establishes that VMs from this service can reach
-each other. For NFS the hosts need to talk on 2049/111 (and mountd/statd
-ports); SIMP's specs also use `host_networks(hosts[0])` for trusted nets.
-Unknown:
-
-- whether concurrently provisioned VMs share a VPC/subnet;
-- whether the `ip` the service returns is internal or external (determines
-  which address peers must use);
-- whether firewall rules permit east-west traffic.
+For NFS the hosts need to talk on 2049/111 (and mountd ports); SIMP's specs
+also use `host_networks(hosts[0])` for trusted nets. The spike established
+that VMs share a VPC and can reach each other on **internal** addresses only;
+the `uri` the service returns is the external NAT address, which is not usable
+for peer traffic.
 
 GCP VPCs also do not support multicast/broadcast (see
 `vm-based-acceptance-testing.md` §9) — not an NFS problem, but a standing
 constraint on any future multi-host module.
+
+### 4.5 Phase 0 spike results (2026-12-18)
+
+Throwaway workflow on a `pull_request` run of this branch (draft PR #46);
+second run valid, first run invalidated by the duplicate-VM finding in §4.1.
+Image `rocky-linux-cloud/rocky-linux-9`.
+
+| Question | Result |
+|---|---|
+| Batch two VMs in one request (R3) | **No.** Returns 1 distinct VM listed twice. Provision sequentially; dedupe by `uuid`. |
+| Shared network (R1) | **Yes.** Both VMs on `projects/1079112402178/networks/devvpc1`, zone `us-west1-c`, internal addresses `10.217.0.29` and `10.217.0.30` (each a `/32` on `eth0`). |
+| VM-to-VM on internal IPs | **Open:** TCP 22, 2049, 111, 20048 (with `nc` listeners on B, A→B); ICMP ping works (~0.7 ms). B→A on 22 open. |
+| VM-to-VM on external (`uri`) IPs (R2) | **Not usable.** Only TCP 22 is open; 2049/111/20048 closed; ICMP fails. The `uri` is external NAT, so peers must use the **internal** IP. |
+| Where to get the internal IP | The GCE metadata server on each VM: `http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/ip` (header `Metadata-Flavor: Google`). The service's response does not carry it. |
+| Host firewall | `firewalld` is `active` on the stock Rocky 9 image, yet the test ports were open from the peer. SIMP's modules manage the firewall themselves, so this still needs a Phase 3 check. |
+| Python / nc | `python3` present; `nmap-ncat` installs via `dnf`. |
+| Teardown | Both uuids tore down with HTTP 200. |
+
+Consequences for the design: `configure_peers` (§5.4) must read each VM's
+internal IP from the metadata server over SSH and write `/etc/hosts` with those
+addresses; Beaker's SSH still uses the external `uri`.
 
 ## 5. Design
 
@@ -191,7 +209,7 @@ Design choices:
 | `scripts/build_matrix.rb` | Emit `vm_hosts`, `acceptance_rake_task` on VM matrix entries | None — omitted/empty when unset |
 | `.github/actions/run-module-test/action.yml` | New inputs `vm-hosts`, `acceptance-rake-task`; forward as `--vm-hosts JSON`, `--acceptance-rake-task` | None — default empty |
 | `lib/module_tester/runner.rb` | Parse `--vm-hosts`, `--acceptance-rake-task`; defaults `[]` / `nil` | None |
-| `lib/module_tester/provision_service.rb` | New `provision_many(images, run_url:)` → `[hosts, stages]`; returns every host already created if a later one fails | New method; `provision` untouched |
+| `lib/module_tester/provision_service.rb` | New `provision_many(images, run_url:)` → `[hosts, stages]`; N sequential calls deduped by `uuid` (batching does not work, §4.1); returns every host already created if a later one fails | New method; `provision` untouched |
 | `lib/module_tester/vm.rb` | New `write_multi_host_setfile(hosts_with_keys, platforms)`; new `configure_peers` (see §5.4) | New methods only |
 | `lib/module_tester/adapters.rb` | One early branch in `prepare_gcp_acceptance_env`: `return prepare_gcp_multi_host_env(...) if @options[:vm_hosts].any?`. Teardown in `run_acceptance` generalizes from one uuid to a list. Acceptance command honors `acceptance_rake_task`. | Single-VM path code is not edited; teardown variable change is covered by regression tests (§8) |
 | `docs/vm-based-acceptance-testing.md` | Revise the "Not multi-node" non-goal to point here | Docs only |
@@ -249,9 +267,9 @@ of whatever beaker-rspec does or skips under `BEAKER_provision=no`.
 
 | # | Risk / question | Evidence level | Resolution |
 |---|---|---|---|
-| R1 | VMs cannot reach each other (isolated networks / no east-west firewall rule) | **Unknown** | Phase 0 spike; if fatal, GCP multi-host is dead and this design is withdrawn |
-| R2 | `ip` returned is external; peers need internal addresses | **Unknown** | Phase 0 spike; `configure_peers` uses whichever address works |
-| R3 | Service cannot batch VMs in one request | Unknown, low impact | Sequential `provision` ×N is the baseline |
+| R1 | VMs cannot reach each other (isolated networks / no east-west firewall rule) | **Resolved — measured (§4.5)**: shared VPC, internal IPs reachable on NFS ports | none |
+| R2 | `ip` returned is external; peers need internal addresses | **Resolved — measured (§4.5)**: `uri` is external and blocks NFS ports; peers must use the internal IP from the metadata server | `configure_peers` reads it over SSH |
+| R3 | Service cannot batch VMs in one request | **Resolved — measured (§4.5)**: batch returns one VM twice | Sequential `provision` ×N with `uuid` dedupe |
 | R4 | `BEAKER_provision=no` has side effects in beaker-rspec beyond skipping `install_puppet` | Source-read, unverified | Phase 3 live run |
 | R5 | The `default`-suite specs lock out the runner's SSH (they manage firewall/SSH via SIMP modules) | Plausible; spec comments show upstream already handles it | Phase 3 |
 | R6 | Runtime exceeds job timeout / TTL (3 VMs, several reboots) | Unknown | Measure in Phase 3 |
@@ -290,7 +308,7 @@ ran from throwaway branches/PRs.
 
 | Phase | Scope | Exit criterion |
 |---|---|---|
-| **0 — Spike** | Throwaway workflow (not merged): provision 2 VMs, report returned IPs, SSH VM-to-VM, `nc` test on 2049/111, teardown | R1/R2 answered. **If VMs cannot reach each other, stop and reconsider.** |
+| **0 — Spike** | **Done 2026-12-18** (§4.5). Throwaway workflow removed from the branch. | R1-R3 answered; GCP multi-host is viable |
 | **1 — Plumbing** | Schema, validator, matrix, action inputs, runner options, `provision_many`, `Vm` additions, adapter branch, unit tests | Existing modules' matrix output unchanged; unit tests green |
 | **2 — `simp/nfs` entry** | Add via the `add-module` flow with an explicit non-voxpupuli `id`; `default` suite only; `acceptance_rake_task` and `beaker_env` set | Schema validation passes |
 | **3 — Live iteration** | Run on CI; fix what breaks (R4-R8). Anything built here must be proven necessary by a failing run; revert what a live test shows did not help | `nfs` default suite green on the VM topology |
