@@ -119,7 +119,7 @@ class BuildMatrixTests(unittest.TestCase):
         m = {"repo": "https://github.com/example/puppet-foo", "id": "foo",
              "acceptance": {"enabled": True, "targets": [
                  {"name": "docker-t", "setfile": "ubuntu24"},
-                 {"name": "vm-t", "provisioner": "gcp", "image": "debian-12"}]}}
+                 {"name": "vm-t", "provisioner": "gcp", "image": "debian-13"}]}}
         if rv is not None:
             m["ruby_version"] = rv
         return m
