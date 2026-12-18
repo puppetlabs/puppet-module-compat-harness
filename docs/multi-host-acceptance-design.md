@@ -218,10 +218,12 @@ Design choices:
 ### 5.3 Pipeline (multi-host branch)
 
 ```
+validate hosts/roles/rake task  (before anything is provisioned; §5.3.1)
 provision_many → for each host:
     prepare_vm (ephemeral root key, per host)
     install_puppet_core_vm
     run_vm_setup_commands        (reused unchanged; same commands on every host in v1)
+    write_fact_overrides         (reused unchanged; dotted BEAKER_FACTER_* from beaker_env)
 → configure_peers                (/etc/hosts + hostnames across all hosts)
 → write_multi_host_setfile       (N hosts, per-host roles/ip/key)
 → write harness nodeset into module's spec/acceptance/nodesets/
@@ -232,6 +234,33 @@ provision_many → for each host:
 Per-host stages are named with the host name (e.g. `prepare_vm_nfs-client`)
 so the report shows which host failed. Per-host prep runs sequentially in v1;
 parallelizing is an optimization only if wall-clock proves a problem.
+
+#### 5.3.1 Input validation and hardening
+
+The schema checks the same rules, but `workflow_dispatch`'s `modules_json`
+override bypasses it and the module under test is untrusted, so the runner
+does not rely on it:
+
+- **Before provisioning** (a failed `provision_vm` stage, no VMs created): each
+  host is an object; `name` matches `\A[a-z][a-z0-9-]{0,62}\z` and is unique
+  (names reach a root bash heredoc, `hostnamectl`, setfile keys and the
+  `.stage-<stage>_<name>.log` path); each role matches `\A[A-Za-z0-9_.-]+\z`;
+  `image` is a non-empty string with a `Vm::PLATFORM_BY_IMAGE` mapping;
+  `acceptance_rake_task`, when set, does not start with `-` (rake would parse it
+  as an option). The schema's rake-task pattern now requires a non-dash first
+  character, and `validate_modules_config.py` re-checks names, roles and the
+  task with `fullmatch` because Python's `$` accepts a trailing newline.
+- **Defense in depth:** `Vm#configure_peers` (fails the stage, no SSH) and
+  `Vm#write_multi_host_setfile` (raises) re-check each name.
+- **Harness nodeset write** (`write_harness_nodeset`): refuse when the path
+  exists *or is a symlink* (`File.exist?` is false for a dangling link, which a
+  write would follow out of the module); require the nodesets directory (or its
+  nearest existing ancestor, before `mkdir_p`) to resolve inside
+  `File.realpath(module_dir)` — a symlinked `spec/acceptance/nodesets` pointing
+  inside the module, as in SIMP's layout, is fine, one pointing outside is
+  refused; create the file with `O_WRONLY|O_CREAT|O_EXCL` plus `O_NOFOLLOW`
+  where the platform defines it. Any failure is a failed
+  `write_multi_host_setfile` stage and the VMs are still torn down.
 
 ### 5.4 Peer configuration
 
@@ -244,7 +273,14 @@ of whatever beaker-rspec does or skips under `BEAKER_provision=no`.
 ### 5.5 Teardown and cost
 
 - `provision_many` returns all created uuids even on partial failure, so a
-  failure on host 3 still tears down hosts 1-2.
+  failure on host 3 still tears down hosts 1-2. It also reports each new host
+  through an `on_provisioned` callback as soon as it exists; the adapter
+  appends the uuid to the list `run_acceptance`'s `ensure` tears down, so a
+  cancelled job (`Interrupt`/`SignalException`, which `rescue StandardError`
+  does not catch) mid-provisioning or mid-prep still tears down every VM
+  created so far. Teardown stays per-uuid best-effort: one failure does not
+  skip the rest. A host returned without a uuid cannot be torn down and is a
+  failed `provision_vm` stage.
 - Teardown stays best-effort and non-classifying (see
   `vm-based-acceptance-testing.md` §9); the service's run-status reaper and
   3-hour TTL remain the backstop.
@@ -282,7 +318,11 @@ of whatever beaker-rspec does or skips under `BEAKER_provision=no`.
 - **Unit tests** (`tests/`, following the existing pattern): multi-host
   setfile generation (roles, ips, key paths per host); `hosts`/`image`
   exclusivity and host-name/role validation; `provision_many` partial-failure
-  returns every created uuid; `build_matrix` output is byte-identical for every
+  returns every created uuid; an `Interrupt` during provisioning or setup
+  still tears down every created VM; dotted `BEAKER_FACTER_*` is written on
+  every host; invalid names/roles/rake tasks are rejected before anything is
+  provisioned; the nodeset write refuses dangling symlinks and escaping
+  directories; `build_matrix` output is byte-identical for every
   existing module (regression guard for "zero behavior change").
 - **Schema validation** over the full `config/modules.json` before and after.
 - **Live verification** on CI for `simp/nfs` — the only evidence that counts

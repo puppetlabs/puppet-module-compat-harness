@@ -28,6 +28,8 @@ module ModuleTester
       vm_image: nil,
       beaker_env: {},
       vm_setup_commands: [],
+      vm_hosts: [],
+      acceptance_rake_task: nil,
       isolated_bootstrap: false
     }.freeze
 
@@ -202,6 +204,8 @@ module ModuleTester
         opts.on('--beaker-env JSON')    { |v| @options[:beaker_env] = JSON.parse(v) }
         opts.on('--vm-setup-commands JSON') { |v| @options[:vm_setup_commands] = JSON.parse(v) }
         opts.on('--isolated-bootstrap') { @options[:isolated_bootstrap] = true }
+        opts.on('--vm-hosts JSON')      { |v| @options[:vm_hosts] = JSON.parse(v) || [] }
+        opts.on('--acceptance-rake-task TASK') { |v| @options[:acceptance_rake_task] = v.to_s.strip }
       end.parse!(@argv)
 
       unless %w[unit acceptance].include?(@options[:test_mode])

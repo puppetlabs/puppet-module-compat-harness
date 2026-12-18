@@ -91,10 +91,15 @@ flowchart TD
                 VSC["vm_setup_commands (optional)<br/>root shell commands over SSH on the<br/>VM guest — preconditions a container<br/>can't satisfy, e.g. a sysctl or a<br/>missing base-image package"]
                 WFO["write_fact_overrides (optional)<br/>rewrites dotted BEAKER_FACTER_ overrides<br/>as a correctly-nested facts.d file —<br/>voxpupuli-acceptance's own writer can't<br/>nest a dotted fact path"]
                 WSF["write_vm_setfile<br/>hypervisor: none · no secrets embedded"]
+                MH{"target declares<br/>hosts[]?"}
+                MPV["validate hosts / roles / rake task (nothing provisioned on failure)<br/>provision_many: N sequential single-VM requests,<br/>deduped by uuid (the service cannot batch);<br/>each uuid recorded for teardown as it is created"]
+                MPR["per host: prepare_vm → install_puppet_core_vm →<br/>vm_setup_commands → write_fact_overrides<br/>(stage names suffixed _&lt;host&gt;)"]
+                MCP["configure_peers<br/>internal IPs from the GCE metadata server →<br/>/etc/hosts + hostname on every host"]
+                MSF["write_multi_host_setfile<br/>N hosts · per-host roles / ip / key<br/>+ new nodeset in module (if acceptance_rake_task)"]
             end
             PACG["Pre-acceptance setup (optional)<br/>same mechanism as the Docker path"]
-            ACCVM["Run acceptance<br/>bundle exec rake beaker"]
-            TD["teardown_vm<br/>DELETE provision service — best-effort<br/>backed by the service's reaper + 3h VM TTL"]
+            ACCVM["Run acceptance<br/>bundle exec rake beaker<br/>(or the target's acceptance_rake_task)"]
+            TD["teardown_vm<br/>DELETE provision service — best-effort, one per uuid<br/>backed by the service's reaper + 3h VM TTL"]
 
             FOSS["FOSS Fallback<br/>Public puppet-agent — no API key needed<br/>bundle exec rake beaker"]
         end
@@ -141,9 +146,12 @@ flowchart TD
     PAC -- "systemd" --> S2D --> CL
     AK -- "no — FOSS fallback" --> FOSS --> CL
 
-    PR -- "gcp" --> PV
+    PR -- "gcp" --> MH
+    MH -- "no (single image)" --> PV
     PV --> PVM --> IPC --> VSC --> WFO --> WSF --> PACG --> ACCVM --> CL
+    MH -- "yes (multi-host)" --> MPV --> MPR --> MCP --> MSF --> PACG
     PV -.->|"always, ensure-wrapped"| TD
+    MPV -.->|"every created uuid, even on partial failure or Interrupt"| TD
 
     CL --> RP --> RS --> WS --> UA
     UA -- "fan-in (all jobs complete)" --> DA
@@ -152,7 +160,7 @@ flowchart TD
     class MJ,LG datasource
     class BR gemswap
     class IB isolation
-    class S1,S2S,S2D,PV,PVM,IPC,WSF,TD isolation
+    class S1,S2S,S2D,PV,PVM,IPC,WSF,TD,MPV,MPR,MCP,MSF isolation
     style TwoStage fill:#fdf2f8,stroke:#be185d,stroke-width:2px
     style VMPath fill:#fdf2f8,stroke:#be185d,stroke-width:2px
 ```
@@ -169,7 +177,7 @@ flowchart TD
 | JavaScript action runtime | Workflow sets `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true` so JavaScript-based actions run on Node 24 ahead of runner defaults. |
 | Validate schema | `validate_modules_config.py` checks `config/modules.json` against the JSON schema before anything fans out. |
 | Detect changes (lean matrix) | `detect_changes.py` decides which modules need testing this run, scoped to the calling workflow's own `PUPPET_MAJOR` (`'8'` or `'9'`) — every ledger read (`coverage_state`, staleness `tested_at`) comes from that major's own `puppet_majors[major]` slice, never the sibling major's. It sets `run_all` if a **material harness path** changed within the window, or on a manual dispatch with `lean=false`. Material paths are split into a shared list (`.github/actions/`, `lib/`, `bin/`, `scripts/`, `Gemfile*`, `profiles/`) plus the caller's **own** workflow file only (`compatibility-runner-puppet8.yml` for the 8 caller, the `puppet9` file for the 9 caller) — editing one major's caller file does not trip `run_all` on the other major's run. Otherwise it includes a module only if its (major-scoped) ledger status is **not green** (never-tested / unit-failing / acceptance-failing), it is **stale** (`> STALE_DAYS`, default 30), or it had an **upstream commit** on its ref within the window (GitHub commits API, shared across majors — a module's own upstream activity legitimately warrants retesting on every major). Any indeterminate signal (git failure, API error, non-GitHub host) **fails safe by including** the module. Writes `.tmp/change-decisions.json` (uploaded as the `change-decisions` artifact) and exposes `run_all` + `include_ids` as step outputs. Skipped when a `modules_json` override is supplied — the override runs verbatim. |
-| Build matrix | `build_matrix.rb` expands the module list into **three** matrices (unit, Docker-provisioner acceptance, GCP-provisioner acceptance — one row per module × target), **filtered** to `INCLUDE_IDS` unless `RUN_ALL=true`. Each acceptance target's `provisioner` field (default `docker`) decides which matrix it lands in. Docker entries carry `docker_mode`, `setup_commands`; every acceptance entry (either provisioner) carries `install_puppetserver`, `pre_acceptance_commands`, and `beaker_env` from `modules.json`; GCP entries additionally carry `image`. It also emits `has_unit` / `has_acceptance` / `has_vm_acceptance` flags. |
+| Build matrix | `build_matrix.rb` expands the module list into **three** matrices (unit, Docker-provisioner acceptance, GCP-provisioner acceptance — one row per module × target), **filtered** to `INCLUDE_IDS` unless `RUN_ALL=true`. Each acceptance target's `provisioner` field (default `docker`) decides which matrix it lands in. Docker entries carry `docker_mode`, `setup_commands`; every acceptance entry (either provisioner) carries `install_puppetserver`, `pre_acceptance_commands`, and `beaker_env` from `modules.json`; GCP entries additionally carry `image` (or, for a multi-host target, `vm_hosts` in its place) and, when set, `acceptance_rake_task` — both are omitted otherwise so every existing row is byte-identical. It also emits `has_unit` / `has_acceptance` / `has_vm_acceptance` flags. |
 | Empty-matrix gating | GitHub Actions treats an **empty matrix vector as a hard workflow error** (`Matrix vector 'module' does not contain any values`) rather than as zero combinations, so `test_unit`, `test_acceptance`, and `test_acceptance_vm` are each gated on the matching `has_*` flag from the matrix step. When the filter selects nothing for a given job, that job is skipped, `publish` reports a **NO-OP** run, and the workflow **succeeds**. |
 
 ### Per-Job Finalisation (end of every parallel job)
@@ -382,7 +390,10 @@ followed by best-effort teardown:
    actual originating resource error pushed out of view above them).
 
 Then `pre_acceptance_commands` and the `acceptance` stage run exactly as they
-do for the Docker path, against `BEAKER_PUPPET_COLLECTION=preinstalled`.
+do for the Docker path, against `BEAKER_PUPPET_COLLECTION=preinstalled`. The
+`acceptance` stage runs `bundle exec rake beaker` unless the target sets
+`acceptance_rake_task` (e.g. `beaker:suites[default,harness-multihost]`), which
+replaces it and also relaxes the "`beaker` task must exist" gate.
 Finally **`teardown_vm`** issues `DELETE` against the provision service from
 an `ensure` block, so it fires on every exit path — including a VM that only
 got partway through setup. A failed teardown is not a harness or
@@ -390,8 +401,67 @@ compatibility concern; it falls back to the service's own run-status reaper
 and hard 3-hour VM TTL. `provision_vm`, the three `prepare_vm_*` stages,
 `install_puppet_core_vm`, `vm_setup_commands`, and
 `read_fact_overrides`/`write_fact_overrides` are all classified as
-harness-error stages (see Result Classification below) — an infrastructure
+harness-error stages (the multi-host branch's per-host variants too) (see Result Classification below) — an infrastructure
 flake must never read as a module incompatibility.
+
+##### Multi-host branch (`hosts[]`)
+
+A GCP target may declare `hosts` (name, image, roles; at least two) **instead
+of** `image` — see [`multi-host-acceptance-design.md`](multi-host-acceptance-design.md)
+for the rationale and the Phase 0 measurements behind each step. With no
+`hosts` key every target takes the single-VM stages above, unchanged.
+`Adapters#prepare_gcp_acceptance_env` branches early to
+`prepare_gcp_multi_host_env`, which runs, sequentially:
+
+0. **Validation** (a failed `provision_vm` stage; nothing is provisioned): the
+   schema is bypassed by `workflow_dispatch`'s `modules_json` override, so the
+   runner re-checks that every host is an object whose `name` matches
+   `\A[a-z][a-z0-9-]{0,62}\z` (names are unique), whose `roles` are a
+   non-empty array of `\A[A-Za-z0-9_.-]+\z` strings, and whose `image` is a
+   non-empty string with a Beaker platform mapping, and that
+   `acceptance_rake_task` does not start with `-`. Names reach a root bash
+   heredoc, `hostnamectl`, setfile keys and `.stage-*.log` file names, so
+   `Vm#configure_peers` / `#write_multi_host_setfile` re-check the name too.
+1. **`provision_vm_<host>`** (`ProvisionService#provision_many`): one
+   single-VM request per host. The service cannot batch — a two-VM request
+   returns one VM listed twice — so each response is deduped by `uuid`, with a
+   bounded retry when a duplicate comes back. If a later host fails, every host
+   already created is still returned so it can be torn down. Each uuid is also
+   handed to `run_acceptance`'s teardown list through an `on_provisioned`
+   callback the moment its VM exists, so a cancelled job (an `Interrupt` /
+   `SignalException`, not a `StandardError`) mid-loop still tears down the
+   hosts created so far. A host returned without a uuid cannot be torn down and
+   fails the stage.
+2. **Per host**, using the unchanged single-VM methods through `Vm#for_host`
+   (which only appends `_<host>` to each stage name so reports and
+   `.stage-*.log` files stay distinct): `prepare_vm_*_<host>`,
+   `install_puppet_core_vm_<host>`, `vm_setup_commands_<host>` (the same
+   `vm_setup_commands` run on every host), `read_fact_overrides_<host>` /
+   `write_fact_overrides_<host>` (dotted `BEAKER_FACTER_<a.b>` entries of
+   `beaker_env`, written on every host exactly as in the single-VM path).
+3. **`configure_peers_ip_<host>` / `configure_peers_<host>`** (`Vm#configure_peers`):
+   each VM's **internal** address is read from the GCE metadata server over
+   SSH (the service only returns the external NAT `uri`, over which only SSH
+   is open), then every host gets a harness-owned `/etc/hosts` block mapping
+   every setfile name to its internal address, and its hostname is set to its
+   own setfile name. Beaker's SSH keeps using the external `uri`.
+4. **`write_multi_host_setfile`**: one `HOSTS` entry per host (platform, `ip`,
+   `roles` exactly as configured, per-host key *path*, `hypervisor: none`).
+   When the target sets `acceptance_rake_task` the same file is also written to
+   `spec/acceptance/nodesets/harness-multihost.yml` in the cloned module —
+   SIMP's `beaker:suites` rake task selects its own nodeset and ignores
+   `BEAKER_SETFILE`. The harness never overwrites an existing upstream file; if
+   that path exists — or is a symlink, dangling or not — the stage fails. The
+   module is untrusted, so the nodesets directory must also resolve (via
+   `File.realpath`) inside the module, checked before any directory is created,
+   and the file is created with `O_EXCL` (plus `O_NOFOLLOW` where available).
+   A symlinked `nodesets` directory pointing inside the module still works.
+5. `acceptance`, then **`teardown_vm`** once per created uuid (all attempted,
+   even if one fails).
+
+`configure_peers_*`, `write_multi_host_setfile`, `multi_host_setup` (an
+unexpected exception during setup) and every `<stage>_<host>` form of the
+per-VM harness stages are classified as harness errors.
 
 #### FOSS Fallback
 
@@ -417,7 +487,7 @@ After all stages complete, the `Classifier` assigns one of these states:
 The classifier evaluates conditions in this order, stopping at the first match:
 
 1. Auth status is not `ok` → **`harness_error`**
-2. Any harness stage failed (`clone`, `bundle_config_*`, `bootstrap`, `bootstrap_dependency_patch`, `bootstrap_puppet_core_retry`, `private_gem_fetch`, `private_gem_fetch_facter`, `private_gem_index`, `private_gem_server`, `build_sut_image`, `rake_tasks`, `pdk_version`, `provision_vm`, `prepare_vm_keygen`, `prepare_vm_wait_ssh`, `prepare_vm_escalate`, `prepare_vm_verify_root`, `install_puppet_core_vm`, `vm_setup_commands`, `read_fact_overrides`, `write_fact_overrides`) → **`harness_error`**
+2. Any harness stage failed (`clone`, `bundle_config_*`, `bootstrap`, `bootstrap_dependency_patch`, `bootstrap_puppet_core_retry`, `private_gem_fetch`, `private_gem_fetch_facter`, `private_gem_index`, `private_gem_server`, `build_sut_image`, `rake_tasks`, `pdk_version`, `provision_vm`, `prepare_vm_keygen`, `prepare_vm_wait_ssh`, `prepare_vm_escalate`, `prepare_vm_verify_root`, `install_puppet_core_vm`, `vm_setup_commands`, `read_fact_overrides`, `write_fact_overrides`, and for multi-host targets `configure_peers`, `write_multi_host_setfile`, `multi_host_setup` plus the `_<host>`-suffixed forms of the per-VM stages) → **`harness_error`**
 3. Any non-bootstrap stage failed → **`not_compatible`** _(subject to downgrade overrides — see below)_
 4. Metadata reports the Puppet version as unsupported **and** `metadata_mode=fail` → **`not_compatible`**
 5. Metadata reports unsupported version (warn mode) → **`conditionally_compatible`**

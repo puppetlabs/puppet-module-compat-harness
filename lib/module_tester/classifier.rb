@@ -34,7 +34,10 @@ module ModuleTester
           vm_setup_commands
           read_fact_overrides
           write_fact_overrides
-        ].include?(stage.name)
+          configure_peers
+          write_multi_host_setfile
+          multi_host_setup
+        ].include?(stage.name) || per_host_harness_stage?(stage.name)
       end
       return 'harness_error' if harness_stage_failures
 
@@ -59,6 +62,18 @@ module ModuleTester
       return 'inconclusive' if result[:stages].empty?
 
       'compatible'
+    end
+
+    # Multi-host runs (docs/multi-host-acceptance-design.md §5.3) reuse the
+    # per-VM stages once per host, suffixed `_<host-name>` (a DNS label: no
+    # underscores, so the suffix is unambiguous). A failure in any of them is a
+    # harness error just like its single-VM counterpart.
+    PER_HOST_HARNESS_STAGE = /\A(?:provision_vm|prepare_vm_keygen|prepare_vm_wait_ssh|prepare_vm_escalate|
+                              prepare_vm_verify_root|install_puppet_core_vm|vm_setup_commands|
+                              configure_peers_ip|configure_peers)_[a-z][a-z0-9-]*\z/x
+
+    def per_host_harness_stage?(name)
+      PER_HOST_HARNESS_STAGE.match?(name.to_s)
     end
 
     ANSI_ESCAPE = /\e\[[0-9;]*m/

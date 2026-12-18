@@ -344,6 +344,8 @@ jobs:
           pre-acceptance-commands: ${{ toJson(matrix.module.pre_acceptance_commands) }}
           beaker-env-json: ${{ toJson(matrix.module.beaker_env) }}
           vm-setup-commands: ${{ toJson(matrix.module.vm_setup_commands) }}
+          vm-hosts: ${{ toJson(matrix.module.vm_hosts) }}
+          acceptance-rake-task: ${{ matrix.module.acceptance_rake_task }}
 
       - name: Upload module artifacts (VM acceptance)
         if: always()

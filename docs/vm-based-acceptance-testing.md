@@ -67,8 +67,12 @@ acceptance_env['BEAKER_HYPERVISOR'] = 'docker'   # adapters.rb:120
 - **Not cross-validation.** A module gets *either* a Docker target or a GCP
   target, never both. The VM path exists to close a coverage gap, not to
   re-verify modules that already pass in a container. See §6.1.
-- **Not multi-node.** The single-SUT model is unchanged. This is what keeps
-  `puppet-vault_lookup` blocked regardless (§7).
+- **Not multi-node (in this design).** The single-SUT model described here is
+  unchanged. A separate, layered design adds multi-host GCP topologies
+  (`hosts[]` on a target) for modules like `simp/nfs`; see
+  [`multi-host-acceptance-design.md`](multi-host-acceptance-design.md). It does
+  not change this document's single-VM path, and it is multi-VM, not
+  multi-container, so `puppet-vault_lookup` stays blocked regardless (§7).
 - **Not a change to the ledger schema.** §5 shows why none is needed.
 - **Not local/developer provisioning.** The service authorizes by GitHub
   workflow-run URL (§2.1), so this works in CI only. Local acceptance testing
