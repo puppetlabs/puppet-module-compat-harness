@@ -35,8 +35,13 @@ class AcceptanceTargetsTest < Minitest::Test
       next unless t['provisioner'] == 'gcp'
 
       checked += 1
-      assert ModuleTester::Vm::PLATFORM_BY_IMAGE.key?(t['image']),
-             "#{repo} target #{t['name']}: image '#{t['image']}' not in Vm::PLATFORM_BY_IMAGE"
+      # A multi-host target (docs/multi-host-acceptance-design.md) declares
+      # `hosts[]` with a per-host image instead of a single `image`.
+      images = t['hosts'] ? t['hosts'].map { |h| h['image'] } : [t['image']]
+      images.each do |image|
+        assert ModuleTester::Vm::PLATFORM_BY_IMAGE.key?(image),
+               "#{repo} target #{t['name']}: image '#{image}' not in Vm::PLATFORM_BY_IMAGE"
+      end
     end
     assert_operator checked, :>, 0
   end
@@ -56,7 +61,7 @@ class AcceptanceTargetsTest < Minitest::Test
   end
 
   def test_no_debian12_references_remain_in_targets
-    refs = targets.select { |_, t| [t['setfile'], t['image']].compact.any? { |v| v.include?('debian12') || v == 'debian-12' } }
+    refs = targets.select { |_, t| [t['setfile'], t['image'], *(t['hosts'] || []).map { |h| h['image'] }].compact.any? { |v| v.include?('debian12') || v == 'debian-12' } }
     assert_empty refs.map { |r, t| "#{r}:#{t['name']}" }
   end
 end

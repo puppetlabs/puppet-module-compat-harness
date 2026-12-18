@@ -210,7 +210,7 @@ Design choices:
 | `.github/actions/run-module-test/action.yml` | New inputs `vm-hosts`, `acceptance-rake-task`; forward as `--vm-hosts JSON`, `--acceptance-rake-task` | None — default empty |
 | `lib/module_tester/runner.rb` | Parse `--vm-hosts`, `--acceptance-rake-task`; defaults `[]` / `nil` | None |
 | `lib/module_tester/provision_service.rb` | New `provision_many(images, run_url:)` → `[hosts, stages]`; N sequential calls deduped by `uuid` (batching does not work, §4.1); returns every host already created if a later one fails | New method; `provision` untouched |
-| `lib/module_tester/vm.rb` | New `write_multi_host_setfile(hosts_with_keys, platforms)`; new `configure_peers` (see §5.4) | New methods only |
+| `lib/module_tester/vm.rb` | New `write_multi_host_setfile(hosts_with_keys, platforms, internal_ips: nil)`; new `configure_peers` (see §5.4) | New methods only |
 | `lib/module_tester/adapters.rb` | One early branch in `prepare_gcp_acceptance_env`: `return prepare_gcp_multi_host_env(...) if @options[:vm_hosts].any?`. Teardown in `run_acceptance` generalizes from one uuid to a list. Acceptance command honors `acceptance_rake_task`. | Single-VM path code is not edited; teardown variable change is covered by regression tests (§8) |
 | `docs/vm-based-acceptance-testing.md` | Revise the "Not multi-node" non-goal to point here | Docs only |
 | `docs/architecture-flow.md` | Add the multi-host branch to the stage reference | Docs only |
@@ -276,6 +276,20 @@ The harness writes `/etc/hosts` entries on every host (using the address peers
 must use — see §4.4) and sets each host's hostname to match its setfile name,
 in a dedicated `configure_peers` stage. This is deterministic and independent
 of whatever beaker-rspec does or skips under `BEAKER_provision=no`.
+
+`configure_peers` also returns the internal addresses it read (host name ->
+IPv4), and the setfile writer records each as `vm_ip` on its host entry
+(`write_multi_host_setfile(..., internal_ips:)`). `ip` stays the external `uri`,
+which is what Beaker's SSH uses; `vm_ip` exists for specs that match
+`host['vm_ip'] || host['ip']` against the addresses facter reports on the
+host's own interfaces (simp/nfs's `internal_network_info`) — the external NAT
+address is never on an interface, so without `vm_ip` that helper returns nil
+and the specs fail at load. The address comes from a remote metadata response,
+so it must be a strict IPv4 literal (octets 0-255, no leading zeros):
+`configure_peers` fails its `configure_peers_ip_<host>` stage on anything else
+and the writer raises `ArgumentError` (a failed `multi_host_setup` stage) as
+defense in depth. With no `internal_ips` the `vm_ip` key is omitted and the
+file is unchanged; the single-VM setfile never has it.
 
 ### 5.5 Teardown and cost
 

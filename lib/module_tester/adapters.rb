@@ -380,11 +380,11 @@ module ModuleTester
           entries << { name: name, roles: spec['roles'], host: host, key_path: key_path }
         end
 
-        peer_stages, peers_ok = @vm.configure_peers(entries, module_dir)
+        peer_stages, peers_ok, internal_ips = @vm.configure_peers(entries, module_dir)
         result[:stages].concat(peer_stages)
         return [nil, uuids] unless peers_ok
 
-        setfile = @vm.write_multi_host_setfile(entries, platforms)
+        setfile = @vm.write_multi_host_setfile(entries, platforms, internal_ips: internal_ips)
         unless write_harness_nodeset(module_dir, setfile, result)
           return [nil, uuids]
         end

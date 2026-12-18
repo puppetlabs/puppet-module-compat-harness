@@ -62,7 +62,14 @@ module ModuleTester
     PEERS_BEGIN = '# BEGIN harness-peers'
     PEERS_END = '# END harness-peers'
 
-    IPV4_LINE = /^\s*(\d{1,3}(?:\.\d{1,3}){3})\s*$/
+    # Strict dotted quad: octets 0-255, no leading zeros (ambiguous octal).
+    IPV4_OCTET = '(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)'
+    IPV4_ADDRESS = /\A#{IPV4_OCTET}(?:\.#{IPV4_OCTET}){3}\z/
+    IPV4_LINE = /^\s*(#{IPV4_OCTET}(?:\.#{IPV4_OCTET}){3})\s*$/
+
+    def self.valid_ipv4?(value)
+      value.is_a?(String) && IPV4_ADDRESS.match?(value)
+    end
 
     # Multi-host names and roles end up in a root shell script (hostnamectl,
     # the /etc/hosts heredoc), setfile keys and stage-log file names, so they
@@ -357,14 +364,24 @@ module ModuleTester
     # (host: a ProvisionedHost); `platforms` maps host name -> Beaker platform.
     # `ip` is the EXTERNAL uri: Beaker's SSH keeps using it, while peer traffic
     # goes over the internal addresses configure_peers wrote to /etc/hosts.
+    # `internal_ips` (optional, host name -> INTERNAL IPv4, as configure_peers
+    # returns it) is written as `vm_ip` on each host that has one: specs that
+    # compare `host['vm_ip'] || host['ip']` to the addresses on the host's own
+    # interfaces (e.g. simp/nfs's internal_network_info) need the internal
+    # address, which the external NAT `ip` never is. Each value came from a
+    # remote metadata response, so it must be a strict IPv4 literal (raises
+    # ArgumentError otherwise). Omitted when nil/absent, leaving the file as before.
     # Roles are exactly the configured ones (no implicit 'agent', unlike the
     # single-host file): a multi-host module's specs select hosts by the roles
     # its own nodeset defines. No secrets are embedded — the litmus password
     # never leaves prepare_vm, and key_path is a reference, not key material.
-    def write_multi_host_setfile(hosts_with_keys, platforms)
+    def write_multi_host_setfile(hosts_with_keys, platforms, internal_ips: nil)
       hosts = hosts_with_keys.each_with_object({}) do |entry, acc|
         name = entry.fetch(:name)
         raise ArgumentError, "invalid host name #{name.inspect}" unless Vm.valid_host_name?(name)
+
+        vm_ip = internal_ips && internal_ips[name]
+        raise ArgumentError, "invalid internal IPv4 address #{vm_ip.inspect} for host #{name}" if !vm_ip.nil? && !Vm.valid_ipv4?(vm_ip)
 
         acc[name] = {
           'platform' => platforms.fetch(name),
@@ -376,6 +393,7 @@ module ModuleTester
             'keys' => [entry.fetch(:key_path)]
           }
         }
+        acc[name]['vm_ip'] = vm_ip unless vm_ip.nil?
       end
 
       setfile = {
@@ -399,8 +417,11 @@ module ModuleTester
     # GCE metadata server over SSH, then on every host prepends a harness-owned
     # /etc/hosts block mapping every setfile name to its internal address and
     # sets the hostname to the host's own setfile name. Beaker's SSH is
-    # unaffected. Returns [stages, ok]; stops at the first failing stage so
-    # the caller can short-circuit (teardown still happens in the caller).
+    # unaffected. Returns [stages, ok, addresses]; stops at the first failing
+    # stage so the caller can short-circuit (teardown still happens in the
+    # caller). `addresses` (host name -> internal IPv4) is only returned on
+    # success — failure returns are [stages, false] — and feeds
+    # write_multi_host_setfile's `internal_ips:`.
     def configure_peers(hosts_with_keys, module_dir)
       stages = []
       addresses = {}
@@ -464,7 +485,7 @@ module ModuleTester
         return [stages, false] unless stage.status == 'passed'
       end
 
-      [stages, true]
+      [stages, true, addresses]
     end
 
     private

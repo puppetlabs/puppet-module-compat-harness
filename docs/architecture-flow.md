@@ -95,7 +95,7 @@ flowchart TD
                 MPV["validate hosts / roles / rake task (nothing provisioned on failure)<br/>provision_many: N sequential single-VM requests,<br/>deduped by uuid (the service cannot batch);<br/>each uuid recorded for teardown as it is created"]
                 MPR["per host: prepare_vm → install_puppet_core_vm →<br/>vm_setup_commands → write_fact_overrides<br/>(stage names suffixed _&lt;host&gt;)"]
                 MCP["configure_peers<br/>internal IPs from the GCE metadata server →<br/>/etc/hosts + hostname on every host"]
-                MSF["write_multi_host_setfile<br/>N hosts · per-host roles / ip / key<br/>+ new nodeset in module (if acceptance_rake_task)"]
+                MSF["write_multi_host_setfile<br/>N hosts · per-host roles / ip / vm_ip / key<br/>+ new nodeset in module (if acceptance_rake_task)"]
             end
             PACG["Pre-acceptance setup (optional)<br/>same mechanism as the Docker path"]
             ACCVM["Run acceptance<br/>bundle exec rake beaker<br/>(or the target's acceptance_rake_task)"]
@@ -447,9 +447,12 @@ for the rationale and the Phase 0 measurements behind each step. With no
    SSH (the service only returns the external NAT `uri`, over which only SSH
    is open), then every host gets a harness-owned `/etc/hosts` block mapping
    every setfile name to its internal address, and its hostname is set to its
-   own setfile name. Beaker's SSH keeps using the external `uri`.
-4. **`write_multi_host_setfile`**: one `HOSTS` entry per host (platform, `ip`,
-   `roles` exactly as configured, per-host key *path*, `hypervisor: none`).
+   own setfile name. Beaker's SSH keeps using the external `uri`. The internal
+   addresses (strict IPv4 only) are handed on to the setfile writer.
+4. **`write_multi_host_setfile`**: one `HOSTS` entry per host (platform, `ip`
+   = external `uri`, `vm_ip` = internal address from step 3 for specs that
+   compare it to interface addresses, `roles` exactly as configured, per-host
+   key *path*, `hypervisor: none`).
    When the target sets `acceptance_rake_task` the same file is also written to
    `spec/acceptance/nodesets/harness-multihost.yml` in the cloned module —
    SIMP's `beaker:suites` rake task selects its own nodeset and ignores

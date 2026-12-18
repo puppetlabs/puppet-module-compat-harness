@@ -98,6 +98,61 @@ class VmMultiHostTest < Minitest::Test
     end
   end
 
+  def test_setfile_has_no_vm_ip_when_internal_ips_not_provided
+    Dir.mktmpdir do |dir|
+      vm = ModuleTester::Vm.new(FakeStageRunner.new, dir)
+      without = File.read(vm.write_multi_host_setfile(entries, platforms))
+      explicit_nil = File.read(vm.write_multi_host_setfile(entries, platforms, internal_ips: nil))
+      refute_includes without, 'vm_ip'
+      assert_equal without, explicit_nil # single-VM-style callers get a byte-identical file
+    end
+  end
+
+  def test_setfile_writes_vm_ip_per_host_and_keeps_external_ip
+    Dir.mktmpdir do |dir|
+      ips = { 'nfs-server' => '10.217.0.29', 'nfs-client' => '10.217.0.30' }
+      path = ModuleTester::Vm.new(FakeStageRunner.new, dir).write_multi_host_setfile(entries, platforms, internal_ips: ips)
+      doc = YAML.safe_load(File.read(path))
+
+      assert_equal '10.217.0.29', doc['HOSTS']['nfs-server']['vm_ip']
+      assert_equal '10.217.0.30', doc['HOSTS']['nfs-client']['vm_ip']
+      assert_equal '34.1.1.1', doc['HOSTS']['nfs-server']['ip'] # Beaker SSH still uses the external address
+      assert_equal '34.2.2.2', doc['HOSTS']['nfs-client']['ip']
+    end
+  end
+
+  def test_setfile_omits_vm_ip_for_hosts_missing_from_internal_ips
+    Dir.mktmpdir do |dir|
+      path = ModuleTester::Vm.new(FakeStageRunner.new, dir).write_multi_host_setfile(entries, platforms, internal_ips: { 'nfs-server' => '10.0.0.1' })
+      doc = YAML.safe_load(File.read(path))
+      assert_equal '10.0.0.1', doc['HOSTS']['nfs-server']['vm_ip']
+      refute doc['HOSTS']['nfs-client'].key?('vm_ip')
+    end
+  end
+
+  def test_setfile_rejects_non_ipv4_internal_ips
+    bad = ['10.0.0.1 evil', "10.0.0.1\n", '999.1.1.1', '10.0.0', '10.0.0.1.5', '::1', '010.0.0.1', '', 'nfs: {x: 1}', 5, ['10.0.0.1']]
+    Dir.mktmpdir do |dir|
+      vm = ModuleTester::Vm.new(FakeStageRunner.new, dir)
+      bad.each do |value|
+        assert_raises(ArgumentError, value.inspect) do
+          vm.write_multi_host_setfile(entries, platforms, internal_ips: { 'nfs-server' => value })
+        end
+      end
+      assert_empty Dir.glob(File.join(dir, '.beaker-setfiles', '*')), 'nothing may be written for a rejected address'
+    end
+  end
+
+  def test_single_vm_setfile_is_unchanged_and_has_no_vm_ip
+    Dir.mktmpdir do |dir|
+      path = ModuleTester::Vm.new(FakeStageRunner.new, dir).write_vm_setfile(host('34.1.1.1', 'uuid-a'), '/k', 'el-9-x86_64')
+      doc = YAML.safe_load(File.read(path))
+      assert_equal %w[gcp-vm], doc['HOSTS'].keys
+      refute doc['HOSTS']['gcp-vm'].key?('vm_ip')
+      assert_equal '34.1.1.1', doc['HOSTS']['gcp-vm']['ip']
+    end
+  end
+
   def test_setfile_never_contains_the_litmus_password
     Dir.mktmpdir do |dir|
       path = ModuleTester::Vm.new(FakeStageRunner.new, dir).write_multi_host_setfile(entries, platforms)
@@ -140,6 +195,22 @@ class VmMultiHostTest < Minitest::Test
       assert_includes script, '# BEGIN harness-peers'
       refute_includes script, '34.1.1.1', 'external addresses must not be written to /etc/hosts'
     end
+  end
+
+  def test_configure_peers_returns_internal_addresses_by_host_name
+    stage = FakeStageRunner.new(internal_ips: { 'nfs-server' => '10.217.0.29', 'nfs-client' => '10.217.0.30' })
+    _stages, ok, addresses = ModuleTester::Vm.new(stage, '/w').configure_peers(entries, '/mod')
+    assert ok
+    assert_equal({ 'nfs-server' => '10.217.0.29', 'nfs-client' => '10.217.0.30' }, addresses)
+  end
+
+  def test_configure_peers_rejects_out_of_range_ipv4_from_metadata_server
+    stage = FakeStageRunner.new(internal_ips: { 'nfs-server' => '999.1.1.1', 'nfs-client' => '10.0.0.2' })
+    stages, ok, addresses = ModuleTester::Vm.new(stage, '/w').configure_peers(entries, '/mod')
+    refute ok
+    assert_nil addresses
+    assert_equal 'failed', stages.last.status
+    assert_empty stage.named('configure_peers_nfs-')
   end
 
   def test_configure_peers_fails_when_no_ipv4_comes_back
@@ -410,6 +481,11 @@ class AdaptersAcceptanceTest < Minitest::Test
     assert File.exist?(nodeset)
     assert_equal %w[nfs-server nfs-server2 nfs-client], YAML.safe_load(File.read(nodeset))['HOSTS'].keys
     assert_equal File.read(env['BEAKER_SETFILE']), File.read(nodeset) # the harness nodeset IS the generated setfile
+
+    # configure_peers' internal addresses flow through to vm_ip; ip stays the external uri.
+    hosts_doc = YAML.safe_load(File.read(nodeset))['HOSTS']
+    assert_equal PEER_IPS, hosts_doc.transform_values { |h| h['vm_ip'] }
+    assert_equal %w[34.0.0.1 34.0.0.2 34.0.0.3], hosts_doc.values.map { |h| h['ip'] }
   end
 
   def test_without_rake_task_no_nodeset_is_written_and_plain_beaker_runs
