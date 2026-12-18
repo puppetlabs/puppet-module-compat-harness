@@ -8,11 +8,21 @@ module ModuleTester
       @stage = stage_runner
     end
 
-    def run(module_dir, env, result, profile)
+    # The single definition of split-source mode (also used by Runner).
+    def self.split_source_mode?
+      ENV.fetch('PUPPET_SPLIT_SOURCES', 'true') == 'true'
+    end
+
+    # `source_url:` overrides ENV['PUPPET_CORE_SOURCE_URL'] as the private gem
+    # source - isolated bootstrap passes its local repository here (see
+    # PrivateGemRepo). Both `bundle install` runs (initial and the
+    # dependency-recovery retry) use `env` as given, so a credential-free env
+    # stays credential-free for both.
+    def run(module_dir, env, result, profile, source_url: nil)
       return unless File.exist?(File.join(module_dir, 'Gemfile')) && @stage.command_available?('bundle')
 
       configure_bundle(module_dir, env, result)
-      configure_source(module_dir, env, result, profile)
+      configure_source(module_dir, env, result, profile, source_url)
 
       bootstrap_stage = @stage.run_stage('bootstrap', ['bundle', 'install'], module_dir, env)
       result[:stages] << bootstrap_stage
@@ -31,22 +41,23 @@ module ModuleTester
       result[:stages] << @stage.run_stage('bundle_config_multisource', ['bundle', 'config', 'set', '--local', 'disable_multisource', 'true'], module_dir, env)
     end
 
-    def configure_source(module_dir, env, result, profile)
+    def configure_source(module_dir, env, result, profile, source_url_override = nil)
       return unless profile.fetch('gem_source_mode') == 'private'
 
       normalize_runtime_gem_versions(module_dir, profile, result)
 
-      source_url = ENV.fetch('PUPPET_CORE_SOURCE_URL', DEFAULT_PUPPET_CORE_SOURCE_URL).strip
+      override = source_url_override.to_s.strip
+      source_url = (override.empty? ? ENV.fetch('PUPPET_CORE_SOURCE_URL', DEFAULT_PUPPET_CORE_SOURCE_URL) : override).strip
       result[:stages] << StageResult.new(
         name: 'bundle_config_source',
         status: 'passed',
         command: nil,
         exit_code: 0,
         duration_seconds: 0,
-        output: "Using authenticated source: #{source_url}"
+        output: "Using #{override.empty? ? 'authenticated source' : 'local private gem repository'}: #{source_url}"
       )
 
-      if split_source_mode?
+      if self.class.split_source_mode?
         overlay_gemfile = write_split_gemfile(module_dir, profile, source_url)
         env['BUNDLE_GEMFILE'] = overlay_gemfile
         display_gemfile = File.basename(overlay_gemfile)
@@ -162,10 +173,6 @@ module ModuleTester
       end
 
       [updated, changed]
-    end
-
-    def split_source_mode?
-      ENV.fetch('PUPPET_SPLIT_SOURCES', 'true') == 'true'
     end
 
     def write_split_gemfile(module_dir, profile, source_url)

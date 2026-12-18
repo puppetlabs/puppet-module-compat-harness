@@ -89,6 +89,10 @@ inputs:
     description: "JSON object mapping profile name to a Ruby X.Y version (the module's ruby_version from config/modules.json). When the active profile has an entry it replaces the profile's own ruby_version; otherwise the profile's is used."
     required: false
     default: '{}'
+  isolated-bootstrap:
+    description: "Run the module's bundle install with no Puppet Core credential in its environment, using a locally served copy of the private gems ('true' or 'false'; private-source profiles only — see docs/isolated-bootstrap-design.md)."
+    required: false
+    default: 'false'
 
 runs:
   using: composite
@@ -228,6 +232,7 @@ runs:
         RUNNER_VM_IMAGE: ${{ inputs.vm-image }}
         RUNNER_BEAKER_ENV: ${{ inputs.beaker-env-json }}
         RUNNER_VM_SETUP_COMMANDS: ${{ inputs.vm-setup-commands }}
+        RUNNER_ISOLATED_BOOTSTRAP: ${{ inputs.isolated-bootstrap }}
         # Recorded as ruby_version_source in compatibility-report.json.
         RUNNER_RUBY_VERSION_SOURCE: ${{ steps.resolve_ruby.outputs.source }}
       run: |
@@ -268,6 +273,9 @@ runs:
         fi
         if [ "$RUNNER_VM_SETUP_COMMANDS" != "[]" ] && [ "$RUNNER_VM_SETUP_COMMANDS" != "" ]; then
           runner_args+=(--vm-setup-commands "$RUNNER_VM_SETUP_COMMANDS")
+        fi
+        if [ "$RUNNER_ISOLATED_BOOTSTRAP" = "true" ]; then
+          runner_args+=(--isolated-bootstrap)
         fi
         ruby bin/puppet-module-tester "${runner_args[@]}"
 

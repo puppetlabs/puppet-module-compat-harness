@@ -111,6 +111,7 @@ puppet_compat_target: "8-latest-maintained"
 - `PUPPET_COMPAT_METADATA_MODE` — `warn` (default) or `fail`
 - `PUPPET_SPLIT_SOURCES=true` — Puppet/Facter from private source; community gems from rubygems.org
 - `PUPPET_ENFORCE_EXACT_PUPPET_VERSION=true`
+- `--isolated-bootstrap` (runner flag; off by default) — run the module's `bundle install` with no Puppet Core credential in its environment, against a locally served copy of the `puppet`/`facter` gems (private-source profiles only; requires `PUPPET_SPLIT_SOURCES=true`). In CI it is set from the `isolated_bootstrap` `workflow_dispatch` input, falling back to the repository variable `PUPPET_ISOLATED_BOOTSTRAP`, then `false`. See `docs/isolated-bootstrap-design.md`.
 
 ## Agent operational rules
 

@@ -27,7 +27,8 @@ module ModuleTester
       provisioner: 'docker',
       vm_image: nil,
       beaker_env: {},
-      vm_setup_commands: []
+      vm_setup_commands: [],
+      isolated_bootstrap: false
     }.freeze
 
     def initialize(argv)
@@ -78,6 +79,8 @@ module ModuleTester
       module_name = slugify_repo(repo)
       module_dir  = File.join(@options[:workspace_dir], 'modules', module_name)
       result = Result.build(module_name, ref, profile.fetch('name'), @options[:test_mode])
+      gem_repo = nil
+      local_source_url = nil
 
       begin
         # 1. Clone the module repository
@@ -108,10 +111,33 @@ module ModuleTester
         end
 
         # 4. Build environment and bootstrap dependencies
-        env = build_environment(profile)
+        #
+        # Isolated bootstrap (opt-in, private profiles only): fetch the
+        # private gems with a harness-only step and serve them from a
+        # loopback repo, so the module's `bundle install` runs with no
+        # credential in its environment. See docs/isolated-bootstrap-design.md.
+        isolated = isolated_bootstrap?(profile)
+        if isolated
+          unless Bootstrap.split_source_mode?
+            result[:stages] << Result.failed_stage('private_gem_server',
+              '--isolated-bootstrap requires PUPPET_SPLIT_SOURCES=true (split-source mode); mirror mode would shadow rubygems.org with the local repository. Nothing was started.')
+            return finish(result)
+          end
+
+          gem_repo = new_private_gem_repo(profile)
+          return finish(result) unless gem_repo.prepare(result)
+
+          local_source_url = gem_repo.url
+        end
+
+        env = build_environment(profile, isolated: isolated)
 
         pre = result[:stages].length
-        @bootstrap.run(module_dir, env, result, profile)
+        begin
+          @bootstrap.run(module_dir, env, result, profile, source_url: local_source_url)
+        ensure
+          gem_repo&.stop # module code never sees the server beyond bootstrap
+        end
         return finish(result) if Result.stages_failed_since?(result, pre)
 
         # Credentials are only needed for `bundle install` (bootstrap). Strip them
@@ -123,7 +149,7 @@ module ModuleTester
 
         # 5. Enforce runtime guardrails (gem source, puppet version, etc.)
         pre = result[:stages].length
-        @guardrails.enforce(module_dir, env, result, profile)
+        @guardrails.enforce(module_dir, env, result, profile, source_url: local_source_url)
         return finish(result) if Result.stages_failed_since?(result, pre)
 
         # 6. Run test adapters (unit or acceptance)
@@ -133,6 +159,7 @@ module ModuleTester
 
         finish(result)
       ensure
+        gem_repo&.stop
         @reporting.export_stage_logs(module_name, module_dir)
       end
     end
@@ -174,6 +201,7 @@ module ModuleTester
         opts.on('--vm-image NAME')      { |v| @options[:vm_image] = v }
         opts.on('--beaker-env JSON')    { |v| @options[:beaker_env] = JSON.parse(v) }
         opts.on('--vm-setup-commands JSON') { |v| @options[:vm_setup_commands] = JSON.parse(v) }
+        opts.on('--isolated-bootstrap') { @options[:isolated_bootstrap] = true }
       end.parse!(@argv)
 
       unless %w[unit acceptance].include?(@options[:test_mode])
@@ -239,11 +267,34 @@ module ModuleTester
       ['ok', '']
     end
 
-    def build_environment(profile)
+    # True when bootstrap should run credential-free against a local gem repo.
+    # Only meaningful for private-source profiles; a no-op for any other.
+    def isolated_bootstrap?(profile)
+      @options[:isolated_bootstrap] && profile.fetch('gem_source_mode') == 'private'
+    end
+
+    def new_private_gem_repo(profile)
+      PrivateGemRepo.new(
+        @stage_runner, @options[:workspace_dir], profile,
+        api_key: ENV.fetch('PUPPET_CORE_API_KEY', '').strip,
+        source_url: ENV.fetch('PUPPET_CORE_SOURCE_URL', DEFAULT_PUPPET_CORE_SOURCE_URL).strip
+      )
+    end
+
+    # `isolated: true` builds the bootstrap env WITHOUT the credential
+    # additions and unsets any inherited secret variables (nil, per
+    # Docker.strip_secrets_from_env!). The runner's own ENV keeps the real key
+    # for the Docker/VM paths, which read it directly.
+    def build_environment(profile, isolated: false)
       env = ENV.to_h.merge(
         'PUPPET_GEM_VERSION' => profile.fetch('puppet_core_version').to_s,
         'PUPPET_COMPAT_METADATA_MODE' => @options[:metadata_mode].to_s
       )
+
+      if isolated
+        Docker.strip_secrets_from_env!(env)
+        return env
+      end
 
       puppet_core_api_key = ENV.fetch('PUPPET_CORE_API_KEY', '').strip
       if puppet_core_api_key != ''

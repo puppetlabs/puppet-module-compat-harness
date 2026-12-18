@@ -55,7 +55,8 @@ flowchart TD
         C["1 · Clone module repo"]
         D["2 · Discover capabilities<br/>& evaluate metadata.json"]
         A["3 · Verify gem source auth"]
-        B["4 · Bootstrap<br/>normalize Gemfile puppet/facter pins<br/>bundle install"]
+        IB["3b · Isolated bootstrap repo (opt-in flag, private profiles)<br/>fetch puppet + facter · generate_index<br/>serve on 127.0.0.1 · API key only in the fetch stage"]
+        B["4 · Bootstrap<br/>normalize Gemfile puppet/facter pins<br/>bundle install<br/>(flag on: no credential in env, local source)"]
         GC{"Gem conflict<br/>detected?"}
         BR["Patch Gemfile<br/>swap to Puppet Core gems<br/>bundle install retry"]
         G["5 · Enforce guardrails<br/>gem source · puppet version"]
@@ -121,6 +122,7 @@ flowchart TD
     DC --> BM
     BM -- "fan-out (parallel jobs)" --> C
     C --> D --> A --> B --> GC
+    A -. "--isolated-bootstrap" .-> IB -.-> B
     GC -- "no conflict" --> G
     GC -- "conflict detected" --> BR --> G
     G --> TM
@@ -149,6 +151,7 @@ flowchart TD
 
     class MJ,LG datasource
     class BR gemswap
+    class IB isolation
     class S1,S2S,S2D,PV,PVM,IPC,WSF,TD isolation
     style TwoStage fill:#fdf2f8,stroke:#be185d,stroke-width:2px
     style VMPath fill:#fdf2f8,stroke:#be185d,stroke-width:2px
@@ -212,6 +215,7 @@ the result is classified immediately.
 | **Clone** | `git clone --depth 1` at the pinned ref. |
 | **Discover capabilities** | Detects whether the module uses Vox-style rake vars (`uses_vox_vars`) and whether acceptance tests exist (`has_acceptance`). Also reads `metadata.json` to check declared Puppet version constraints. |
 | **Verify auth** | Confirms that the required gem source (public or private Puppet Core) is reachable. An auth failure marks the result `inconclusive` immediately. |
+| **Isolated bootstrap repo** _(opt-in, `--isolated-bootstrap`, private-source profiles only)_ | Runs between Verify auth and Bootstrap. Fetches `puppet` and `facter` from the private source with a harness-only step (`private_gem_fetch`, `private_gem_fetch_facter`; the API key is in those stages' environment only, is never an argv element of any exec'd process, and is redacted from their output), builds a gem index (`private_gem_index`), and serves the directory on `127.0.0.1:<free port>` with `python3 -I -m http.server` (`private_gem_server`, ready only once it serves a per-run nonce file). Bootstrap then runs with **no credential variables** (unset, not just empty) against that local URL, and the server is stopped immediately after bootstrap — module test stages never see it. Requires `PUPPET_SPLIT_SOURCES=true`; in mirror mode the runner fails fast with a failed `private_gem_server` stage and starts nothing. A failure of any of these stages is a `harness_error`. See [`isolated-bootstrap-design.md`](isolated-bootstrap-design.md). |
 | **Bootstrap** | Normalizes module `Gemfile` runtime pins (`puppet`/`facter`) to the target profile version in the workspace clone, then runs `bundle install` into a local vendor path. If a Puppet Core gem version conflict is detected, the runner attempts an automatic Gemfile patch and retries once. |
 | **Guardrails** | Asserts that the installed `puppet` gem matches the expected exact version, and (if configured) that no OpenVox alternative gems were resolved. |
 
@@ -413,7 +417,7 @@ After all stages complete, the `Classifier` assigns one of these states:
 The classifier evaluates conditions in this order, stopping at the first match:
 
 1. Auth status is not `ok` → **`harness_error`**
-2. Any harness stage failed (`clone`, `bundle_config_*`, `bootstrap`, `bootstrap_dependency_patch`, `bootstrap_puppet_core_retry`, `build_sut_image`, `rake_tasks`, `pdk_version`, `provision_vm`, `prepare_vm_keygen`, `prepare_vm_wait_ssh`, `prepare_vm_escalate`, `prepare_vm_verify_root`, `install_puppet_core_vm`, `vm_setup_commands`, `read_fact_overrides`, `write_fact_overrides`) → **`harness_error`**
+2. Any harness stage failed (`clone`, `bundle_config_*`, `bootstrap`, `bootstrap_dependency_patch`, `bootstrap_puppet_core_retry`, `private_gem_fetch`, `private_gem_fetch_facter`, `private_gem_index`, `private_gem_server`, `build_sut_image`, `rake_tasks`, `pdk_version`, `provision_vm`, `prepare_vm_keygen`, `prepare_vm_wait_ssh`, `prepare_vm_escalate`, `prepare_vm_verify_root`, `install_puppet_core_vm`, `vm_setup_commands`, `read_fact_overrides`, `write_fact_overrides`) → **`harness_error`**
 3. Any non-bootstrap stage failed → **`not_compatible`** _(subject to downgrade overrides — see below)_
 4. Metadata reports the Puppet version as unsupported **and** `metadata_mode=fail` → **`not_compatible`**
 5. Metadata reports unsupported version (warn mode) → **`conditionally_compatible`**
