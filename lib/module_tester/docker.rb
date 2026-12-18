@@ -94,15 +94,17 @@ module ModuleTester
       File.expand_path(out_path)
     end
 
-    # Removes all secret-bearing keys from an env hash so that untrusted
-    # subprocess code cannot read them.
+    # Marks all secret-bearing keys as unset in an env hash so that untrusted
+    # subprocess code cannot read them. The key is set to nil rather than deleted:
+    # Open3/spawn merge the hash over the parent's environment, so a deleted key
+    # would still be inherited, while nil removes it from the child.
     def self.strip_secrets_from_env!(env)
       %w[
         PUPPET_CORE_API_KEY
         PASSWORD
         USERNAME
         BUNDLE_RUBYGEMS___PUPPETCORE__PUPPET__COM
-      ].each { |key| env.delete(key) }
+      ].each { |key| env[key] = nil }
     end
 
     # Returns the shell command lines that install puppet-agent from Puppet
