@@ -5,7 +5,7 @@
 
 Audit of the acceptance-test disposition of every module in `config/modules.json`.
 
-## Modules With Acceptance Tests (56)
+## Modules With Acceptance Tests (57)
 
 Modules whose upstream repository contains acceptance tests. ✅ run in CI; ⛔ blocked (cannot run in this harness); 🚧 pending (not yet wired up).
 
@@ -66,6 +66,7 @@ Modules whose upstream repository contains acceptance tests. ✅ run in CI; ⛔ 
 | ✅ | [saz-puppet-memcached](https://github.com/saz/puppet-memcached) |
 | ✅ | [saz-puppet-sudo](https://github.com/saz/puppet-sudo) |
 | ✅ | [saz-puppet-timezone](https://github.com/saz/puppet-timezone) |
+| ✅ | [simp-nfs](https://github.com/simp/pupmod-simp-nfs) |
 | ⛔ | [treydock-puppet-kdump](https://github.com/treydock/puppet-kdump) |
 
 ## Modules Without Acceptance Tests (20)

@@ -66,6 +66,44 @@ module ModuleTester
       [nil, failed_stage('provision_vm', "provisioning request raised: #{e.message}", 0)]
     end
 
+    # Re-requests per host when the service answers with a uuid already handed
+    # out. Bounded so a misbehaving service cannot loop the job forever.
+    MAX_DUPLICATE_RETRIES = 2
+
+    # Multi-host topology (docs/multi-host-acceptance-design.md §4.1, §5.2).
+    # The service cannot batch: a request with N `VMs` entries provisions ONE VM
+    # and lists it N times (same uri/uuid), as measured in the Phase 0 spike. So
+    # this makes N SEQUENTIAL single-VM `provision` calls and dedupes by uuid —
+    # trusting the target count would configure one machine as several hosts.
+    #
+    # Returns [hosts, stages]: `hosts` is the ProvisionedHost list in the order
+    # of `images`, `stages` one StageResult per host (named
+    # `provision_vm_<name>`). On a failure partway through, provisioning stops
+    # but every host created so far is still returned alongside the failed
+    # stage, so the caller can tear them all down (the caller must treat
+    # `hosts.length < images.length` as failure). `names` labels the per-host
+    # stages; defaults to host1..hostN.
+    #
+    # `on_provisioned`, when given, is called with each new host the moment it
+    # exists — before the next (slow) provision request starts. A caller that
+    # must tear every VM down even when this method never returns (an
+    # Interrupt/SignalException from a cancelled job) records the host there
+    # rather than waiting for the return value.
+    def provision_many(images, run_url:, names: nil, on_provisioned: nil)
+      hosts = []
+      stages = []
+      images.each_with_index do |image, index|
+        label = (names && names[index]) || "host#{index + 1}"
+        host, stage = provision_distinct(image, run_url, label, hosts)
+        stages << stage
+        break if host.nil?
+
+        on_provisioned&.call(host)
+        hosts << host
+      end
+      [hosts, stages]
+    end
+
     # Best-effort teardown. Returns a StageResult but a non-passed status here
     # must NOT be added to the classifier's harness-error stage list — a
     # failed teardown falls back to the service's own run-status reaper and
@@ -99,6 +137,36 @@ module ModuleTester
     end
 
     private
+
+    # One host's worth of provision_many: calls `provision` until it returns a
+    # uuid not already in `existing` (bounded retry). A duplicate means the
+    # service handed back a VM we already hold, so nothing new was created and
+    # there is nothing to tear down for the discarded response.
+    def provision_distinct(image, run_url, label, existing)
+      stage_name = "provision_vm_#{label}"
+      seen = existing.map(&:uuid)
+      duplicates = 0
+      loop do
+        host, stage = provision(image, run_url: run_url)
+        stage.name = stage_name
+        return [nil, stage] if host.nil?
+
+        if host.uuid.to_s.strip.empty?
+          return [nil, failed_stage(stage_name, "service returned no uuid for #{host.ip}; cannot dedupe or tear it down", 0)]
+        end
+
+        unless seen.include?(host.uuid)
+          stage.output = "#{stage.output} (after #{duplicates} duplicate response(s))" if duplicates.positive?
+          return [host, stage]
+        end
+
+        duplicates += 1
+        if duplicates > MAX_DUPLICATE_RETRIES
+          return [nil, failed_stage(stage_name, "service returned an already-provisioned VM (uuid #{host.uuid}) " \
+                                                "#{duplicates} times for #{label}; giving up", 0)]
+        end
+      end
+    end
 
     def failed_stage(name, message, elapsed)
       StageResult.new(name: name, status: 'failed', command: nil, exit_code: 1, duration_seconds: elapsed.round(2), output: message)

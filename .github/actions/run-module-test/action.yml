@@ -85,6 +85,14 @@ inputs:
     description: "JSON array of root shell commands run over SSH on the GCP VM guest, after Puppet Core is installed and before Beaker starts (provisioner=gcp only; acceptanceTarget.vm_setup_commands)"
     required: false
     default: '[]'
+  vm-hosts:
+    description: "JSON array of {name, image, roles} host objects for a multi-host GCP topology (provisioner=gcp only; acceptanceTarget.hosts). Empty / '[]' / 'null' = single-VM path (vm-image)."
+    required: false
+    default: ''
+  acceptance-rake-task:
+    description: "Rake task (with optional bracketed args) that runs the acceptance suite instead of the default 'rake beaker', e.g. 'beaker:suites[default,harness-multihost]' (provisioner=gcp only; acceptanceTarget.acceptance_rake_task)"
+    required: false
+    default: ''
   ruby-version-overrides:
     description: "JSON object mapping profile name to a Ruby X.Y version (the module's ruby_version from config/modules.json). When the active profile has an entry it replaces the profile's own ruby_version; otherwise the profile's is used."
     required: false
@@ -233,6 +241,8 @@ runs:
         RUNNER_BEAKER_ENV: ${{ inputs.beaker-env-json }}
         RUNNER_VM_SETUP_COMMANDS: ${{ inputs.vm-setup-commands }}
         RUNNER_ISOLATED_BOOTSTRAP: ${{ inputs.isolated-bootstrap }}
+        RUNNER_VM_HOSTS: ${{ inputs.vm-hosts }}
+        RUNNER_ACCEPTANCE_RAKE_TASK: ${{ inputs.acceptance-rake-task }}
         # Recorded as ruby_version_source in compatibility-report.json.
         RUNNER_RUBY_VERSION_SOURCE: ${{ steps.resolve_ruby.outputs.source }}
       run: |
@@ -276,6 +286,13 @@ runs:
         fi
         if [ "$RUNNER_ISOLATED_BOOTSTRAP" = "true" ]; then
           runner_args+=(--isolated-bootstrap)
+        fi
+        # An absent matrix field renders as '' (scalar) or 'null' (toJson), depending on the caller.
+        if [ -n "$RUNNER_VM_HOSTS" ] && [ "$RUNNER_VM_HOSTS" != "[]" ] && [ "$RUNNER_VM_HOSTS" != "null" ]; then
+          runner_args+=(--vm-hosts "$RUNNER_VM_HOSTS")
+        fi
+        if [ -n "$RUNNER_ACCEPTANCE_RAKE_TASK" ]; then
+          runner_args+=(--acceptance-rake-task "$RUNNER_ACCEPTANCE_RAKE_TASK")
         fi
         ruby bin/puppet-module-tester "${runner_args[@]}"
 

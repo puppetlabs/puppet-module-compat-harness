@@ -1067,6 +1067,57 @@
       }
     },
     {
+      "repo": "https://github.com/simp/pupmod-simp-nfs",
+      "ref": "master",
+      "id": "simp-nfs",
+      "acceptance": {
+        "enabled": true,
+        "status": "running",
+        "reason": "Multi-host GCP VM acceptance (docs/multi-host-acceptance-design.md): the default suite needs a 3-host nodeset (nfs_server, nfs_server_and_client, nfs_client roles) with real kernel NFS services and reboots, which single-SUT Docker cannot provide. Only the default suite is run; the krb5 and stunnel suites need a KDC / TLS setup and are deferred. The harness generates its own nodeset (harness-multihost.yml) and runs it through SIMP's beaker:suites rake task because that task overrides BEAKER_SETFILE; BEAKER_provision=no makes spec_helper_acceptance.rb skip install_puppet, since Puppet Core is already installed on each VM.",
+        "targets": [
+          {
+            "name": "el9-gcp-3host",
+            "provisioner": "gcp",
+            "hosts": [
+              {
+                "name": "nfs-server",
+                "image": "rocky-linux-cloud/rocky-linux-9",
+                "roles": [
+                  "default",
+                  "master",
+                  "server",
+                  "nfs_server",
+                  "nfs_server_and_client",
+                  "el9"
+                ]
+              },
+              {
+                "name": "nfs-server2",
+                "image": "rocky-linux-cloud/rocky-linux-9",
+                "roles": [
+                  "nfs_server",
+                  "nfs_server_and_client",
+                  "el9"
+                ]
+              },
+              {
+                "name": "nfs-client",
+                "image": "rocky-linux-cloud/rocky-linux-9",
+                "roles": [
+                  "nfs_client",
+                  "el9"
+                ]
+              }
+            ],
+            "acceptance_rake_task": "beaker:suites[default,harness-multihost]",
+            "beaker_env": {
+              "BEAKER_provision": "no"
+            }
+          }
+        ]
+      }
+    },
+    {
       "repo": "https://github.com/smoeding/puppet-debconf",
       "ref": "master",
       "id": "smoeding-puppet-debconf",

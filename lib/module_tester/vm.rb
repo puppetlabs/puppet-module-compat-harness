@@ -53,9 +53,65 @@ module ModuleTester
       'ubuntu-2404-lts' => 'ubuntu-24.04-x86_64'
     }.freeze
 
+    # GCE metadata-server endpoint for a VM's INTERNAL address. The provision
+    # service only returns the external NAT `uri`, which peers cannot use for
+    # anything but SSH (docs/multi-host-acceptance-design.md §4.5).
+    METADATA_INTERNAL_IP_URL = 'http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/ip'
+
+    # Marks the /etc/hosts block configure_peers owns, so a rerun replaces it.
+    PEERS_BEGIN = '# BEGIN harness-peers'
+    PEERS_END = '# END harness-peers'
+
+    # Strict dotted quad: octets 0-255, no leading zeros (ambiguous octal).
+    IPV4_OCTET = '(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)'
+    IPV4_ADDRESS = /\A#{IPV4_OCTET}(?:\.#{IPV4_OCTET}){3}\z/
+    IPV4_LINE = /^\s*(#{IPV4_OCTET}(?:\.#{IPV4_OCTET}){3})\s*$/
+
+    def self.valid_ipv4?(value)
+      value.is_a?(String) && IPV4_ADDRESS.match?(value)
+    end
+
+    # Multi-host names and roles end up in a root shell script (hostnamectl,
+    # the /etc/hosts heredoc), setfile keys and stage-log file names, so they
+    # are re-validated here and in Adapters whatever the schema said —
+    # workflow_dispatch's modules_json override bypasses the schema. Same
+    # patterns as config/modules.schema.json (\A..\z, never ^..$: a newline
+    # must not slip through).
+    HOST_NAME_PATTERN = /\A[a-z][a-z0-9-]{0,62}\z/
+    HOST_ROLE_PATTERN = /\A[A-Za-z0-9_.-]+\z/
+
+    def self.valid_host_name?(name)
+      name.is_a?(String) && HOST_NAME_PATTERN.match?(name)
+    end
+
+    # Decorates a StageRunner so every stage this Vm runs is named
+    # `<stage>_<host>` — multi-host runs reuse prepare_vm / install_puppet_core_vm
+    # / run_vm_setup_commands per host, and unsuffixed names would collide in the
+    # report and overwrite each other's .stage-*.log files.
+    class HostScopedStage
+      def initialize(stage_runner, host_name)
+        @stage = stage_runner
+        @host_name = host_name
+      end
+
+      def run_stage(name, *args, **kwargs)
+        @stage.run_stage("#{name}_#{@host_name}", *args, **kwargs)
+      end
+    end
+
     def initialize(stage_runner, workspace_dir)
       @stage = stage_runner
       @workspace_dir = workspace_dir
+    end
+
+    # A Vm whose stage names carry `host_name` (see HostScopedStage). Used by
+    # the multi-host path to run the unchanged per-VM methods once per host.
+    # The name becomes part of `.stage-<stage>_<name>.log`, so it is re-validated
+    # here whatever the caller already checked.
+    def for_host(host_name)
+      raise ArgumentError, "invalid host name #{host_name.inspect} (must match #{HOST_NAME_PATTERN.source})" unless Vm.valid_host_name?(host_name)
+
+      Vm.new(HostScopedStage.new(@stage, host_name), @workspace_dir)
     end
 
     def self.platform_for_image(image)
@@ -299,6 +355,137 @@ module ModuleTester
       out_path = File.join(out_dir, "gcp-#{host.uuid}.yml")
       File.write(out_path, YAML.dump(setfile))
       File.expand_path(out_path)
+    end
+
+    # Writes a Beaker setfile for a multi-host topology (docs/multi-host-
+    # acceptance-design.md §5.3). Same shape as write_vm_setfile — hypervisor
+    # none, root user, per-host key, trace_limit — with one HOSTS entry per
+    # host. `hosts_with_keys` is an array of {name:, roles:, host:, key_path:}
+    # (host: a ProvisionedHost); `platforms` maps host name -> Beaker platform.
+    # `ip` is the EXTERNAL uri: Beaker's SSH keeps using it, while peer traffic
+    # goes over the internal addresses configure_peers wrote to /etc/hosts.
+    # `internal_ips` (optional, host name -> INTERNAL IPv4, as configure_peers
+    # returns it) is written as `vm_ip` on each host that has one: specs that
+    # compare `host['vm_ip'] || host['ip']` to the addresses on the host's own
+    # interfaces (e.g. simp/nfs's internal_network_info) need the internal
+    # address, which the external NAT `ip` never is. Each value came from a
+    # remote metadata response, so it must be a strict IPv4 literal (raises
+    # ArgumentError otherwise). Omitted when nil/absent, leaving the file as before.
+    # Roles are exactly the configured ones (no implicit 'agent', unlike the
+    # single-host file): a multi-host module's specs select hosts by the roles
+    # its own nodeset defines. No secrets are embedded — the litmus password
+    # never leaves prepare_vm, and key_path is a reference, not key material.
+    def write_multi_host_setfile(hosts_with_keys, platforms, internal_ips: nil)
+      hosts = hosts_with_keys.each_with_object({}) do |entry, acc|
+        name = entry.fetch(:name)
+        raise ArgumentError, "invalid host name #{name.inspect}" unless Vm.valid_host_name?(name)
+
+        vm_ip = internal_ips && internal_ips[name]
+        raise ArgumentError, "invalid internal IPv4 address #{vm_ip.inspect} for host #{name}" if !vm_ip.nil? && !Vm.valid_ipv4?(vm_ip)
+
+        acc[name] = {
+          'platform' => platforms.fetch(name),
+          'hypervisor' => 'none',
+          'ip' => entry.fetch(:host).ip,
+          'user' => 'root',
+          'roles' => entry.fetch(:roles),
+          'ssh' => {
+            'keys' => [entry.fetch(:key_path)]
+          }
+        }
+        acc[name]['vm_ip'] = vm_ip unless vm_ip.nil?
+      end
+
+      setfile = {
+        'HOSTS' => hosts,
+        'CONFIG' => {
+          'log_level' => 'verbose',
+          'type' => 'foss',
+          'trace_limit' => 200 # see write_vm_setfile for why this is raised
+        }
+      }
+
+      out_dir = File.join(@workspace_dir, '.beaker-setfiles')
+      FileUtils.mkdir_p(out_dir)
+      out_path = File.join(out_dir, "gcp-multi-#{hosts_with_keys.first.fetch(:host).uuid}.yml")
+      File.write(out_path, YAML.dump(setfile))
+      File.expand_path(out_path)
+    end
+
+    # Makes the hosts able to reach each other by name (docs/multi-host-
+    # acceptance-design.md §5.4). Reads each VM's INTERNAL address from the
+    # GCE metadata server over SSH, then on every host prepends a harness-owned
+    # /etc/hosts block mapping every setfile name to its internal address and
+    # sets the hostname to the host's own setfile name. Beaker's SSH is
+    # unaffected. Returns [stages, ok, addresses]; stops at the first failing
+    # stage so the caller can short-circuit (teardown still happens in the
+    # caller). `addresses` (host name -> internal IPv4) is only returned on
+    # success — failure returns are [stages, false] — and feeds
+    # write_multi_host_setfile's `internal_ips:`.
+    def configure_peers(hosts_with_keys, module_dir)
+      stages = []
+      addresses = {}
+
+      # Defense in depth: names are interpolated into a root bash script below.
+      bad_name = hosts_with_keys.map { |entry| entry.fetch(:name) }.find { |name| !Vm.valid_host_name?(name) }
+      unless bad_name.nil?
+        stages << Result.failed_stage('configure_peers', "invalid host name #{bad_name.inspect}; refusing to configure peers")
+        return [stages, false]
+      end
+
+      hosts_with_keys.each do |entry|
+        name = entry.fetch(:name)
+        stage = @stage.run_stage(
+          "configure_peers_ip_#{name}",
+          ['ssh', *SSH_OPTS, '-o', 'LogLevel=ERROR', '-i', entry.fetch(:key_path), "root@#{entry.fetch(:host).ip}",
+           "curl -sf --max-time 10 -H 'Metadata-Flavor: Google' #{METADATA_INTERNAL_IP_URL}"],
+          module_dir, {}
+        )
+        stages << stage
+        return [stages, false] unless stage.status == 'passed'
+
+        # ssh can print warnings into the same combined stream — take only a line that is just an IPv4 address.
+        ip = stage.output.to_s[IPV4_LINE, 1]
+        if ip.nil?
+          stage.status = 'failed'
+          stage.output = "metadata server returned no IPv4 address for #{name}: #{stage.output.to_s[0, 200]}"
+          return [stages, false]
+        end
+        addresses[name] = ip
+        stage.output = "#{name} internal ip #{ip}"
+      end
+
+      host_lines = addresses.map { |name, ip| "#{ip} #{name}" }
+      hosts_with_keys.each do |entry|
+        name = entry.fetch(:name)
+        # Built from an array (not a squiggly heredoc) so the inner heredoc
+        # terminator sits at column 0 whatever the block's length.
+        script = [
+          'set -euo pipefail',
+          "hostnamectl set-hostname #{Shellwords.escape(name)}",
+          'tmp=$(mktemp)',
+          '{',
+          "cat <<'HARNESS_PEERS'",
+          PEERS_BEGIN, *host_lines, PEERS_END,
+          'HARNESS_PEERS',
+          "sed '/#{PEERS_BEGIN}/,/#{PEERS_END}/d' /etc/hosts",
+          '} > "$tmp"',
+          'cat "$tmp" > /etc/hosts',
+          'rm -f "$tmp"',
+          ''
+        ].join("\n")
+
+        stage = @stage.run_stage(
+          "configure_peers_#{name}",
+          ['ssh', *SSH_OPTS, '-i', entry.fetch(:key_path), "root@#{entry.fetch(:host).ip}", 'bash', '-s'],
+          module_dir, {},
+          stdin: script
+        )
+        stages << stage
+        return [stages, false] unless stage.status == 'passed'
+      end
+
+      [stages, true, addresses]
     end
 
     private

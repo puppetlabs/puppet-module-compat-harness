@@ -259,6 +259,47 @@
             "minLength": 1
           }
         },
+        "hosts": {
+          "type": "array",
+          "minItems": 2,
+          "description": "GCP-only, mutually exclusive with 'image'. Declares a multi-host topology (docs/multi-host-acceptance-design.md): one VM is provisioned per entry, and the harness writes a Beaker setfile with the given host names and roles. Host names must be unique, and exactly one host must carry the 'default' role (both enforced by scripts/validate_modules_config.py). Every host's image must have a Vm::PLATFORM_BY_IMAGE mapping. vm_setup_commands run on every host.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "image",
+              "roles"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                "description": "Beaker host name; also set as the VM's hostname. Lowercase DNS label (letters, digits, hyphen)."
+              },
+              "image": {
+                "type": "string",
+                "minLength": 1,
+                "description": "GCP image family for this host (same values as the single-VM 'image')."
+              },
+              "roles": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]+$"
+                },
+                "description": "Beaker roles for this host. Must match what the module's specs query (e.g. via hosts_with_role)."
+              }
+            }
+          }
+        },
+        "acceptance_rake_task": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_:.-]*(\\[[A-Za-z0-9_,.-]*\\])?$",
+          "description": "GCP-only. Rake task (with optional bracketed args; must not start with '-', which rake would parse as an option) that runs the acceptance suite instead of the default 'rake beaker', e.g. 'beaker:suites[default,harness-multihost]'. When set, the 'beaker' task-presence gate is relaxed and, for a multi-host target, the harness writes its generated setfile to spec/acceptance/nodesets/harness-multihost.yml in the cloned module."
+        },
         "beaker_env": {
           "type": "object",
           "description": "Extra environment variables merged into the acceptance test environment before Beaker runs, in addition to the harness's own BEAKER_* variables. Use for module-specific Beaker behaviour, e.g. BEAKER_FACTER_memory.system.total for a module that sizes an operation off the SUT's real memory (would otherwise be unreasonably slow/large on a full-size VM). Not a substitute for pre_acceptance_commands, whose changes do not persist to the acceptance stage's own subprocess.",
@@ -281,8 +322,23 @@
             ]
           },
           "then": {
-            "required": [
-              "image"
+            "oneOf": [
+              {
+                "required": [
+                  "image"
+                ],
+                "properties": {
+                  "hosts": false
+                }
+              },
+              {
+                "required": [
+                  "hosts"
+                ],
+                "properties": {
+                  "image": false
+                }
+              }
             ],
             "properties": {
               "setfile": false,
@@ -296,6 +352,8 @@
             ],
             "properties": {
               "image": false,
+              "hosts": false,
+              "acceptance_rake_task": false,
               "vm_setup_commands": false
             }
           }

@@ -109,10 +109,17 @@ modules.each do |m|
     }
 
     if provisioner == 'gcp'
-      vm_acceptance << common.merge(
-        'image' => target.fetch('image'),
-        'vm_setup_commands' => target.fetch('vm_setup_commands', [])
-      )
+      # Multi-host topology (docs/multi-host-acceptance-design.md §5.1): a target
+      # declares `hosts` instead of `image`. vm_hosts / acceptance_rake_task are
+      # emitted ONLY when set, so every existing row stays byte-identical.
+      vm_hosts = target['hosts']
+      multi_host = vm_hosts.is_a?(Array) && !vm_hosts.empty?
+      vm_row = common.dup
+      vm_row['image'] = target.fetch('image') unless multi_host
+      vm_row['vm_setup_commands'] = target.fetch('vm_setup_commands', [])
+      vm_row['vm_hosts'] = vm_hosts if multi_host
+      vm_row['acceptance_rake_task'] = target['acceptance_rake_task'] if target['acceptance_rake_task']
+      vm_acceptance << vm_row
     else
       acceptance << common.merge(
         'setfile' => target.fetch('setfile'),

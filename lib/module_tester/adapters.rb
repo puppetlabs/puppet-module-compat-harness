@@ -1,7 +1,13 @@
 # frozen_string_literal: true
 
+require 'fileutils'
+
 module ModuleTester
   class Adapters
+    # Where the multi-host path drops its generated setfile inside the cloned
+    # module when an acceptance_rake_task is configured (see write_harness_nodeset).
+    HARNESS_NODESET = File.join('spec', 'acceptance', 'nodesets', 'harness-multihost.yml').freeze
+
     def initialize(stage_runner, docker, vm, provision_service, options)
       @stage = stage_runner
       @docker = docker
@@ -107,17 +113,33 @@ module ModuleTester
     end
 
     def run_acceptance(module_dir, env, result, profile)
-      teardown_uuid = nil
+      teardown_uuids = []
       return unless @options[:allow_acceptance]
       return unless File.exist?(File.join(module_dir, 'Rakefile')) && @stage.command_available?('bundle')
 
       tasks, rake_tasks_stage = @stage.rake_tasks(module_dir, env)
       result[:stages] << rake_tasks_stage
       return unless result[:capability]['has_acceptance']
-      return unless tasks.include?('beaker')
+      # A target-configured acceptance_rake_task (e.g. SIMP's beaker:suites[...])
+      # is not necessarily listed as 'beaker'; only then is the gate relaxed.
+      rake_task = @options[:acceptance_rake_task].to_s.strip
+      return unless tasks.include?('beaker') || !rake_task.empty?
+
+      # Applies to every provisioner, before anything is provisioned or built:
+      # rake would parse a leading '-' as an option rather than a task name.
+      if rake_task.start_with?('-')
+        stage_name = @options.fetch(:provisioner, 'docker') == 'gcp' ? 'provision_vm' : 'build_sut_image'
+        result[:stages] << Result.failed_stage(stage_name, "acceptance_rake_task #{rake_task.inspect} must not start with '-' (it would be parsed as a rake option)")
+        return
+      end
 
       if @options.fetch(:provisioner, 'docker') == 'gcp'
-        acceptance_env, teardown_uuid = prepare_gcp_acceptance_env(module_dir, env, result, profile)
+        # The multi-host path appends each uuid to `teardown_uuids` as soon as
+        # its VM exists, so the `ensure` below covers VMs created before an
+        # exception (including a non-StandardError such as Interrupt).
+        acceptance_env, teardown_uuid = prepare_gcp_acceptance_env(module_dir, env, result, profile, teardown_uuids)
+        # Single-VM path yields one uuid (or nil), multi-host the same list.
+        teardown_uuids |= Array(teardown_uuid)
       else
         acceptance_env = prepare_docker_acceptance_env(env, result, profile)
       end
@@ -141,15 +163,18 @@ module ModuleTester
       end
 
       result[:stages] << probe_runtime_versions(module_dir, acceptance_env, 'acceptance_runtime_probe')
-      result[:stages] << @stage.run_stage('acceptance', ['bundle', 'exec', 'rake', 'beaker'], module_dir, acceptance_env)
+      result[:stages] << @stage.run_stage('acceptance', ['bundle', 'exec', 'rake', rake_task.empty? ? 'beaker' : rake_task], module_dir, acceptance_env)
     ensure
       # Best-effort — a failed teardown is not a compatibility concern (see
       # ProvisionService#teardown and docs/vm-based-acceptance-testing.md §9);
       # the service's own run-status reaper and 3h VM TTL are the real
       # guarantee. Runs on every return path above, including exceptions.
-      if teardown_uuid
-        teardown_stage = @provision_service.teardown(teardown_uuid)
+      teardown_uuids.each do |uuid|
+        teardown_stage = @provision_service.teardown(uuid)
         result[:stages] << teardown_stage if teardown_stage
+      rescue StandardError => e
+        # One uuid's failure must not skip the rest; the service's reaper and TTL are the backstop.
+        result[:stages] << Result.failed_stage('teardown_vm', "Teardown of #{uuid} raised: #{e.message} — relying on service backstops")
       end
     end
 
@@ -197,7 +222,9 @@ module ModuleTester
     # [acceptance_env_or_nil, uuid_or_nil] — the uuid is returned (for
     # teardown) as soon as a VM exists, even if a later stage in this method
     # fails, so a partially-set-up VM is still torn down.
-    def prepare_gcp_acceptance_env(module_dir, env, result, profile)
+    def prepare_gcp_acceptance_env(module_dir, env, result, profile, created_uuids = [])
+      return prepare_gcp_multi_host_env(module_dir, env, result, profile, created_uuids) unless Array(@options[:vm_hosts]).empty?
+
       puppet_core_api_key = ENV.fetch('PUPPET_CORE_API_KEY', '').strip
       if puppet_core_api_key.empty?
         # No FOSS fallback for the VM path — unlike Docker, the VM path
@@ -220,12 +247,18 @@ module ModuleTester
         return [nil, nil]
       end
 
+      # Looked up before provisioning: an unmapped image raises here, with
+      # nothing yet created to leak.
+      platform = Vm.platform_for_image(image)
+
       host, provision_stage = @provision_service.provision(image, run_url: run_url)
       result[:stages] << provision_stage
       return [nil, nil] if host.nil?
 
+      # Recorded the moment the VM exists, so an Interrupt/SignalException in
+      # any later step (never returning here) still reaches run_acceptance's teardown.
+      record_provisioned_uuid(created_uuids, host)
       uuid = host.uuid
-      platform = Vm.platform_for_image(image)
 
       key_path, prepare_stage = @vm.prepare_vm(host, module_dir)
       result[:stages] << prepare_stage
@@ -265,6 +298,207 @@ module ModuleTester
       acceptance_env['BEAKER_PUPPET_COLLECTION'] = 'preinstalled'
 
       [acceptance_env, uuid]
+    end
+
+    # Multi-host GCP path (docs/multi-host-acceptance-design.md §5.3). Returns
+    # [acceptance_env_or_nil, uuids] — `uuids` is the caller's array
+    # (run_acceptance's teardown list), appended to as soon as each VM exists,
+    # so teardown covers every created VM on every exit path: a failed stage,
+    # a StandardError, or an Interrupt/SignalException that never returns here.
+    # Per-host prep reuses the single-VM Vm methods unchanged (through
+    # Vm#for_host, which only adds the host name to stage names), sequentially.
+    def prepare_gcp_multi_host_env(module_dir, env, result, profile, uuids = [])
+      puppet_core_api_key = ENV.fetch('PUPPET_CORE_API_KEY', '').strip
+      if puppet_core_api_key.empty?
+        result[:stages] << Result.failed_stage('provision_vm', 'PUPPET_CORE_API_KEY is required for provisioner=gcp (no FOSS fallback for the VM path)')
+        return [nil, uuids]
+      end
+
+      # Validate everything (including every image -> platform mapping) before
+      # provisioning anything: a bad config should fail free, not after N
+      # cost-bearing VMs exist. The schema checks the same rules, but
+      # workflow_dispatch's modules_json override bypasses it.
+      specs = @options[:vm_hosts]
+      errors = multi_host_config_errors(specs)
+      unless errors.empty?
+        result[:stages] << Result.failed_stage('provision_vm', "Invalid multi-host configuration: #{errors.join('; ')}")
+        return [nil, uuids]
+      end
+      names = specs.map { |spec| spec['name'] }
+      platforms = specs.to_h { |spec| [spec['name'], Vm.platform_for_image(spec['image'])] }
+
+      run_url = github_run_url
+      if run_url.nil?
+        result[:stages] << Result.failed_stage('provision_vm', 'GITHUB_REPOSITORY/GITHUB_RUN_ID are not set — required to construct the run URL the provision service authorizes against')
+        return [nil, uuids]
+      end
+
+      begin
+        hosts, provision_stages = @provision_service.provision_many(
+          specs.map { |spec| spec['image'] }, run_url: run_url, names: names,
+          on_provisioned: ->(created) { record_provisioned_uuid(uuids, created) }
+        )
+        result[:stages].concat(provision_stages)
+        hosts.each { |created| record_provisioned_uuid(uuids, created) } # a service that never called back
+        if hosts.any? { |created| created.uuid.to_s.strip.empty? }
+          result[:stages] << Result.failed_stage('provision_vm', 'A provisioned host has no uuid; it cannot be torn down (relying on the service reaper / 3h TTL)')
+          return [nil, uuids]
+        end
+        return [nil, uuids] if hosts.length != specs.length
+
+        entries = []
+        specs.zip(hosts).each do |spec, host|
+          name = spec['name']
+          vm = @vm.for_host(name)
+
+          key_path, prepare_stage = vm.prepare_vm(host, module_dir)
+          result[:stages] << prepare_stage
+          return [nil, uuids] if key_path.nil?
+
+          install_stage = vm.install_puppet_core_vm(
+            host, key_path, platforms.fetch(name), profile.fetch('puppet_major'), puppet_core_api_key, module_dir,
+            install_puppetserver: @options[:install_puppetserver]
+          )
+          result[:stages] << install_stage
+          return [nil, uuids] if install_stage.status != 'passed'
+
+          setup_stage = vm.run_vm_setup_commands(host, key_path, @options.fetch(:vm_setup_commands, []))
+          if setup_stage
+            result[:stages] << setup_stage
+            return [nil, uuids] if setup_stage.status != 'passed'
+          end
+
+          # Same ordering as the single-VM path: dotted BEAKER_FACTER_<a.b>
+          # overrides are written per host (see Vm::FACT_OVERRIDE_FILE) after
+          # setup commands and before peer/setfile configuration.
+          fact_override_stages = vm.write_fact_overrides(host, key_path, @options.fetch(:beaker_env, {}))
+          if fact_override_stages
+            result[:stages].concat(fact_override_stages)
+            return [nil, uuids] if fact_override_stages.any? { |stage| stage.status != 'passed' }
+          end
+
+          entries << { name: name, roles: spec['roles'], host: host, key_path: key_path }
+        end
+
+        peer_stages, peers_ok, internal_ips = @vm.configure_peers(entries, module_dir)
+        result[:stages].concat(peer_stages)
+        return [nil, uuids] unless peers_ok
+
+        setfile = @vm.write_multi_host_setfile(entries, platforms, internal_ips: internal_ips)
+        unless write_harness_nodeset(module_dir, setfile, result)
+          return [nil, uuids]
+        end
+
+        acceptance_env = env.dup
+        acceptance_env['BEAKER_HYPERVISOR'] = 'none'
+        acceptance_env['BEAKER_SETFILE'] = setfile
+        acceptance_env['BEAKER_PUPPET_COLLECTION'] = 'preinstalled'
+        [acceptance_env, uuids]
+      rescue StandardError => e
+        result[:stages] << Result.failed_stage('multi_host_setup', "multi-host environment setup raised #{e.class}: #{e.message}")
+        [nil, uuids]
+      end
+    end
+
+    # SIMP-style suites (beaker:suites[suite,nodeset]) pick their own nodeset
+    # from spec/acceptance/nodesets/ and ignore BEAKER_SETFILE (design §4.2),
+    # so when an acceptance_rake_task is configured the generated setfile is
+    # also written there as a NEW file — never over an upstream one. Returns
+    # true when there is nothing to do or the copy succeeded.
+    def write_harness_nodeset(module_dir, setfile, result)
+      return true if @options[:acceptance_rake_task].to_s.strip.empty?
+
+      dest = File.join(module_dir, HARNESS_NODESET)
+      # File.exist? is false for a dangling symlink, which a write would follow
+      # to a path outside the module — the module is untrusted, so refuse any link.
+      if File.symlink?(dest) || File.exist?(dest)
+        result[:stages] << Result.failed_stage('write_multi_host_setfile', "#{HARNESS_NODESET} already exists in the module; refusing to overwrite an upstream file")
+        return false
+      end
+
+      ensure_inside_module!(module_dir, File.dirname(dest))
+      FileUtils.mkdir_p(File.dirname(dest))
+      # O_EXCL never writes through an existing path (links included); NOFOLLOW
+      # is a second guard where the platform has it (absent on Windows).
+      flags = File::WRONLY | File::CREAT | File::EXCL
+      flags |= File::NOFOLLOW if defined?(File::NOFOLLOW)
+      File.open(dest, flags, 0o644) do |file|
+        file.binmode
+        file.write(File.binread(setfile))
+      end
+      true
+    rescue StandardError => e
+      result[:stages] << Result.failed_stage('write_multi_host_setfile', "cannot write #{HARNESS_NODESET}: #{e.message}")
+      false
+    end
+
+    # Raises unless `dir` — or, when it does not exist yet, its nearest existing
+    # ancestor — resolves inside the module. Checked BEFORE mkdir_p so a
+    # symlinked `spec` (etc.) planted by the module cannot make us create or
+    # write directories elsewhere. A symlinked nodesets dir that points
+    # inside the module (SIMP-style layouts) is fine.
+    def ensure_inside_module!(module_dir, dir)
+      root = File.realpath(module_dir)
+      existing = dir
+      existing = File.dirname(existing) until File.exist?(existing)
+      real = File.realpath(existing)
+      return if real == root || real.start_with?(File.join(root, ''))
+
+      raise "#{File.dirname(HARNESS_NODESET)} resolves outside the module directory (#{real}); refusing to write there"
+    end
+
+    def record_provisioned_uuid(uuids, host)
+      uuid = host.uuid
+      uuids << uuid unless uuid.to_s.strip.empty? || uuids.include?(uuid)
+    end
+
+    # Every error (not just the first) in the multi-host config, as strings;
+    # empty means valid. Runs before anything is provisioned.
+    def multi_host_config_errors(specs)
+      return ["vm_hosts must be an array, got #{specs.class}"] unless specs.is_a?(Array)
+
+      errors = []
+      errors << "at least 2 hosts are required, got #{specs.length}" if specs.length < 2
+
+      specs.each_with_index do |spec, index|
+        unless spec.is_a?(Hash)
+          errors << "host ##{index + 1} is not an object (#{spec.class})"
+          next
+        end
+
+        name = spec['name']
+        errors << "host ##{index + 1}: invalid name #{name.inspect} (must match #{Vm::HOST_NAME_PATTERN.source})" unless Vm.valid_host_name?(name)
+
+        roles = spec['roles']
+        if !roles.is_a?(Array) || roles.empty?
+          errors << "host #{name.inspect}: roles must be a non-empty array"
+        else
+          bad = roles.reject { |role| role.is_a?(String) && Vm::HOST_ROLE_PATTERN.match?(role) }
+          errors << "host #{name.inspect}: invalid role(s) #{bad.inspect} (must match #{Vm::HOST_ROLE_PATTERN.source})" unless bad.empty?
+        end
+
+        image = spec['image']
+        if !image.is_a?(String) || image.strip.empty?
+          errors << "host #{name.inspect}: image must be a non-empty string"
+        else
+          begin
+            Vm.platform_for_image(image)
+          rescue StandardError => e
+            errors << e.message
+          end
+        end
+      end
+
+      names = specs.select { |spec| spec.is_a?(Hash) }.map { |spec| spec['name'] }
+      duplicates = names.select { |name| names.count(name) > 1 }.uniq
+      errors << "Duplicate host names: #{duplicates.map(&:inspect).join(', ')}" unless duplicates.empty?
+
+      # Beaker needs exactly one default host (the Python validator checks the same).
+      default_hosts = specs.count { |spec| spec.is_a?(Hash) && spec['roles'].is_a?(Array) && spec['roles'].include?('default') }
+      errors << "exactly one host must have the 'default' role, found #{default_hosts}" unless default_hosts == 1
+
+      # The acceptance_rake_task leading-'-' check lives in run_acceptance (all provisioners).
+      errors
     end
 
     def record_acceptance_env_diagnostic(result, acceptance_env)
