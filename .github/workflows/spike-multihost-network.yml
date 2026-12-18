@@ -36,8 +36,12 @@ jobs:
             python3 - "$1" <<'PY' >> hosts.jsonl
           import sys, yaml, json
           inv = yaml.safe_load(open(sys.argv[1])) or {}
+          seen = {json.loads(l)['uuid'] for l in open('hosts.jsonl')}
           for g in inv.get('groups', []):
               for t in g.get('targets', []):
+                  if t.get('facts', {}).get('uuid') in seen:
+                      continue
+                  seen.add(t.get('facts', {}).get('uuid'))
                   ssh = t.get('config', {}).get('ssh', {})
                   print(json.dumps({'uri': t.get('uri'), 'user': ssh.get('user'),
                                     'password': ssh.get('password'),
@@ -50,17 +54,22 @@ jobs:
           BODY=$(printf '{"url":"%s","VMs":[{"cloud":null,"region":null,"zone":null,"images":["%s"]},{"cloud":null,"region":null,"zone":null,"images":["%s"]}]}' "$RUN_URL" "$IMAGE" "$IMAGE")
           CODE=$(curl -sS -m 300 -o batch.out -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -d "$BODY" "$SERVICE_URL")
           echo "batch request HTTP $CODE"
+          echo "--- raw batch response (passwords redacted) ---"
+          sed -E 's/(password:).*/\1 ***/' batch.out | head -60
           if [ "$CODE" = "200" ]; then add_targets batch.out; else cat batch.out | head -c 500; fi
           N=$(wc -l < hosts.jsonl)
-          echo "batch_targets=$N" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "batch_distinct_targets=$N" | tee -a "$GITHUB_STEP_SUMMARY"
 
           # Attempt 2: top up with sequential single-VM requests until we have 2.
-          while [ "$(wc -l < hosts.jsonl)" -lt 2 ]; do
+          TRIES=0
+          while [ "$(wc -l < hosts.jsonl)" -lt 2 ] && [ "$TRIES" -lt 4 ]; do
+            TRIES=$((TRIES+1))
             BODY=$(printf '{"url":"%s","VMs":[{"cloud":null,"region":null,"zone":null,"images":["%s"]}]}' "$RUN_URL" "$IMAGE")
             CODE=$(curl -sS -m 300 -o single.out -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -d "$BODY" "$SERVICE_URL")
             echo "sequential request HTTP $CODE"
             if [ "$CODE" != "200" ]; then head -c 500 single.out; break; fi
             add_targets single.out
+            [ "$(wc -l < hosts.jsonl)" -lt 2 ] && sleep 5
           done
           echo "total_targets=$(wc -l < hosts.jsonl)" | tee -a "$GITHUB_STEP_SUMMARY"
           # Mask the service-issued passwords before anything else prints.
@@ -137,7 +146,7 @@ jobs:
           set +e
           [ -f hosts.jsonl ] || exit 0
           RUN_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          for u in $(python3 -c "import json;[print(json.loads(l)['uuid']) for l in open('hosts.jsonl')]"); do
+          for u in $(python3 -c "import json;print('\\n'.join(sorted({json.loads(l)['uuid'] for l in open('hosts.jsonl')})))"); do
             CODE=$(curl -sS -m 300 -o /dev/null -w '%{http_code}' -X DELETE -H 'Content-Type: application/json' -d "{\"uuid\":\"$u\"}" "$SERVICE_URL")
             echo "teardown $u -> HTTP $CODE"
           done
