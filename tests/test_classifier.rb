@@ -140,3 +140,42 @@ class VmSetfileTest < Minitest::Test
     end
   end
 end
+
+class ClassifierPrivateGemRepoTest < Minitest::Test
+  REPO_STAGES = %w[private_gem_fetch private_gem_fetch_facter private_gem_index private_gem_server].freeze
+
+  def stage(name, status)
+    ModuleTester::StageResult.new(name: name, status: status, command: '', exit_code: status == 'passed' ? 0 : 1,
+                                  duration_seconds: 0, output: '')
+  end
+
+  def classify(stages, mode: 'unit')
+    ModuleTester::Classifier.resolve_state({ auth_status: 'ok', stages: stages, metadata_status: 'supported' },
+                                           { test_mode: mode })
+  end
+
+  def test_each_failed_repo_stage_is_a_harness_error_in_both_modes
+    REPO_STAGES.each do |name|
+      assert_equal 'harness_error', classify([stage(name, 'failed')]), name
+      assert_equal 'harness_error', classify([stage(name, 'failed')], mode: 'acceptance'), name
+    end
+  end
+
+  def test_passed_repo_stages_do_not_affect_the_outcome
+    passed = REPO_STAGES.map { |n| stage(n, 'passed') }
+    assert_equal 'compatible', classify(passed + [stage('bootstrap', 'passed'), stage('unit', 'passed')])
+  end
+
+  def test_similar_but_unlisted_names_are_not_harness_errors
+    %w[private_gem private_gem_fetch_puppet gem_fetch private_gem_server_x].each do |name|
+      assert_equal 'not_compatible', classify([stage(name, 'failed')]), name
+    end
+  end
+
+  def test_existing_harness_names_still_match
+    %w[clone bootstrap bundle_config_source build_sut_image provision_vm].each do |name|
+      assert_equal 'harness_error', classify([stage(name, 'failed')]), name
+    end
+    assert_equal 'not_compatible', classify([stage('unit', 'failed')])
+  end
+end

@@ -18,6 +18,10 @@ module ModuleTester
           bootstrap
           bootstrap_dependency_patch
           bootstrap_puppet_core_retry
+          private_gem_fetch
+          private_gem_fetch_facter
+          private_gem_index
+          private_gem_server
           build_sut_image
           rake_tasks
           pdk_version

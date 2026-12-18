@@ -6,8 +6,10 @@ module ModuleTester
       @stage = stage_runner
     end
 
-    def enforce(module_dir, env, result, profile)
-      enforce_private_source(result, profile)
+    # `source_url:` is the private gem source bootstrap actually used when it
+    # differs from ENV['PUPPET_CORE_SOURCE_URL'] (isolated bootstrap's local repo).
+    def enforce(module_dir, env, result, profile, source_url: nil)
+      enforce_private_source(result, profile, source_url)
       enforce_no_openvox(module_dir, env, result)
       enforce_puppet_version(module_dir, env, result)
       enforce_pdk_version(module_dir, env, result)
@@ -15,13 +17,14 @@ module ModuleTester
 
     private
 
-    def enforce_private_source(result, profile)
+    def enforce_private_source(result, profile, source_url_override = nil)
       return unless profile.fetch('gem_source_mode') == 'private'
       return unless ENV.fetch('PUPPET_ENFORCE_PRIVATE_SOURCE', 'true') == 'true'
 
       bootstrap_stage = result[:stages].find { |s| s.name == 'bootstrap' }
       bootstrap_output = bootstrap_stage&.output.to_s
-      source_url = ENV.fetch('PUPPET_CORE_SOURCE_URL', DEFAULT_PUPPET_CORE_SOURCE_URL).strip
+      override = source_url_override.to_s.strip
+      source_url = (override.empty? ? ENV.fetch('PUPPET_CORE_SOURCE_URL', DEFAULT_PUPPET_CORE_SOURCE_URL) : override).strip
       unless bootstrap_output.include?(source_url)
         result[:stages] << Result.failed_stage('enforce_private_source', "Expected bootstrap to use #{source_url} for Puppet Core gems")
       end

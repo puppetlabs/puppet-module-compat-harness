@@ -44,6 +44,14 @@ on:
         options:
           - 'false'
           - 'true'
+      isolated_bootstrap:
+        description: "Isolated bootstrap: run module bundle install with no Puppet Core credential (falls back to repo variable PUPPET_ISOLATED_BOOTSTRAP, then false)"
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
       lean:
         description: "Lean run: test only changed/not-green/stale modules (false = full run of all modules)"
         required: false
@@ -134,6 +142,7 @@ jobs:
           profile: ${{ github.event.inputs.profile || '9-latest-maintained' }}
           metadata-mode: ${{ github.event.inputs.metadata_mode || 'warn' }}
           enable-debug: ${{ github.event.inputs.enable_debug || 'false' }}
+          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}
           test-mode: unit
           output-dir: o/${{ matrix.module.id }}
           artifact-name: compatibility-${{ matrix.module.id }}-unit
@@ -230,6 +239,7 @@ jobs:
           profile: ${{ github.event.inputs.profile || '9-latest-maintained' }}
           metadata-mode: ${{ github.event.inputs.metadata_mode || 'warn' }}
           enable-debug: ${{ github.event.inputs.enable_debug || 'false' }}
+          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}
           test-mode: acceptance
           allow-acceptance: 'true'
           beaker-setfile: config/beaker/setfiles/${{ matrix.module.setfile }}.yml
@@ -309,6 +319,7 @@ jobs:
           profile: ${{ github.event.inputs.profile || '9-latest-maintained' }}
           metadata-mode: ${{ github.event.inputs.metadata_mode || 'warn' }}
           enable-debug: ${{ github.event.inputs.enable_debug || 'false' }}
+          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}
           test-mode: acceptance
           allow-acceptance: 'true'
           provisioner: gcp
