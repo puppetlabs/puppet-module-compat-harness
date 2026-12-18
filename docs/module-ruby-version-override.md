@@ -1,5 +1,7 @@
 # Per-module Ruby version override — plan
 
+Policy (2026-12-18): this override is for Puppet 8 profile toolchain needs only. A module that cannot run under Ruby 4 on a Puppet 9 profile is incompatible / needs an upstream fix and must not be given a Puppet 9 override (see `docs/puppet-core-9-dual-major-support.md`, 2026-12-18 update).
+
 Status: **implemented and live-validated** (PR #45). Test subject: `overlookinfra-file_transfer-agent` (PR #44): Puppet 8 on Ruby 3.4 via the override passed (run 50180276087); Puppet 9 stayed on Ruby 4.0 (run 50180281188).
 
 ## Problem

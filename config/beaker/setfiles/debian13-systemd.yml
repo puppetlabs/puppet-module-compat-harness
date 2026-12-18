@@ -1,8 +1,8 @@
 HOSTS:
-  debian12-systemd:
-    platform: debian-12-x86_64
+  debian13-systemd:
+    platform: debian-13-x86_64
     ip: 127.0.0.1
-    image: debian:12
+    image: debian:13
     hypervisor: docker
     docker_cmd: '["/sbin/init"]'
     docker_image_commands:

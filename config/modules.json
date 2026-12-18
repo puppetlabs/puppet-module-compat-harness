@@ -220,8 +220,8 @@
         "status": "running",
         "targets": [
           {
-            "name": "debian12-systemd",
-            "setfile": "debian12-systemd",
+            "name": "debian13-systemd",
+            "setfile": "debian13-systemd",
             "docker_mode": "systemd"
           }
         ]
@@ -250,8 +250,8 @@
         "status": "running",
         "targets": [
           {
-            "name": "debian12-systemd",
-            "setfile": "debian12-systemd",
+            "name": "ubuntu24-systemd",
+            "setfile": "ubuntu24-systemd",
             "docker_mode": "systemd"
           }
         ]
@@ -618,12 +618,12 @@
       "acceptance": {
         "enabled": true,
         "status": "running",
-        "reason": "Enabled via GCP VM acceptance on Debian 12 (live-verified green 2026-11-18). Previously recorded as blocked on a shared controller/SUT filesystem assumption (Dir.mktmpdir); that diagnosis was wrong — the module's own file resource creates those directories inside the SUT. The real blockers were environmental: on a Rocky 9 VM, db_spec.rb 'has no change' fails because the test's `rm -r /var/lib/ldap && mkdir` leaves var_lib_t and Puppet then relabels to slapd_db_t (setenforce 0 does not help; Puppet still manages contexts in permissive mode); in a Docker el9-systemd container, slapd (running as ldap) fails to start with 'bind(9) failed errno=13', leaving /etc/openldap/slapd.d unpopulated. Debian has no SELinux and a real init, so neither applies. Upstream CI also passes on Debian 12/13 and Ubuntu 22.04/24.04.",
+        "reason": "Enabled via GCP VM acceptance. Moved from Debian 12 to Debian 13 (trixie) because Puppet Core 9 publishes no Debian 12 (bookworm) release package (puppet9-release-bookworm.deb returns 404), and acceptance targets apply to both Puppet 8 and 9 runs. The Debian 12 VM was live-verified green on 2026-11-18; the Debian 13 target is NOT yet live-verified (the 'debian-13' GCP image name is also not yet confirmed against the provision service). Previously recorded as blocked on a shared controller/SUT filesystem assumption (Dir.mktmpdir); that diagnosis was wrong — the module's own file resource creates those directories inside the SUT. The original Rocky 9 / Docker el9-systemd attempts failed for SELinux and slapd reasons (db_spec.rb 'has no change' relabels var_lib_t to slapd_db_t; slapd bind errno=13 in rootful Docker); Debian has no SELinux and a real init, so neither applies. Upstream CI also passes on Debian 12/13 and Ubuntu 22.04/24.04.",
         "targets": [
           {
-            "name": "debian12-gcp",
+            "name": "debian13-gcp",
             "provisioner": "gcp",
-            "image": "debian-12"
+            "image": "debian-13"
           }
         ]
       }
