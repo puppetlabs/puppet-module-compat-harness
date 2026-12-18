@@ -1,0 +1,38 @@
+{
+  "puppet-boolean": {
+    "9": {
+      "reason": "Ruby 4: voxpupuli-acceptance ~> 1.0 caps Ruby < 4; metadata declares puppet < 7",
+      "since": "2026-12-18"
+    }
+  },
+  "puppet-extlib": {
+    "9": {
+      "reason": "spec expects Puppet server setting default 'puppet'; Puppet 9 returns empty string (extlib__puppet_config fact spec)",
+      "since": "2026-12-18"
+    }
+  },
+  "smoeding-puppet-debconf": {
+    "9": {
+      "reason": "Ruby 4: voxpupuli-release ~> 4.0 caps Ruby < 4; no puppet range in metadata",
+      "since": "2026-12-18"
+    }
+  },
+  "stschulte-puppet-oracle": {
+    "9": {
+      "reason": "rspec-puppet-facts ~> 3.0 needs puppet < 9; metadata declares puppet < 9",
+      "since": "2026-12-18"
+    }
+  },
+  "suchpuppet-puppet-resolvconf": {
+    "9": {
+      "reason": "Ruby 4: github-changelog-generator gemspec uses removed default_executable; metadata declares puppet < 9",
+      "since": "2026-12-18"
+    }
+  },
+  "tragiccode-azure_key_vault": {
+    "9": {
+      "reason": "puppetlabs_spec_helper ~> 8.0 resolves to puppet-syntax needing puppet < 9; metadata declares puppet < 9",
+      "since": "2026-12-18"
+    }
+  }
+}

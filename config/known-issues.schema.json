@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/known-issues.schema.json",
+  "title": "Puppet Module Tester known-issues.json",
+  "description": "Known-red labels: module id -> Puppet major -> {reason, since}. A labeled module is not re-tested on that major by the 'ledger status is not green' rule alone. Cross-file checks (module ids exist in modules.json; majors exist in puppet_profiles.json) are done by scripts/validate_known_issues.py.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "minProperties": 1,
+    "propertyNames": {
+      "pattern": "^[0-9]+$"
+    },
+    "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "since"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "since": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    }
+  }
+}

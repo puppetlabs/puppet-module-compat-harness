@@ -131,6 +131,55 @@ def load_modules_config(path='config/modules.json'):
     return result
 
 
+def known_issues_shape_errors(data):
+    """Minimal structural check of config/known-issues.json (no jsonschema needed).
+
+    Shape: {module_id: {major: {"reason": non-empty str, "since": str}}}. The full
+    schema + cross-file checks live in scripts/validate_known_issues.py; this is
+    only what the runtime consumers (detect_changes / clear / dashboard) need so a
+    malformed file can never raise mid-pipeline. Returns a list of error strings.
+    """
+    if not isinstance(data, dict):
+        return ['top level must be an object']
+    errors = []
+    for module_id, majors in data.items():
+        if not isinstance(majors, dict):
+            errors.append(f'{module_id}: must map Puppet major -> entry')
+            continue
+        for major, entry in majors.items():
+            where = f'{module_id}[{major}]'
+            if not isinstance(entry, dict):
+                errors.append(f'{where}: entry must be an object')
+                continue
+            reason = entry.get('reason')
+            if not isinstance(reason, str) or not reason.strip():
+                errors.append(f'{where}: "reason" must be a non-empty string')
+            if not isinstance(entry.get('since'), str):
+                errors.append(f'{where}: "since" must be a string')
+    return errors
+
+
+def load_known_issues(path='config/known-issues.json'):
+    """Return (issues, error): issues is {module_id: {major: {reason, since}}}.
+
+    Fail-safe: an absent file is simply "no labels" (error None); an unreadable,
+    non-JSON, or structurally invalid file returns ({}, message) — no labels, so
+    every module keeps being tested — and the caller must surface `message`
+    loudly (CI annotation / stderr) rather than swallow it.
+    """
+    if not os.path.exists(path):
+        return {}, None
+    try:
+        with open(path, 'r', encoding='utf-8') as handle:
+            data = json.load(handle)
+    except (OSError, ValueError) as error:
+        return {}, f'{path} could not be read ({error}); treating as no known-issue labels'
+    errors = known_issues_shape_errors(data)
+    if errors:
+        return {}, f'{path} is malformed ({"; ".join(errors)}); treating as no known-issue labels'
+    return data, None
+
+
 def parse_known_ids(path):
     """Derive module ids from a KNOWN_*.md summary table.
 

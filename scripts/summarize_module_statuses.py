@@ -26,16 +26,18 @@ def write_run_mode(summary, manifest) -> None:
     """Write the lean/full run-mode line plus the collapsed skip table."""
     skipped = manifest.get('skipped', [])
     included = manifest.get('included', [])
+    known = [row for row in skipped if row.get('known_issue')]
     if manifest.get('run_all'):
         summary.write(f"**Run mode:** full — {manifest.get('run_all_reason', 'run_all')}\n\n")
     else:
+        known_note = f' ({len(known)} known issue)' if known else ''
         summary.write(
             f"**Run mode:** lean — {len(included)} module(s) tested, "
-            f"{len(skipped)} skipped (no changes). {manifest.get('run_all_reason', '')}\n\n"
+            f"{len(skipped)} skipped{known_note}. {manifest.get('run_all_reason', '')}\n\n"
         )
     if skipped:
         summary.write('<details><summary>')
-        summary.write(f'Skipped {len(skipped)} module(s) — no changes detected')
+        summary.write(f'Skipped {len(skipped)} module(s) — no changes detected or known issue')
         summary.write('</summary>\n\n')
         summary.write('| Module | Reason skipped |\n')
         summary.write('|---|---|\n')
@@ -49,9 +51,10 @@ def write_noop_summary(summary_path: str, manifest) -> None:
         summary.write('# Compatibility Run Summary\n\n')
         summary.write('## Result: NO-OP — nothing required testing\n\n')
         summary.write(
-            'Every module in `config/modules.json` is green in the ledger, recently '
-            'tested, and had no upstream commit in the change window; the harness '
-            'itself did not change either. No test jobs were dispatched.\n\n'
+            'Every module in `config/modules.json` is either green in the ledger, recently '
+            'tested, and without an upstream commit in the change window, or carries a '
+            'known-issue label for this Puppet major; the harness itself did not change '
+            'either. No test jobs were dispatched.\n\n'
         )
         write_run_mode(summary, manifest)
 
@@ -172,7 +175,7 @@ def main() -> int:
         if manifest.get('run_all'):
             print(f"Run mode: FULL - {manifest.get('run_all_reason', 'run_all')}")
         else:
-            print(f"Run mode: LEAN - tested {len(included)}, skipped {len(skipped)} (no changes)")
+            print(f"Run mode: LEAN - tested {len(included)}, skipped {len(skipped)} (no changes or known issue)")
             for row in sorted(skipped, key=lambda item: item['id']):
                 print(f"  skipped {row['id']}: {row.get('reason', '')}")
         emit(

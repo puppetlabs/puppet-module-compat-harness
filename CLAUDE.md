@@ -11,6 +11,9 @@ bundle install
 # Validate modules config
 python scripts/validate_modules_config.py --config config/modules.json --schema config/modules.schema.json
 
+# Validate known-issue labels (config/known-issues.json; absent or {} is valid)
+python scripts/validate_known_issues.py
+
 # Run locally (replace values as needed)
 ruby bin/puppet-module-tester \
   --modules-file config/modules.json \
@@ -45,12 +48,16 @@ lib/module_tester/
 config/
   modules.json                    # Module definitions (primary intake file)
   modules.schema.json             # JSON Schema for modules.json
+  known-issues.json               # Known-red labels: module id -> Puppet major -> {reason, since} (human-added; bot only clears on green)
+  known-issues.schema.json        # JSON Schema for known-issues.json
   beaker/setfiles/                # One YAML per acceptance target OS (el9, ubuntu24, debian13, …)
 profiles/puppet_profiles.json     # Puppet Core version pins per profile
 scripts/
   build_matrix.rb                 # Generates CI fan-out matrix (filtered by RUN_ALL/INCLUDE_IDS)
-  detect_changes.py               # Lean matrix: decides run_all + include/skip per module
+  detect_changes.py               # Lean matrix: decides run_all + include/skip per module (a known-issue label waives only the "not green" rule)
   validate_modules_config.py      # Schema validation
+  validate_known_issues.py        # Validates known-issues.json (schema + module ids + majors)
+  clear_known_issues.py           # Publish step: removes a known-issue label when the module went green
   classify_module_result.py       # Per-job status recording
   summarize_module_statuses.py    # Final aggregated report
   update_ledger.py                # Merge run results into status/ledger.json (upsert + reconcile)
@@ -121,6 +128,7 @@ See **AGENTS.md** for the full set of rules governing module intake, ordering, p
 - Every non-`voxpupuli` entry must have an explicit `id`.
 - Before adding a module, fetch and analyze the remote repository to discover acceptance tests — do not assume absence from local workspace.
 - Run schema validation after any `modules.json` edit.
+- Known-issue labels (`config/known-issues.json`) are added by humans via PR with a reason, never auto-added; the publish step only clears them when a module goes green. Never use a `ruby_version` override to work around a Ruby 4 failure.
 - Update `docs/architecture-flow.md` when changing runner stages, classifier logic, Docker isolation model, or CI workflow.
 - When a module is found incompatible: add to `KNOWN_INCOMPATIBLE.md`, remove from `modules.json`.
 

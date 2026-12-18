@@ -55,6 +55,20 @@ OK: config/modules.json is valid against config/modules.schema.json
 
 If invalid, the script prints path-based errors and exits non-zero.
 
+## Known issues (known-red labels)
+
+If a module is known to fail on a Puppet major and you want the nightly run to stop re-testing it there, add an entry to [config/known-issues.json](config/known-issues.json) in a PR. Entries are keyed by module `id` then Puppet **major** (`"9"`, not a profile name) and need a `reason` and a `since` date:
+
+```json
+{
+  "puppet-boolean": {
+    "9": { "reason": "Ruby 4: voxpupuli-acceptance ~> 1.0 caps Ruby < 4", "since": "2026-12-18" }
+  }
+}
+```
+
+The module is still retested when the harness changes (including a Puppet version bump), when its upstream gets a commit, and at least every 30 days; it stays red on the dashboard, annotated with the reason. CI removes the entry automatically once the module goes green — it never adds entries. Validate with `python scripts/validate_known_issues.py` (schema: [config/known-issues.schema.json](config/known-issues.schema.json)). An absent file or `{}` means nothing is labeled.
+
 ## CI validation gate
 
 The GitHub Actions workflow validates [config/modules.json](config/modules.json) before building the module matrix.

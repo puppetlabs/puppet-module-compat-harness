@@ -72,6 +72,17 @@ runs:
         python -m pip install --disable-pip-version-check --require-hashes -r requirements.txt
         python scripts/validate_modules_config.py --config config/modules.json --schema config/modules.schema.json
 
+    # Known-issue labels fail SAFE: detect_changes.py treats an invalid file as "no
+    # labels" (every module keeps being tested), so a bad hand edit must not block
+    # the nightly. continue-on-error keeps the run going while this step still
+    # shows red with the exact problem.
+    - name: Validate known issues config
+      continue-on-error: true
+      shell: bash
+      run: |
+        set -euo pipefail
+        python scripts/validate_known_issues.py --config config/known-issues.json --schema config/known-issues.schema.json
+
     - name: Detect changes (lean matrix)
       id: detect
       if: inputs.modules-json == ''
@@ -91,6 +102,7 @@ runs:
         GITHUB_TOKEN: ${{ github.token }}
         CALLER_WORKFLOW_FILE: ${{ inputs.caller-workflow-file }}
         PUPPET_MAJOR: ${{ inputs.puppet-major }}
+        KNOWN_ISSUES_FILE: config/known-issues.json
 
     - name: Build module matrix
       id: matrix

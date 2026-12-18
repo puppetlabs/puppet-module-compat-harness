@@ -45,9 +45,10 @@ flowchart TD
     subgraph CI["GitHub Actions CI"]
         MJ[("modules.json<br/>defines all modules to test")]
         LG[("status/ledger.json<br/>last-known status per module")]
+        KI[("config/known-issues.json<br/>module → major → reason/since<br/>(human-added known-red labels)")]
         T(["Trigger<br/>Schedule · Workflow Dispatch"])
         V["Validate modules.json<br/>against schema"]
-        DC["Detect changes (lean matrix)<br/>detect_changes.py<br/>run_all? · include/skip per module"]
+        DC["Detect changes (lean matrix)<br/>detect_changes.py<br/>run_all? · include/skip per module<br/>(known-issue label waives the not-green rule)"]
         BM["Build job matrix<br/>filtered by RUN_ALL + INCLUDE_IDS"]
     end
 
@@ -111,14 +112,16 @@ flowchart TD
         SM["Aggregate results<br/>summarize_module_statuses.py"]
         GS["Write GitHub Step Summary<br/>tables: unit · acceptance · metadata"]
         UL["Update status ledger<br/>update_ledger.py (merge + reconcile)"]
+        CK["Clear known issues<br/>clear_known_issues.py<br/>(remove label on green · never adds)"]
         RD["Render dashboard<br/>render_status_dashboard.py<br/>→ STATUS.md + KNOWN_COMPATIBLE.md"]
-        CM["Commit ledger + generated docs<br/>push to current ref (GITHUB_TOKEN)"]
+        CM["Commit ledger + generated docs<br/>+ known-issues.json · push to current ref (GITHUB_TOKEN)"]
     end
 
     T --> V
     MJ --> V
     V --> DC
     LG --> DC
+    KI --> DC
     DC --> BM
     BM -- "fan-out (parallel jobs)" --> C
     C --> D --> A --> B --> GC
@@ -147,9 +150,9 @@ flowchart TD
 
     CL --> RP --> RS --> WS --> UA
     UA -- "fan-in (all jobs complete)" --> DA
-    DA --> SM --> GS --> UL --> RD --> CM
+    DA --> SM --> GS --> UL --> CK --> RD --> CM
 
-    class MJ,LG datasource
+    class MJ,LG,KI datasource
     class BR gemswap
     class IB isolation
     class S1,S2S,S2D,PV,PVM,IPC,WSF,TD isolation
@@ -168,7 +171,7 @@ flowchart TD
 | Trigger | Fires on a nightly schedule or manual `workflow_dispatch` (with optional profile, `lean` toggle, and module override). |
 | JavaScript action runtime | Workflow sets `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true` so JavaScript-based actions run on Node 24 ahead of runner defaults. |
 | Validate schema | `validate_modules_config.py` checks `config/modules.json` against the JSON schema before anything fans out. |
-| Detect changes (lean matrix) | `detect_changes.py` decides which modules need testing this run, scoped to the calling workflow's own `PUPPET_MAJOR` (`'8'` or `'9'`) — every ledger read (`coverage_state`, staleness `tested_at`) comes from that major's own `puppet_majors[major]` slice, never the sibling major's. It sets `run_all` if a **material harness path** changed within the window, or on a manual dispatch with `lean=false`. Material paths are split into a shared list (`.github/actions/`, `lib/`, `bin/`, `scripts/`, `Gemfile*`, `profiles/`) plus the caller's **own** workflow file only (`compatibility-runner-puppet8.yml` for the 8 caller, the `puppet9` file for the 9 caller) — editing one major's caller file does not trip `run_all` on the other major's run. Otherwise it includes a module only if its (major-scoped) ledger status is **not green** (never-tested / unit-failing / acceptance-failing), it is **stale** (`> STALE_DAYS`, default 30), or it had an **upstream commit** on its ref within the window (GitHub commits API, shared across majors — a module's own upstream activity legitimately warrants retesting on every major). Any indeterminate signal (git failure, API error, non-GitHub host) **fails safe by including** the module. Writes `.tmp/change-decisions.json` (uploaded as the `change-decisions` artifact) and exposes `run_all` + `include_ids` as step outputs. Skipped when a `modules_json` override is supplied — the override runs verbatim. |
+| Detect changes (lean matrix) | `detect_changes.py` decides which modules need testing this run, scoped to the calling workflow's own `PUPPET_MAJOR` (`'8'` or `'9'`) — every ledger read (`coverage_state`, staleness `tested_at`) comes from that major's own `puppet_majors[major]` slice, never the sibling major's. It sets `run_all` if a **material harness path** changed within the window, or on a manual dispatch with `lean=false`. Material paths are split into a shared list (`.github/actions/`, `lib/`, `bin/`, `scripts/`, `Gemfile*`, `profiles/`) plus the caller's **own** workflow file only (`compatibility-runner-puppet8.yml` for the 8 caller, the `puppet9` file for the 9 caller) — editing one major's caller file does not trip `run_all` on the other major's run. Otherwise it includes a module only if its (major-scoped) ledger status is **not green** (never-tested / unit-failing / acceptance-failing) **and it has no known-issue label for this major**, it is **stale** (`> STALE_DAYS`, default 30), or it had an **upstream commit** on its ref within the window (GitHub commits API, shared across majors — a module's own upstream activity legitimately warrants retesting on every major). Any indeterminate signal (git failure, API error, non-GitHub host) **fails safe by including** the module. **Known issues:** `config/known-issues.json` (module id → Puppet *major* → `{reason, since}`; keyed by major, not profile, because profiles roll) lets a human mark a module as known-red on one major. For that major only, the label waives the "not green" rule, so the module is not re-tested nightly — but every other rule still applies (`run_all`, including any `profiles/` version bump; an upstream commit in the window; staleness), so a label never hides a module for more than `STALE_DAYS`. Such skips carry a `known-issue` reason and `known_issue: true` in the decision record and show in the run summary; skipped modules keep their previous ledger result. A missing file means no labels; a malformed file also means no labels (fail safe) with a `::warning::` annotation, and the separate, non-blocking `Validate known issues config` step (`validate_known_issues.py`) goes red with the exact problem. Writes `.tmp/change-decisions.json` (uploaded as the `change-decisions` artifact) and exposes `run_all` + `include_ids` as step outputs. Skipped when a `modules_json` override is supplied — the override runs verbatim. |
 | Build matrix | `build_matrix.rb` expands the module list into **three** matrices (unit, Docker-provisioner acceptance, GCP-provisioner acceptance — one row per module × target), **filtered** to `INCLUDE_IDS` unless `RUN_ALL=true`. Each acceptance target's `provisioner` field (default `docker`) decides which matrix it lands in. Docker entries carry `docker_mode`, `setup_commands`; every acceptance entry (either provisioner) carries `install_puppetserver`, `pre_acceptance_commands`, and `beaker_env` from `modules.json`; GCP entries additionally carry `image`. It also emits `has_unit` / `has_acceptance` / `has_vm_acceptance` flags. |
 | Empty-matrix gating | GitHub Actions treats an **empty matrix vector as a hard workflow error** (`Matrix vector 'module' does not contain any values`) rather than as zero combinations, so `test_unit`, `test_acceptance`, and `test_acceptance_vm` are each gated on the matching `has_*` flag from the matrix step. When the filter selects nothing for a given job, that job is skipped, `publish` reports a **NO-OP** run, and the workflow **succeeds**. |
 
@@ -195,12 +198,14 @@ The `publish` job runs after **all** unit, Docker-acceptance, and VM-acceptance 
    - Counters for clean / warning / failure across both lanes.
    - A metadata mismatch table for modules whose `metadata.json` does not declare support for the tested Puppet version.
 3. Runs `update_ledger.py`, which **merges** this run's `module-status.json` records into the persistent `status/ledger.json` — grouped by `(module id, puppet_major)`, so each record lands in that module's `puppet_majors["8"]` or `["9"]` slice rather than colliding at the module level. It upserts only the modules that ran (absence never downgrades an entry), seeds `never-tested` per-major entries for any `modules.json` module not yet tracked on that major, and reconciles every entry's `disposition` against `config/modules.json` + `KNOWN_INCOMPATIBLE.md` / `KNOWN_DEPRECATED.md` — `disposition`/`deprecated` stay module-level (they describe whether/how a module is tested at all, not a per-major outcome). It also updates `puppet_majors[major].validated_versions` — a per-version compatibility history, refreshed on pass and retracted on failure for the major's current pin, so a version rolled past by a newer pin stays frozen at its last-confirmed state (see `docs/puppet-core-9-dual-major-support.md` §3.3). Both majors' `publish` jobs share one concurrency group (`compat-ledger-<ref>`) so their ledger commits never race, even though the two majors' matrix jobs run in parallel under separate concurrency groups.
-4. Runs `render_status_dashboard.py`, which renders from the ledger, with `is_fully_compatible`/`coverage_state` evaluated **once per major** off each module's `puppet_majors[major]` entry — there is no combined pass/fail verdict across majors:
+4. Runs `clear_known_issues.py` (real runs only, and only if the ledger update succeeded), scoped to the caller's `puppet-major`. It removes a module's known-issue entry for that major only if the module was tested **this run** (a unit row in this run's artifacts) and the freshly updated ledger slice is green — unit passed, plus acceptance passed when the module's acceptance disposition is `running` (warning-class counts as green). It never clears on skip/untested/red/inconclusive, never touches another major's entries, and **never adds** entries (humans add them by PR). The file is rewritten with stable formatting (`{}` when empty) and each cleared module with its old reason is listed in the step summary and the commit message body.
+5. Runs `render_status_dashboard.py`, which renders from the ledger, with `is_fully_compatible`/`coverage_state` evaluated **once per major** off each module's `puppet_majors[major]` entry — there is no combined pass/fail verdict across majors:
    - `STATUS.md` — the complete fleet dashboard: headline coverage counts and a per-major Unit + Acceptance + Versions column triple per module, retired/anomaly accounting, staleness flags at `STALE_DAYS` (default 30). Because it reads the accumulated ledger rather than one run's artifacts, the dashboard stays complete even when only a subset of modules is tested (see the lean-testing design), and even when only one major's caller has run recently.
    - `KNOWN_COMPATIBLE.md` — one file, one row per module, with a compatibility column per tested major (e.g. ✅ on 8, ❌ on 9 in the same row) listing every validated version for that major, not just the current one — a module never has to fully "graduate" on every major at once to be listed. Modules whose acceptance is `blocked`/`pending` are excluded (their acceptance was never exercised) for whichever major that applies to; `none` (no upstream acceptance) counts as full coverage on unit alone.
-5. Commits `status/ledger.json`, `STATUS.md`, `KNOWN_COMPATIBLE.md`, and the generated `docs/available-acceptance-tests.md`, then pushes to the current ref using the default `GITHUB_TOKEN` (no PAT). Pushes made with `GITHUB_TOKEN` do not re-trigger the workflow.
+   - `STATUS.md` also marks labeled modules with 🏷️ next to that major's unit result and lists them with their reason in a **Known Issues** section (annotation only — counts and `KNOWN_COMPATIBLE.md` logic are unchanged).
+6. Commits `status/ledger.json`, `STATUS.md`, `KNOWN_COMPATIBLE.md`, the generated `docs/available-acceptance-tests.md`, and `config/known-issues.json` (when a label was cleared), then pushes to the current ref using the default `GITHUB_TOKEN` (no PAT). Pushes made with `GITHUB_TOKEN` do not re-trigger the workflow.
 
-> **Shared helper:** `ledger_lib.py` provides the module-id derivation (identical to `build_matrix.rb`), the `modules.json` / KNOWN_* parsing, and the `is_fully_compatible` predicate (plus `record_validated_version`) used by both `update_ledger.py` and `render_status_dashboard.py` — one implementation so the two can never disagree on what counts as compatible.
+> **Shared helper:** `ledger_lib.py` provides the module-id derivation (identical to `build_matrix.rb`), the `modules.json` / KNOWN_* parsing, the `config/known-issues.json` loader (fail-safe: malformed = no labels), and the `is_fully_compatible` predicate (plus `record_validated_version`) used by both `update_ledger.py` and `render_status_dashboard.py` — one implementation so the two can never disagree on what counts as compatible.
 >
 > **One-time backfill:** `scripts/backfill_validated_versions.py` replays every historical ledger revision through the same predicate to populate `validated_versions` for modules that predate schema v3. Not part of the regular pipeline — run manually once per ledger.
 

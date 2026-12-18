@@ -388,3 +388,4 @@ jobs:
           has-acceptance: ${{ needs.prepare.outputs.has_acceptance }}
           has-vm-acceptance: ${{ needs.prepare.outputs.has_vm_acceptance }}
           stale-days: ${{ vars.PUPPET_STALE_DAYS || '30' }}
+          puppet-major: '9'

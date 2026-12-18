@@ -23,7 +23,12 @@ Environment:
   MODULES_FILE           modules config (default: config/modules.json)
   STATUS_FILE            dashboard output path (default: STATUS.md)
   KNOWN_COMPATIBLE_FILE  compatible-list output path (default: KNOWN_COMPATIBLE.md)
+  KNOWN_ISSUES_FILE      known-issue labels (default: config/known-issues.json; optional)
   STALE_DAYS             freshness threshold in days (default: 30)
+
+A module with a known-issue label for a major gets a 🏷️ next to that major's unit
+cell and a row in the "Known Issues" section, so a red cell is explained. This is
+annotation only — it does not change any count or `is_fully_compatible`.
 """
 
 import datetime
@@ -37,6 +42,7 @@ from ledger_lib import (  # noqa: E402
     acceptance_status,
     is_fully_compatible,
     is_pass,
+    load_known_issues,
     load_modules_config,
     parse_known_ids,
     unit_passed,
@@ -285,6 +291,7 @@ def main():
     modules_file = os.environ.get('MODULES_FILE', 'config/modules.json')
     status_file = os.environ.get('STATUS_FILE', 'STATUS.md')
     known_compatible_file = os.environ.get('KNOWN_COMPATIBLE_FILE', 'KNOWN_COMPATIBLE.md')
+    known_issues_file = os.environ.get('KNOWN_ISSUES_FILE', 'config/known-issues.json')
     stale_days = int(os.environ.get('STALE_DAYS', '30'))
 
     if not os.path.exists(ledger_file):
@@ -303,6 +310,9 @@ def main():
     anomalies = {mid: e for mid, e in modules.items() if e.get('disposition') == 'removed-without-disposition'}
 
     majors = discover_majors(modules)
+    known_issues, known_issues_error = load_known_issues(known_issues_file)
+    if known_issues_error:
+        print(f'WARNING: {known_issues_error}', file=sys.stderr)
 
     deprecated_active = [e for e in active.values() if e.get('deprecated')]
 
@@ -346,6 +356,10 @@ def main():
                  'a newer pin; a version is removed from this list if a later run on that same pin '
                  'showed it failing.')
     lines.append('>')
+    lines.append('> 🏷️ next to a unit result marks a **known issue** for that major (reason in '
+                 '[Known Issues](#known-issues) below): the module is not re-tested nightly on that major '
+                 'until its upstream, the harness, or the staleness window changes.')
+    lines.append('>')
     lines.append('> ⚠️ next to a module name marks it **deprecated / no longer maintained upstream** — '
                  'independent of compatibility (a deprecated module can still be fully compatible).')
     lines.append('')
@@ -366,7 +380,7 @@ def main():
         row = [name]
         for major in majors:
             slice_ = major_entry(entry, major)
-            row.append(unit_icon(slice_))
+            row.append(unit_icon(slice_) + (' 🏷️' if major in known_issues.get(module_id, {}) else ''))
             row.append(acceptance_cell(slice_, entry))
             row.append(validated_versions_cell(slice_))
         stamp = module_last_tested(entry)
@@ -376,6 +390,22 @@ def main():
         row.append(when)
         lines.append('| ' + ' | '.join(row) + ' |')
     lines.append('')
+
+    labeled = [
+        (module_id, major, known_issues[module_id][major])
+        for module_id in sorted(active)
+        for major in majors
+        if major in known_issues.get(module_id, {})
+    ]
+    if labeled:
+        lines.append('## Known Issues')
+        lines.append('')
+        lines.append('| Module | Puppet | Since | Reason |')
+        lines.append('|---|---|---|---|')
+        for module_id, major, issue in labeled:
+            reason = issue['reason'].replace('|', '\\|').replace('\n', ' ')
+            lines.append(f"| {module_id} | {major} | {issue.get('since', '?')} | {reason} |")
+        lines.append('')
 
     not_exercised = [mid for mid in active if acceptance_status(active[mid]) in ('blocked', 'pending')]
     if not_exercised:
