@@ -1,6 +1,6 @@
 """Wiring tests for the opt-in isolated-bootstrap mode (docs/isolated-bootstrap-design.md).
 
-Covers: the composite action's `isolated-bootstrap` input (default off, passed
+Covers: the composite action's `isolated-bootstrap` input (default on, passed
 to the runner via an env var, only when 'true'), and both runner workflows
 (dispatch input + fallback chain forwarded to EVERY run-module-test call).
 """
@@ -17,7 +17,7 @@ WORKFLOWS = [
     ROOT / ".github" / "workflows" / "compatibility-runner-puppet9.yml",
 ]
 EXPECTED_EXPR = (
-    "${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}"
+    "${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'true' }}"
 )
 
 
@@ -37,9 +37,9 @@ class ActionWiring(unittest.TestCase):
         self.action = load(ACTION)
         self.text = ACTION.read_text(encoding="utf-8")
 
-    def test_input_defaults_to_false(self):
+    def test_input_defaults_to_true(self):
         spec = self.action["inputs"]["isolated-bootstrap"]
-        self.assertEqual(spec["default"], "false")
+        self.assertEqual(spec["default"], "true")
         self.assertFalse(spec["required"])
 
     def test_input_reaches_the_runner_via_env_not_interpolation(self):
@@ -58,15 +58,15 @@ class ActionWiring(unittest.TestCase):
 
 
 class WorkflowWiring(unittest.TestCase):
-    def test_dispatch_input_is_a_false_default_choice(self):
+    def test_dispatch_input_is_a_true_default_choice(self):
         for path in WORKFLOWS:
             with self.subTest(workflow=path.name):
                 # PyYAML parses the bare `on:` key as boolean True.
                 wf = load(path)
                 inputs = wf.get("on", wf.get(True))["workflow_dispatch"]["inputs"]
                 spec = inputs["isolated_bootstrap"]
-                self.assertEqual(spec["default"], "false")
-                self.assertEqual(spec["options"], ["false", "true"])
+                self.assertEqual(spec["default"], "true")
+                self.assertEqual(spec["options"], ["true", "false"])
 
     def test_every_run_module_test_call_forwards_the_flag(self):
         for path in WORKFLOWS:

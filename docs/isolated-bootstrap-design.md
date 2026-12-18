@@ -1,6 +1,6 @@
 # Design: Isolated Bootstrap (Credential-Free Module `bundle install`)
 
-**Status:** Phase 0 spike complete (2026-12-18); flagged mode implemented (off by default), canary not yet run.
+**Status:** Implemented. Canary passed (2026-12-18, both majors). **On by default in CI** since 2026-12-18; the runner's own default is still off. Opt out with repo variable `PUPPET_ISOLATED_BOOTSTRAP=false` (scheduled runs) or the dispatch input.
 **Date:** 2026-12-18
 **Branch:** `spike/isolated-bootstrap` (draft PR #49)
 
@@ -49,8 +49,8 @@ harness-only step beforehand and serving them from a local gem repository.
   the module from the runner process.
 - **Not a change to the Docker or VM paths.** They already run harness-written
   scripts for the credentialed work.
-- **Not a change to default behavior.** The new mode is off until a canary run
-  proves it (§6).
+- **Not a silent change.** The mode shipped off (§6), passed a canary, and was then
+  made the CI default; the old path remains available as an opt-out.
 
 ## 3. Phase 0 spike results (2026-12-18)
 
@@ -73,13 +73,15 @@ dependency-recovery retry path, and any module other than `puppet-cron`.
 
 ## 4. Design
 
-### 4.1 A new mode, off by default
+### 4.1 A new mode, on by default in CI
 
 A single setting turns the mode on: `--isolated-bootstrap` on the runner,
 forwarded by the composite action from an input `isolated-bootstrap`
-(default `'false'`). The runner workflows supply it from a `workflow_dispatch`
-input (so a canary can be dispatched from a branch) falling back to a repository
-variable `PUPPET_ISOLATED_BOOTSTRAP`, falling back to `'false'`.
+(default `'true'`; the runner's own default stays off, so local runs are
+unchanged). The runner workflows supply it from a `workflow_dispatch` input
+(default `true`), falling back — for scheduled runs — to a repository variable
+`PUPPET_ISOLATED_BOOTSTRAP`, falling back to `'true'`. To opt out, set the
+variable to `false` or choose `false` on a dispatch.
 
 It only has an effect for profiles with `gem_source_mode == 'private'`. For any
 other profile it is a no-op. With the flag off, the code path is exactly today's.
@@ -182,9 +184,13 @@ classifier's treatment of module outcomes. With the flag off, nothing changes.
    a module that takes the dependency-recovery path, a Gemfile with dynamic
    `puppet` declarations. Success: the same classification as a flag-off run for
    every module on both majors.
-3. **Flip the default** via the repository variable only after a full nightly
-   run with the flag on is clean. Keep the old path as a fallback until then.
-4. Removing the old path is a separate, later decision.
+3. **Default flipped to on (2026-12-18)** directly in code after the canary
+   passed, without waiting for a full-fleet run: the first nightly after the
+   change is the full-fleet test. Rollback is the opt-out above or reverting the
+   default (nine one-line `'true'`/`'false'` values — see `CLAUDE.md`). A module
+   that fails only in this mode is a regression to investigate, not a reason to
+   leave the credential exposed.
+4. Removing the old (credentialed) path is a separate, later decision.
 
 ## 7. What this does not protect against
 

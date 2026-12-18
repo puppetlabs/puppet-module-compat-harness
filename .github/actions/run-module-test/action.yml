@@ -90,9 +90,9 @@ inputs:
     required: false
     default: '{}'
   isolated-bootstrap:
-    description: "Run the module's bundle install with no Puppet Core credential in its environment, using a locally served copy of the private gems ('true' or 'false'; private-source profiles only — see docs/isolated-bootstrap-design.md)."
+    description: "Run the module's bundle install with no Puppet Core credential in its environment, using a locally served copy of the private gems ('true' or 'false'; on by default; private-source profiles only — see docs/isolated-bootstrap-design.md)."
     required: false
-    default: 'false'
+    default: 'true'
 
 runs:
   using: composite

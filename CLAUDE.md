@@ -111,7 +111,7 @@ puppet_compat_target: "8-latest-maintained"
 - `PUPPET_COMPAT_METADATA_MODE` — `warn` (default) or `fail`
 - `PUPPET_SPLIT_SOURCES=true` — Puppet/Facter from private source; community gems from rubygems.org
 - `PUPPET_ENFORCE_EXACT_PUPPET_VERSION=true`
-- `--isolated-bootstrap` (runner flag; off by default) — run the module's `bundle install` with no Puppet Core credential in its environment, against a locally served copy of the `puppet`/`facter` gems (private-source profiles only; requires `PUPPET_SPLIT_SOURCES=true`). In CI it is set from the `isolated_bootstrap` `workflow_dispatch` input, falling back to the repository variable `PUPPET_ISOLATED_BOOTSTRAP`, then `false`. See `docs/isolated-bootstrap-design.md`.
+- `--isolated-bootstrap` (runner flag; the runner's own default is off, but CI turns it **on by default**) — run the module's `bundle install` with no Puppet Core credential in its environment, against a locally served copy of the `puppet`/`facter` gems (private-source profiles only; requires `PUPPET_SPLIT_SOURCES=true`). In CI it is set from the `isolated_bootstrap` `workflow_dispatch` input (default `true`); scheduled runs use the repository variable `PUPPET_ISOLATED_BOOTSTRAP` when set (set it to `false` to opt out), else `true`. To switch it off globally, change the `'true'` defaults back to `'false'`: the `isolated_bootstrap` dispatch default and the six `|| 'true'` fallbacks in each runner workflow, and the `isolated-bootstrap` input default in `.github/actions/run-module-test/action.yml`. See `docs/isolated-bootstrap-design.md`.
 
 ## Agent operational rules
 

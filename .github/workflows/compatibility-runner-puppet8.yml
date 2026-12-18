@@ -55,13 +55,13 @@ on:
           - 'false'
           - 'true'
       isolated_bootstrap:
-        description: "Isolated bootstrap: run module bundle install with no Puppet Core credential (falls back to repo variable PUPPET_ISOLATED_BOOTSTRAP, then false)"
+        description: "Isolated bootstrap (on by default): run module bundle install with no Puppet Core credential. Scheduled runs use repo variable PUPPET_ISOLATED_BOOTSTRAP when set (set it to false to opt out), else true"
         required: false
-        default: 'false'
+        default: 'true'
         type: choice
         options:
-          - 'false'
           - 'true'
+          - 'false'
       lean:
         description: "Lean run: test only changed/not-green/stale modules (false = full run of all modules)"
         required: false
@@ -152,7 +152,7 @@ jobs:
           profile: ${{ github.event.inputs.profile || '8-latest-maintained' }}
           metadata-mode: ${{ github.event.inputs.metadata_mode || 'warn' }}
           enable-debug: ${{ github.event.inputs.enable_debug || 'false' }}
-          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}
+          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'true' }}
           test-mode: unit
           output-dir: o/${{ matrix.module.id }}
           artifact-name: compatibility-${{ matrix.module.id }}-unit
@@ -249,7 +249,7 @@ jobs:
           profile: ${{ github.event.inputs.profile || '8-latest-maintained' }}
           metadata-mode: ${{ github.event.inputs.metadata_mode || 'warn' }}
           enable-debug: ${{ github.event.inputs.enable_debug || 'false' }}
-          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}
+          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'true' }}
           test-mode: acceptance
           allow-acceptance: 'true'
           beaker-setfile: config/beaker/setfiles/${{ matrix.module.setfile }}.yml
@@ -329,7 +329,7 @@ jobs:
           profile: ${{ github.event.inputs.profile || '8-latest-maintained' }}
           metadata-mode: ${{ github.event.inputs.metadata_mode || 'warn' }}
           enable-debug: ${{ github.event.inputs.enable_debug || 'false' }}
-          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'false' }}
+          isolated-bootstrap: ${{ github.event.inputs.isolated_bootstrap || vars.PUPPET_ISOLATED_BOOTSTRAP || 'true' }}
           test-mode: acceptance
           allow-acceptance: 'true'
           provisioner: gcp
