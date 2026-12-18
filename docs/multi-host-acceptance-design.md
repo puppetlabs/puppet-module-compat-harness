@@ -242,15 +242,22 @@ override bypasses it and the module under test is untrusted, so the runner
 does not rely on it:
 
 - **Before provisioning** (a failed `provision_vm` stage, no VMs created): each
-  host is an object; `name` matches `\A[a-z][a-z0-9-]{0,62}\z` and is unique
+  host is an object; there are at least two hosts and exactly one has the
+  `default` role (Beaker needs exactly one default host; the Python validator
+  checks the same); `name` matches `\A[a-z][a-z0-9-]{0,62}\z` and is unique
   (names reach a root bash heredoc, `hostnamectl`, setfile keys and the
   `.stage-<stage>_<name>.log` path); each role matches `\A[A-Za-z0-9_.-]+\z`;
-  `image` is a non-empty string with a `Vm::PLATFORM_BY_IMAGE` mapping;
-  `acceptance_rake_task`, when set, does not start with `-` (rake would parse it
-  as an option). The schema's rake-task pattern now requires a non-dash first
-  character, and `validate_modules_config.py` re-checks names, roles and the
-  task with `fullmatch` because Python's `$` accepts a trailing newline.
-- **Defense in depth:** `Vm#configure_peers` (fails the stage, no SSH) and
+  `image` is a non-empty string with a `Vm::PLATFORM_BY_IMAGE` mapping. The
+  schema's rake-task pattern requires a non-dash first character, and
+  `validate_modules_config.py` re-checks names, roles and the task with
+  `fullmatch` because Python's `$` accepts a trailing newline.
+- **`acceptance_rake_task`, every provisioner** (`run_acceptance`, before the
+  provisioner branch; nothing is provisioned or built): when set, it must not
+  start with `-` (rake would parse it as an option). A bad value is a failed
+  `provision_vm` stage (gcp, single- or multi-host) or `build_sut_image` stage
+  (docker), both harness errors.
+- **Defense in depth:** `Vm#for_host` (raises `ArgumentError`),
+  `Vm#configure_peers` (fails the stage, no SSH) and
   `Vm#write_multi_host_setfile` (raises) re-check each name.
 - **Harness nodeset write** (`write_harness_nodeset`): refuse when the path
   exists *or is a symlink* (`File.exist?` is false for a dangling link, which a
@@ -280,7 +287,9 @@ of whatever beaker-rspec does or skips under `BEAKER_provision=no`.
   does not catch) mid-provisioning or mid-prep still tears down every VM
   created so far. Teardown stays per-uuid best-effort: one failure does not
   skip the rest. A host returned without a uuid cannot be torn down and is a
-  failed `provision_vm` stage.
+  failed `provision_vm` stage. The single-VM path does the same: its image ->
+  platform lookup happens before provisioning (an unmapped image provisions
+  nothing) and its uuid is recorded right after a successful provision.
 - Teardown stays best-effort and non-classifying (see
   `vm-based-acceptance-testing.md` §9); the service's run-status reaper and
   3-hour TTL remain the backstop.

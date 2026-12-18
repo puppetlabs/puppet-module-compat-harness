@@ -418,8 +418,11 @@ for the rationale and the Phase 0 measurements behind each step. With no
    runner re-checks that every host is an object whose `name` matches
    `\A[a-z][a-z0-9-]{0,62}\z` (names are unique), whose `roles` are a
    non-empty array of `\A[A-Za-z0-9_.-]+\z` strings, and whose `image` is a
-   non-empty string with a Beaker platform mapping, and that
-   `acceptance_rake_task` does not start with `-`. Names reach a root bash
+   non-empty string with a Beaker platform mapping, that there are at least
+   two hosts with exactly one `default`-role host. (A leading `-` in
+   `acceptance_rake_task` is rejected earlier, in `run_acceptance`, for every
+   provisioner: a failed `provision_vm` stage, or `build_sut_image` for
+   docker.) Names reach a root bash
    heredoc, `hostnamectl`, setfile keys and `.stage-*.log` file names, so
    `Vm#configure_peers` / `#write_multi_host_setfile` re-check the name too.
 1. **`provision_vm_<host>`** (`ProvisionService#provision_many`): one

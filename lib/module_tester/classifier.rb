@@ -70,6 +70,7 @@ module ModuleTester
     # harness error just like its single-VM counterpart.
     PER_HOST_HARNESS_STAGE = /\A(?:provision_vm|prepare_vm_keygen|prepare_vm_wait_ssh|prepare_vm_escalate|
                               prepare_vm_verify_root|install_puppet_core_vm|vm_setup_commands|
+                              read_fact_overrides|write_fact_overrides|
                               configure_peers_ip|configure_peers)_[a-z][a-z0-9-]*\z/x
 
     def per_host_harness_stage?(name)

@@ -99,7 +99,11 @@ module ModuleTester
 
     # A Vm whose stage names carry `host_name` (see HostScopedStage). Used by
     # the multi-host path to run the unchanged per-VM methods once per host.
+    # The name becomes part of `.stage-<stage>_<name>.log`, so it is re-validated
+    # here whatever the caller already checked.
     def for_host(host_name)
+      raise ArgumentError, "invalid host name #{host_name.inspect} (must match #{HOST_NAME_PATTERN.source})" unless Vm.valid_host_name?(host_name)
+
       Vm.new(HostScopedStage.new(@stage, host_name), @workspace_dir)
     end
 

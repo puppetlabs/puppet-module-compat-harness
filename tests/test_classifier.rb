@@ -179,3 +179,38 @@ class ClassifierPrivateGemRepoTest < Minitest::Test
     assert_equal 'not_compatible', classify([stage('unit', 'failed')])
   end
 end
+
+# Per-host fact-override stages (Vm#write_fact_overrides through the host-scoped
+# stage decorator) are harness stages like their single-VM counterparts.
+class ClassifierPerHostFactOverrideTest < Minitest::Test
+  def stage(name, status)
+    ModuleTester::StageResult.new(name: name, status: status, command: '', exit_code: status == 'passed' ? 0 : 1,
+                                  duration_seconds: 0, output: '')
+  end
+
+  def classify(stage_name, status: 'failed')
+    ModuleTester::Classifier.resolve_state({ auth_status: 'ok', stages: [stage(stage_name, status), stage('acceptance', 'failed')] },
+                                           { test_mode: 'acceptance' })
+  end
+
+  def test_failed_per_host_fact_override_stages_are_harness_errors
+    %w[read_fact_overrides_nfs-server write_fact_overrides_nfs-client read_fact_overrides_h1 write_fact_overrides_a].each do |name|
+      assert_equal 'harness_error', classify(name), name
+    end
+  end
+
+  def test_unsuffixed_fact_override_stages_are_still_harness_errors
+    %w[read_fact_overrides write_fact_overrides].each { |name| assert_equal 'harness_error', classify(name), name }
+  end
+
+  def test_passed_per_host_fact_override_stages_do_not_affect_the_result
+    assert_equal 'not_compatible', classify('read_fact_overrides_nfs-server', status: 'passed')
+  end
+
+  def test_near_miss_fact_override_names_are_not_harness_errors
+    ['read_fact_overrides_', 'write_fact_overrides_Upper', 'read_fact_overrides_1host', 'write_fact_overrides_a_b',
+     "read_fact_overrides_a\n", 'xread_fact_overrides_a', 'read_fact_overrides_a.b', 'fact_overrides_a'].each do |name|
+      assert_equal 'not_compatible', classify(name), name.inspect
+    end
+  end
+end

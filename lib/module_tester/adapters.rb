@@ -125,6 +125,14 @@ module ModuleTester
       rake_task = @options[:acceptance_rake_task].to_s.strip
       return unless tasks.include?('beaker') || !rake_task.empty?
 
+      # Applies to every provisioner, before anything is provisioned or built:
+      # rake would parse a leading '-' as an option rather than a task name.
+      if rake_task.start_with?('-')
+        stage_name = @options.fetch(:provisioner, 'docker') == 'gcp' ? 'provision_vm' : 'build_sut_image'
+        result[:stages] << Result.failed_stage(stage_name, "acceptance_rake_task #{rake_task.inspect} must not start with '-' (it would be parsed as a rake option)")
+        return
+      end
+
       if @options.fetch(:provisioner, 'docker') == 'gcp'
         # The multi-host path appends each uuid to `teardown_uuids` as soon as
         # its VM exists, so the `ensure` below covers VMs created before an
@@ -239,12 +247,18 @@ module ModuleTester
         return [nil, nil]
       end
 
+      # Looked up before provisioning: an unmapped image raises here, with
+      # nothing yet created to leak.
+      platform = Vm.platform_for_image(image)
+
       host, provision_stage = @provision_service.provision(image, run_url: run_url)
       result[:stages] << provision_stage
       return [nil, nil] if host.nil?
 
+      # Recorded the moment the VM exists, so an Interrupt/SignalException in
+      # any later step (never returning here) still reaches run_acceptance's teardown.
+      record_provisioned_uuid(created_uuids, host)
       uuid = host.uuid
-      platform = Vm.platform_for_image(image)
 
       key_path, prepare_stage = @vm.prepare_vm(host, module_dir)
       result[:stages] << prepare_stage
@@ -444,6 +458,8 @@ module ModuleTester
       return ["vm_hosts must be an array, got #{specs.class}"] unless specs.is_a?(Array)
 
       errors = []
+      errors << "at least 2 hosts are required, got #{specs.length}" if specs.length < 2
+
       specs.each_with_index do |spec, index|
         unless spec.is_a?(Hash)
           errors << "host ##{index + 1} is not an object (#{spec.class})"
@@ -477,8 +493,11 @@ module ModuleTester
       duplicates = names.select { |name| names.count(name) > 1 }.uniq
       errors << "Duplicate host names: #{duplicates.map(&:inspect).join(', ')}" unless duplicates.empty?
 
-      task = @options[:acceptance_rake_task].to_s.strip
-      errors << "acceptance_rake_task #{task.inspect} must not start with '-' (it would be parsed as a rake option)" if task.start_with?('-')
+      # Beaker needs exactly one default host (the Python validator checks the same).
+      default_hosts = specs.count { |spec| spec.is_a?(Hash) && spec['roles'].is_a?(Array) && spec['roles'].include?('default') }
+      errors << "exactly one host must have the 'default' role, found #{default_hosts}" unless default_hosts == 1
+
+      # The acceptance_rake_task leading-'-' check lives in run_acceptance (all provisioners).
       errors
     end
 

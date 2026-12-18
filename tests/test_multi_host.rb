@@ -112,6 +112,14 @@ class VmMultiHostTest < Minitest::Test
     assert_equal ['vm_setup_commands_nfs-client'], stage.calls.map { |c| c[:name] }
   end
 
+  def test_for_host_rejects_invalid_names
+    vm = ModuleTester::Vm.new(FakeStageRunner.new, '/w')
+    ["a\nb", '../x', 'a/b', 'NFS', '', '1host', 'a_b', "a#{'b' * 63}", nil, 5].each do |name|
+      assert_raises(ArgumentError, name.inspect) { vm.for_host(name) }
+    end
+    vm.for_host("a#{'b' * 62}") # longest valid name is fine
+  end
+
   def test_configure_peers_reads_internal_ip_from_metadata_server_then_writes_hosts_everywhere
     stage = FakeStageRunner.new(internal_ips: { 'nfs-server' => '10.217.0.29', 'nfs-client' => '10.217.0.30' })
     stages, ok = ModuleTester::Vm.new(stage, '/w').configure_peers(entries, '/mod')
@@ -950,5 +958,109 @@ class AdaptersGapTest < AdaptersAcceptanceTest
     vm = ModuleTester::Vm.new(FakeStageRunner.new, @tmp)
     ents = [{ name: '../x', roles: ['default'], host: host('34.0.0.1', 'u1'), key_path: '/k' }]
     assert_raises(ArgumentError) { vm.write_multi_host_setfile(ents, { '../x' => 'el-9-x86_64' }) }
+  end
+
+  def test_fewer_than_two_hosts_is_rejected_before_provisioning
+    assert_rejected_before_provisioning({ vm_hosts: [HOST_SPECS[0]] }, 'at least 2 hosts are required, got 1')
+  end
+
+  def test_no_default_role_host_is_rejected_before_provisioning
+    specs = HOST_SPECS.map { |s| s.merge('roles' => s['roles'] - ['default']) }
+    specs.each { |s| s['roles'] = ['agent'] if s['roles'].empty? }
+    assert_rejected_before_provisioning({ vm_hosts: specs }, "exactly one host must have the 'default' role, found 0")
+  end
+
+  def test_more_than_one_default_role_host_is_rejected_before_provisioning
+    assert_rejected_before_provisioning({ vm_hosts: spec_with(2, roles: %w[default nfs_client]) },
+                                        "exactly one host must have the 'default' role, found 2")
+  end
+
+  def test_exactly_one_default_role_host_among_two_is_accepted
+    svc = FakeProvisionService.new(hosts: created_hosts(2), stages: [])
+    run_adapters(build({ vm_hosts: HOST_SPECS.first(2) }, provision_service: svc))
+    refute_empty svc.provision_many_calls
+  end
+
+  # ---- acceptance_rake_task leading '-' applies to every provisioner ----
+
+  def assert_rake_task_rejected_before_anything_runs(result, stage_name, svc)
+    assert_empty svc.provision_many_calls
+    assert_empty svc.torn_down
+    assert_nil acceptance_call
+    assert_equal 0, result[:stages].count { |s| s.name.start_with?('teardown_vm') }
+    failed = result[:stages].find { |s| s.name == stage_name && s.status == 'failed' }
+    refute_nil failed, "expected a failed #{stage_name} stage"
+    assert_includes failed.output, "must not start with '-'"
+    assert_equal 'harness_error', ModuleTester::Classifier.resolve_state(result, { test_mode: 'acceptance' })
+  end
+
+  def test_leading_dash_rake_task_is_rejected_on_the_single_vm_gcp_path
+    ['-f evil.rb', '--trace', '-T'].each do |task|
+      svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+      provisioned_images = []
+      svc.define_singleton_method(:provision) { |image, run_url:| provisioned_images << image; super(image, run_url: run_url) }
+      result = run_adapters(single_vm(svc, acceptance_rake_task: task))
+      assert_empty provisioned_images, 'single-VM path must not provision for an invalid task'
+      assert_rake_task_rejected_before_anything_runs(result, 'provision_vm', svc)
+    end
+  end
+
+  def test_leading_dash_rake_task_is_rejected_on_the_docker_path
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    adapters = build({ provisioner: 'docker', acceptance_rake_task: '--trace' }, provision_service: svc)
+    built = []
+    adapters.define_singleton_method(:prepare_docker_acceptance_env) { |env, _result, _profile| built << true; env.dup }
+    result = run_adapters(adapters)
+    assert_empty built, 'nothing may be built for an invalid task'
+    assert_rake_task_rejected_before_anything_runs(result, 'build_sut_image', svc)
+  end
+
+  def test_valid_rake_task_and_no_task_are_unchanged_on_the_docker_path
+    ['beaker:suites[default,x]', '', nil].each do |task|
+      svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+      adapters = build({ provisioner: 'docker', acceptance_rake_task: task }, provision_service: svc)
+      def adapters.prepare_docker_acceptance_env(env, _result, _profile) = env.dup
+      run_adapters(adapters)
+      expected = task.to_s.empty? ? 'beaker' : task
+      assert_equal ['bundle', 'exec', 'rake', expected], acceptance_call[:command]
+    end
+  end
+
+  # ---- single-VM path: platform lookup before provisioning, uuid recorded immediately ----
+
+  def test_single_vm_unmapped_image_provisions_nothing
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    provisioned_images = []
+    svc.define_singleton_method(:provision) { |image, run_url:| provisioned_images << image; super(image, run_url: run_url) }
+    error = assert_raises(RuntimeError) { run_adapters(single_vm(svc, vm_image: 'no-such-image')) }
+    assert_equal "No Beaker platform mapping for GCP image 'no-such-image' — add one to Vm::PLATFORM_BY_IMAGE", error.message
+    assert_empty provisioned_images
+    assert_empty svc.torn_down
+  end
+
+  def test_single_vm_interrupt_after_provision_still_tears_the_vm_down
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    adapters = single_vm(svc)
+    fake_vm = adapters.instance_variable_get(:@vm)
+    def fake_vm.prepare_vm(*) = raise(Interrupt)
+    assert_raises(Interrupt) { run_adapters(adapters) }
+    assert_equal ['uuid-1'], svc.torn_down
+  end
+
+  def test_single_vm_interrupt_during_install_still_tears_the_vm_down
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    adapters = single_vm(svc)
+    fake_vm = adapters.instance_variable_get(:@vm)
+    def fake_vm.install_puppet_core_vm(*) = raise(SignalException, 'TERM')
+    assert_raises(SignalException) { run_adapters(adapters) }
+    assert_equal ['uuid-1'], svc.torn_down
+  end
+
+  def test_single_vm_normal_path_tears_down_exactly_once_with_unchanged_stages
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    result = run_adapters(single_vm(svc))
+    assert_equal ['uuid-1'], svc.torn_down
+    assert_equal %w[rake_tasks provision_vm prepare_vm_verify_root install_puppet_core_vm acceptance_env acceptance_runtime_probe acceptance teardown_vm],
+                 result[:stages].map(&:name)
   end
 end
