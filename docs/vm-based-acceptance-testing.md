@@ -269,6 +269,7 @@ and belongs as a constant beside the provisioner, not as YAML files:
 | `rocky-linux-cloud/rocky-linux-8`, `rhel-8`, `centos-stream-8` | `el-8-x86_64` |
 | `rhel-10` | `el-10-x86_64` |
 | `debian-12` | `debian-12-x86_64` |
+| `debian-13` | `debian-13-x86_64` |
 | `ubuntu-2404-lts` | `ubuntu-24.04-x86_64` |
 
 The generated setfile is a new artifact shape, so
@@ -822,6 +823,8 @@ doesn't carry this dependency) or another approach, as its own follow-up
 rather than blocking `elastic_stack` on it.
 
 **`openldap` was deferred out of that slice, then landed on Debian 12 (2026-11-18).** The original plan was Rocky 9 with `vm_setup_commands: ["setenforce 0"]`, reusing the capability built for `elasticsearch` (§7.6). Live-testing showed `setenforce 0` was the wrong lever: the one remaining failure was an SELinux label relabel that permissive mode does not prevent (see the triage table above). A Debian VM has no SELinux, so it needed no `vm_setup_commands` at all.
+
+**Update 2026-12-18:** `openldap`'s target moved from `debian-12` to `debian-13` (`debian13-gcp`) because Puppet Core 9 publishes no Debian 12 (bookworm) package and targets apply to both Puppet majors. The Debian 13 target is not yet live-verified; the `debian-13` image name still needs confirming against the provision service. The Debian 12 results recorded above remain accurate for their date.
 
 Rewrite the `reason` text for `elastic_stack` and `openldap` when their config
 entries are edited (§3.1) — even though both are being enabled, the corrected

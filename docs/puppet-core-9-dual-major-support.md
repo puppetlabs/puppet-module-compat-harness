@@ -9,6 +9,31 @@
 design to a second dimension — Puppet major version — rather than replacing it.
 Section references like "§4.2 of the lean-testing design" point back there.
 
+> **Update 2026-12-18 — Ruby 4.0 for Puppet 9, and Debian 13 for acceptance.**
+> This document's history below is preserved as written. Two facts have moved on:
+>
+> - **Puppet 9 profiles run Ruby 4.0**, per `profiles/puppet_profiles.json`
+>   (`9-latest-maintained` / `9-previous-maintained` both `ruby_version: "4.0"`).
+>   The earlier statements that Puppet 9 profiles use "Ruby >= 3.4" / "3.4" (§1, §8,
+>   §10, §12) describe the 2026-08-20 finding and the initial Step D setting, not
+>   the current profile values. The 2026-08-20 finding itself (Puppet 8.21.0 crashes
+>   under Ruby 3.4, so the majors must use different Rubies) remains accurate.
+> - **Policy: Ruby 4 incompatibility is not worked around.** Puppet Core 9 ships
+>   with Ruby 4.0 and its upgrade guidance covers porting modules to it. A module
+>   that cannot run because of Ruby 4 is treated as incompatible / needing an
+>   upstream fix. It must **not** be corrected with a Puppet 9 `ruby_version`
+>   override in `modules.json` (e.g. forcing Ruby 3.4 on `9-*` profiles). The
+>   `ruby_version` override (`docs/module-ruby-version-override.md`) is for
+>   Puppet 8 profiles' toolchain needs only.
+> - **Acceptance targets are not per-profile.** An `acceptance.targets[]` entry
+>   (setfile or GCP image) applies to both the Puppet 8 and Puppet 9 runs of a
+>   module, so a target OS must be packaged by Puppet Core 9. Puppet Core 9
+>   publishes no Debian 12 (bookworm) release package
+>   (`puppet9-release-bookworm.deb` returns 404; `puppet8-release-trixie.deb` and
+>   `puppet9-release-trixie.deb` both exist), which is why the former Debian 12
+>   targets (`puppet-collectd`, `puppet-corosync`, `puppet-openldap`) moved to
+>   Debian 13 (trixie) for both majors.
+
 ---
 
 ## 1. Motivation
@@ -59,7 +84,8 @@ four layers:
   gem nominally *permits*, not what it's actually been run/fixed against — the
   8.x line was clearly never validated past whatever Ruby lands it in practice.
   Puppet 8 profiles stay on Ruby 3.2 (proven); Puppet 9 profiles use >= 3.4
-  (required by its own gemspec). `profiles/puppet_profiles.json`'s per-profile
+  (required by its own gemspec; *as of 2026-12-18 the Puppet 9 profiles are on
+  Ruby 4.0 — see the update note at the top*). `profiles/puppet_profiles.json`'s per-profile
   `ruby_version` field — previously unused — is now read by
   `.github/actions/run-module-test/action.yml` to configure `ruby/setup-ruby`
   per job. This also has a real upside beyond working around the crash: running
@@ -720,7 +746,7 @@ has been started yet. See §12 for live status.
 | `.github/actions/run-module-test/action.yml` | New "Resolve Ruby version from profile" step reads `profiles/puppet_profiles.json`'s `ruby_version` for the active profile and feeds `ruby/setup-ruby`'s `ruby-version` input, replacing the old hardcoded `'3.2'` (§8). |
 | `lib/module_tester/runner.rb` | `SUPPORTED_RUBY_MAJOR`/`SUPPORTED_RUBY_MINOR` guard stays `3`/`2` (a floor check — Ruby 3.4 still satisfies `>= 3.2`, so no per-major branching needed here) (§8). |
 | `Gemfile` | `ruby '>= 3.2', '< 3.3'` → `'>= 3.2', '< 3.5'` — the **harness's own** toolchain pin (distinct from the module-under-test's `Gemfile.puppetcore` overlay), widened rather than shifted, since its own bootstrap now runs under either Ruby depending on the job's profile; discovered during Step A implementation, wasn't in the original file list (§8). |
-| `CLAUDE.md`, `README.md`, `README_Windows.md` | Ruby-version mentions updated to describe profile-driven Ruby (3.2.x for `8-*`, >= 3.4 for `9-*`) rather than a single version (docs-only, discovered alongside the `Gemfile` fix). |
+| `CLAUDE.md`, `README.md`, `README_Windows.md` | Ruby-version mentions updated to describe profile-driven Ruby (3.2.x for `8-*`, >= 3.4 for `9-*` at the time; now 4.0 — see the 2026-12-18 update note) rather than a single version (docs-only, discovered alongside the `Gemfile` fix). |
 | `status/ledger.json` schema | **v2.** `puppet_majors["8"\|"9"]` nesting per module; migration script to lift existing flat entries. |
 | `scripts/update_ledger.py` | Group by `(id, major)`; write into `puppet_majors[major]`; per-major `coverage_state`. |
 | `scripts/classify_module_result.py` | Resolve and stamp `puppet_major` from the profile (mirrors existing `puppet_core_version` resolution). |
