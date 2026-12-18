@@ -18,6 +18,11 @@ first run. `validated_versions` lists every version of that major ever
 confirmed fully compatible — see docs/lean-testing-and-status-ledger-design.md
 for its last-confirmed/retract-on-failure semantics.
 
+The ledger is treated as untrusted input: it is passed through
+ledger_lib.sanitize_ledger_modules() before anything is rendered, so a malformed
+or poisoned row is skipped with a warning (never a crash), and every string that
+reaches a generated .md file is markdown-escaped (ledger_lib.md_escape).
+
 Environment:
   LEDGER_FILE            ledger path (default: status/ledger.json)
   MODULES_FILE           modules config (default: config/modules.json)
@@ -29,6 +34,7 @@ Environment:
 import datetime
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +44,9 @@ from ledger_lib import (  # noqa: E402
     is_fully_compatible,
     is_pass,
     load_modules_config,
+    md_escape,
     parse_known_ids,
+    sanitize_ledger_modules,
     unit_passed,
 )
 
@@ -82,7 +90,7 @@ def discover_majors(modules):
     """Every Puppet major with at least one module reporting into it, plus the
     gating major so the dashboard always has a stable shape even before any
     result has landed."""
-    found = {major for entry in modules.values() for major in entry.get('puppet_majors', {})}
+    found = {major for entry in modules.values() for major in entry.get('puppet_majors', {}) if major.isdigit()}
     found.add(GATING_MAJOR)
     return sorted(found, key=int)
 
@@ -111,24 +119,42 @@ def acceptance_cell(major_slice, entry):
     if not acceptance or not acceptance.get('targets'):
         return '⏳ awaiting run'
     targets = acceptance['targets']
-    return ' '.join(f"{name}:{class_icon(cls)}" for name, cls in sorted(targets.items()))
+    return ' '.join(f"{md_escape(name)}:{class_icon(cls)}" for name, cls in sorted(targets.items()))
 
 
 def validated_versions_cell(major_slice):
     versions = major_slice.get('validated_versions') or {}
     if not versions:
         return '—'
-    return ', '.join(sorted(versions, key=_version_key))
+    return ', '.join(md_escape(version) for version in sorted(versions, key=_version_key))
 
 
 def _version_key(version):
-    parts = []
-    for part in version.split('.'):
-        try:
-            parts.append(int(part))
-        except ValueError:
-            parts.append(part)
-    return parts
+    """Sort key: numeric N.N.N first, a pre-release suffix sorts before its release
+    ("9.0.0-rc.1" < "9.0.0" < "9.0.1"). Parts are type-tagged so a mix of numeric
+    and text pieces never raises TypeError."""
+    match = re.match(r'^(\d+)\.(\d+)\.(\d+)(?:[-.](.+))?$', version)
+    if not match:
+        return (1, (), 0, [(1, 0, version)])
+    numbers = tuple(int(match.group(i)) for i in (1, 2, 3))
+    suffix = match.group(4)
+    tags = []
+    for part in (suffix or '').replace('-', '.').split('.'):
+        if not part:
+            continue
+        tags.append((0, int(part), '') if part.isdigit() else (1, 0, part))
+    return (0, numbers, 0 if suffix else 1, tags)
+
+
+def module_name(module_id, entry):
+    """Markdown cell for a module: linked to its repo when the (already
+    validated) URL is present, plus the deprecated badge."""
+    label = md_escape(module_id)
+    repo = entry.get('repo', '')
+    name = f"[{label}]({repo})" if repo else label
+    if entry.get('deprecated'):
+        name += ' ⚠️'
+    return name
 
 
 def last_tested(major_slice):
@@ -223,10 +249,7 @@ def render_known_compatible(active, path, excluded_ids, majors):
         '|--------|' + '|'.join('---' for _ in majors) + '|',
     ]
     for module_id, entry, cells in rows:
-        repo = entry.get('repo', '')
-        name = f"[{module_id}]({repo})" if repo else module_id
-        if entry.get('deprecated'):
-            name += ' ⚠️'
+        name = module_name(module_id, entry)
         lines.append(f"| {name} | " + ' | '.join(cells[major] for major in majors) + ' |')
 
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
@@ -259,7 +282,7 @@ def render_major_summary(major, active, stale_cutoff):
     })
 
     lines = [f'### Puppet {major}', '']
-    lines.append(f"**Puppet Core version(s) seen:** {', '.join(versions) if versions else 'none yet'}  ")
+    lines.append(f"**Puppet Core version(s) seen:** {', '.join(md_escape(v) for v in versions) if versions else 'none yet'}  ")
     lines.append('')
     lines.append('| Metric | Count |')
     lines.append('|---|---|')
@@ -291,9 +314,16 @@ def main():
         print(f"No ledger at {ledger_file}; nothing to render.", file=sys.stderr)
         return 0
 
-    with open(ledger_file, 'r', encoding='utf-8') as handle:
-        ledger = json.load(handle)
-    modules = ledger.get('modules', {})
+    try:
+        with open(ledger_file, 'r', encoding='utf-8') as handle:
+            ledger = json.load(handle)
+    except (OSError, ValueError) as error:
+        print(f"Cannot read ledger {ledger_file}: {error}", file=sys.stderr)
+        return 1
+    if not isinstance(ledger, dict):
+        print(f"Ledger {ledger_file} is not a JSON object.", file=sys.stderr)
+        return 1
+    modules = sanitize_ledger_modules(ledger.get('modules'))
     config = load_modules_config(modules_file)
     now = utc_now()
     stale_cutoff = now - datetime.timedelta(days=stale_days)
@@ -359,11 +389,7 @@ def main():
     lines.append('|' + '|'.join('---' for _ in header) + '|')
     for module_id in sorted(active):
         entry = active[module_id]
-        repo = entry.get('repo', '')
-        name = f"[{module_id}]({repo})" if repo else module_id
-        if entry.get('deprecated'):
-            name += ' ⚠️'
-        row = [name]
+        row = [module_name(module_id, entry)]
         for major in majors:
             slice_ = major_entry(entry, major)
             row.append(unit_icon(slice_))
@@ -392,11 +418,10 @@ def main():
         lines.append('|---|---|---|---|')
         for module_id in sorted({**retired, **anomalies}):
             entry = modules[module_id]
-            repo = entry.get('repo', '')
-            name = f"[{module_id}]({repo})" if repo else module_id
+            name = module_name(module_id, {'repo': entry.get('repo', '')})
             stamp = module_last_tested(entry)
             when = stamp.strftime('%Y-%m-%d') if stamp else '—'
-            lines.append(f"| {name} | {entry.get('disposition')} | {unit_icon(major_entry(entry, GATING_MAJOR))} | {when} |")
+            lines.append(f"| {name} | {md_escape(entry.get('disposition'))} | {unit_icon(major_entry(entry, GATING_MAJOR))} | {when} |")
         lines.append('')
 
     if anomalies:

@@ -11,6 +11,12 @@ docs/puppet-core-9-dual-major-support.md §3):
   Puppet major under `puppet_majors[major]`. The major comes from each row's
   `puppet_major`, stamped by classify_module_result.py from the run's profile.
   A row without one (written before that field existed) defaults to major 8.
+- module-status.json files are UNTRUSTED (they come out of jobs running module
+  code). Only `<STATUS_ROOT>/<artifact>/module-status.json` is read; the id, lane
+  and acceptance target come from the matrix-assigned artifact name, and every
+  field is validated (see ledger_lib.collect_status_rows). Rejected rows are
+  skipped with a warning annotation. The existing ledger is also sanitized on
+  load so a previously poisoned entry is dropped rather than carried forward.
 - `validated_versions[version]` records the last time that major's currently
   pinned version was confirmed fully compatible; a failure on the current pin
   retracts its entry. See ledger_lib.record_validated_version and
@@ -32,16 +38,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ledger_lib import (  # noqa: E402
-    derive_id,
+    DEFAULT_MAJOR,
+    collect_status_rows,
     is_fully_compatible,
     is_pass,
+    load_known_majors,
     load_modules_config,
     parse_known_ids,
     record_validated_version,
+    sanitize_ledger_modules,
 )
 
 SCHEMA_VERSION = 3
-DEFAULT_MAJOR = '8'
 _CLASS_RANK = {'clean': 0, 'warning': 1, 'failure': 2}
 
 
@@ -60,21 +68,11 @@ def load_ledger(path):
     if os.path.exists(path):
         with open(path, 'r', encoding='utf-8') as handle:
             data = json.load(handle)
-        data.setdefault('modules', {})
+        if not isinstance(data, dict):
+            data = {}
+        data['modules'] = sanitize_ledger_modules(data.get('modules'))
         return data
     return {'schema_version': SCHEMA_VERSION, 'modules': {}}
-
-
-def collect_rows(root):
-    rows = []
-    if not os.path.isdir(root):
-        return rows
-    for current_root, _dirs, files in os.walk(root):
-        if 'module-status.json' not in files:
-            continue
-        with open(os.path.join(current_root, 'module-status.json'), 'r', encoding='utf-8') as handle:
-            rows.append(json.load(handle))
-    return rows
 
 
 def coverage_state(major_entry, cfg):
@@ -108,7 +106,7 @@ def upsert_results(modules, config, rows, now):
 
     by_id_major = {}
     for row in rows:
-        major = str(row.get('puppet_major') or DEFAULT_MAJOR)
+        major = row['puppet_major']
         by_id_major.setdefault((row['id'], major), []).append(row)
 
     for (module_id, major), group in by_id_major.items():
@@ -227,7 +225,7 @@ def main():
             'Run scripts/backfill_validated_versions.py against it first.'
         )
     config = load_modules_config(modules_file)
-    rows = collect_rows(status_root)
+    rows = collect_status_rows(status_root, known_ids=set(config), valid_majors=load_known_majors())
 
     upsert_results(ledger['modules'], config, rows, now)
     reconcile(ledger['modules'], config, now)
