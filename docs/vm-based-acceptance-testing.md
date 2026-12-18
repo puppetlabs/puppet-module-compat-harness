@@ -268,7 +268,6 @@ and belongs as a constant beside the provisioner, not as YAML files:
 | `rocky-linux-cloud/rocky-linux-9`, `rhel-9`, `centos-stream-9`, `almalinux-cloud/almalinux-9` | `el-9-x86_64` |
 | `rocky-linux-cloud/rocky-linux-8`, `rhel-8`, `centos-stream-8` | `el-8-x86_64` |
 | `rhel-10` | `el-10-x86_64` |
-| `debian-12` | `debian-12-x86_64` |
 | `debian-13` | `debian-13-x86_64` |
 | `ubuntu-2404-lts` | `ubuntu-24.04-x86_64` |
 

@@ -49,7 +49,6 @@ module ModuleTester
       'rhel-8' => 'el-8-x86_64',
       'centos-stream-8' => 'el-8-x86_64',
       'rhel-10' => 'el-10-x86_64',
-      'debian-12' => 'debian-12-x86_64',
       'debian-13' => 'debian-13-x86_64',
       'ubuntu-2404-lts' => 'ubuntu-24.04-x86_64'
     }.freeze
