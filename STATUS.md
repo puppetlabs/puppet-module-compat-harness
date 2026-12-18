@@ -3,7 +3,7 @@
 > Auto-generated from `status/ledger.json` by `scripts/render_status_dashboard.py`.
 > Do not edit by hand — changes will be overwritten on the next run.
 
-**Generated:** 2026-12-18 03:11 UTC  
+**Generated:** 2026-12-18 04:06 UTC  
 **Staleness threshold:** 30 days
 
 ## Summary
@@ -42,18 +42,18 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 
 | Metric | Count |
 |---|---|
-| Unit-tested | 75 |
-| &nbsp;&nbsp;• unit pass | 69 |
+| Unit-tested | 76 |
+| &nbsp;&nbsp;• unit pass | 70 |
 | &nbsp;&nbsp;• unit fail | 6 |
 | Acceptance-enabled (running) | 50 |
 | &nbsp;&nbsp;• acceptance run | 50 |
-| &nbsp;&nbsp;• acceptance pass | 46 |
-| &nbsp;&nbsp;• acceptance fail | 4 |
+| &nbsp;&nbsp;• acceptance pass | 47 |
+| &nbsp;&nbsp;• acceptance fail | 3 |
 | ⛔ Acceptance blocked (tests exist, can't run here) | 5 |
 | 🚧 Acceptance pending (tests exist, not yet wired) | 1 |
 | No acceptance tests (N/A) | 20 |
-| **Fully compatible** (unit pass + acceptance pass or N/A) | **59** |
-| Never tested | 1 |
+| **Fully compatible** (unit pass + acceptance pass or N/A) | **61** |
+| Never tested | 0 |
 | Stale | 0 |
 
 ## Active Modules
@@ -66,7 +66,7 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 
 | Module | 8: Unit | 8: Acceptance | 8: Versions | 9: Unit | 9: Acceptance | 9: Versions | Last Tested |
 |---|---|---|---|---|---|---|---|
-| [overlookinfra-file_transfer-agent](https://github.com/overlookinfra/file_transfer-agent) | ✅ | N/A | 8.22.4 | — | N/A | — | 2026-12-18 |
+| [overlookinfra-file_transfer-agent](https://github.com/overlookinfra/file_transfer-agent) | ✅ | N/A | 8.22.4 | ✅ | N/A | 9.1.5 | 2026-12-18 |
 | [puppet-alternatives](https://github.com/voxpupuli/puppet-alternatives) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-archive](https://github.com/voxpupuli/puppet-archive) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-augeas](https://github.com/voxpupuli/puppet-augeas) | ✅ | el9:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
@@ -97,7 +97,7 @@ Per-major coverage is tracked independently — a Puppet 9 regression does not a
 | [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-hiera](https://github.com/voxpupuli/puppet-hiera) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
-| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ | el9-systemd:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:❌ | 9.1.3, 9.1.4 | 2026-12-18 |
+| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ | el9-systemd:✅ | 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-keepalived](https://github.com/voxpupuli/puppet-keepalived) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-kibana](https://github.com/jst-cyr/puppet-kibana) | ✅ | el9-systemd:✅ | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | el9-systemd:✅ | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |
 | [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) | ✅ | N/A | 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ | N/A | 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 | 2026-12-18 |

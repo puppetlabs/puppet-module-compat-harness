@@ -19,7 +19,7 @@ All but the last-listed version are historical: each one reflects the last time 
 
 | Module | Puppet 8 | Puppet 9 |
 |--------|---|---|
-| [overlookinfra-file_transfer-agent](https://github.com/overlookinfra/file_transfer-agent) | ✅ 8.22.4 | — |
+| [overlookinfra-file_transfer-agent](https://github.com/overlookinfra/file_transfer-agent) | ✅ 8.22.4 | ✅ 9.1.5 |
 | [puppet-alternatives](https://github.com/voxpupuli/puppet-alternatives) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-archive](https://github.com/voxpupuli/puppet-archive) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-augeas](https://github.com/voxpupuli/puppet-augeas) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
@@ -49,7 +49,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-hiera](https://github.com/voxpupuli/puppet-hiera) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ 8.22.2, 8.22.3, 8.22.4 | ❌ |
+| [puppet-jira](https://github.com/voxpupuli/puppet-jira) | ✅ 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-keepalived](https://github.com/voxpupuli/puppet-keepalived) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-kibana](https://github.com/jst-cyr/puppet-kibana) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
