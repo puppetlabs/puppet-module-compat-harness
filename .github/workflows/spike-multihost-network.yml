@@ -1,0 +1,143 @@
+# THROWAWAY — Phase 0 spike for docs/multi-host-acceptance-design.md. Do not merge.
+# Answers: can the provision service return 2 VMs in one request (R3), are the
+# VMs on a shared network (R1), which IP must peers use (R2). Delete this file
+# and close the PR once the results are recorded in the design doc.
+name: spike-multihost-network
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/spike-multihost-network.yml
+
+permissions:
+  contents: read
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SERVICE_URL: https://facade-release-6f3kfepqcq-ew.a.run.app/v1/provision
+      IMAGE: rocky-linux-cloud/rocky-linux-9
+    steps:
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass
+          python3 -c 'import yaml' 2>/dev/null || pip install --quiet pyyaml
+
+      - name: Provision two VMs
+        id: provision
+        run: |
+          set +e
+          RUN_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          : > hosts.jsonl
+          add_targets() {  # $1 = response body file
+            python3 - "$1" <<'PY' >> hosts.jsonl
+          import sys, yaml, json
+          inv = yaml.safe_load(open(sys.argv[1])) or {}
+          for g in inv.get('groups', []):
+              for t in g.get('targets', []):
+                  ssh = t.get('config', {}).get('ssh', {})
+                  print(json.dumps({'uri': t.get('uri'), 'user': ssh.get('user'),
+                                    'password': ssh.get('password'),
+                                    'uuid': t.get('facts', {}).get('uuid'),
+                                    'platform': t.get('facts', {}).get('platform')}))
+          PY
+          }
+
+          # Attempt 1: both VMs in ONE request (design doc R3).
+          BODY=$(printf '{"url":"%s","VMs":[{"cloud":null,"region":null,"zone":null,"images":["%s"]},{"cloud":null,"region":null,"zone":null,"images":["%s"]}]}' "$RUN_URL" "$IMAGE" "$IMAGE")
+          CODE=$(curl -sS -m 300 -o batch.out -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -d "$BODY" "$SERVICE_URL")
+          echo "batch request HTTP $CODE"
+          if [ "$CODE" = "200" ]; then add_targets batch.out; else cat batch.out | head -c 500; fi
+          N=$(wc -l < hosts.jsonl)
+          echo "batch_targets=$N" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          # Attempt 2: top up with sequential single-VM requests until we have 2.
+          while [ "$(wc -l < hosts.jsonl)" -lt 2 ]; do
+            BODY=$(printf '{"url":"%s","VMs":[{"cloud":null,"region":null,"zone":null,"images":["%s"]}]}' "$RUN_URL" "$IMAGE")
+            CODE=$(curl -sS -m 300 -o single.out -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -d "$BODY" "$SERVICE_URL")
+            echo "sequential request HTTP $CODE"
+            if [ "$CODE" != "200" ]; then head -c 500 single.out; break; fi
+            add_targets single.out
+          done
+          echo "total_targets=$(wc -l < hosts.jsonl)" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Mask the service-issued passwords before anything else prints.
+          python3 -c "
+          import json
+          for l in open('hosts.jsonl'):
+              p = json.loads(l).get('password')
+              if p: print('::add-mask::' + p)
+          "
+          python3 -c "
+          import json
+          for l in open('hosts.jsonl'):
+              d = json.loads(l); print('host', d['uri'], d['user'], d['uuid'], d['platform'])
+          "
+
+      - name: Probe network
+        run: |
+          set +e
+          export SSHPASS_A SSHPASS_B
+          read -r A_IP A_USER SSHPASS_A < <(python3 -c "import json;d=[json.loads(l) for l in open('hosts.jsonl')][0];print(d['uri'],d['user'],d['password'])")
+          read -r B_IP B_USER SSHPASS_B < <(python3 -c "import json;d=[json.loads(l) for l in open('hosts.jsonl')][1];print(d['uri'],d['user'],d['password'])")
+          OPTS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10"
+          rsh() { # $1 = A|B, rest = command
+            local w=$1; shift
+            if [ "$w" = A ]; then SSHPASS="$SSHPASS_A" sshpass -e ssh $OPTS "$A_USER@$A_IP" "$@"
+            else SSHPASS="$SSHPASS_B" sshpass -e ssh $OPTS "$B_USER@$B_IP" "$@"; fi
+          }
+          wait_ssh() { for i in $(seq 1 24); do rsh "$1" 'echo ok' 2>/dev/null | grep -q ok && return 0; sleep 5; done; return 1; }
+          wait_ssh A && wait_ssh B || { echo "SSH to a VM never became ready"; exit 0; }
+
+          MD='http://metadata.google.internal/computeMetadata/v1/instance'
+          for w in A B; do
+            echo "=== VM $w ==="
+            rsh $w "hostname; ip -4 -o addr show | awk '{print \$2, \$4}'; \
+              echo internal_ip=\$(curl -s -H 'Metadata-Flavor: Google' $MD/network-interfaces/0/ip); \
+              echo external_ip=\$(curl -s -H 'Metadata-Flavor: Google' $MD/network-interfaces/0/access-configs/0/external-ip); \
+              echo network=\$(curl -s -H 'Metadata-Flavor: Google' $MD/network-interfaces/0/network); \
+              echo zone=\$(curl -s -H 'Metadata-Flavor: Google' $MD/zone); \
+              echo firewalld=\$(systemctl is-active firewalld); \
+              echo python3=\$(command -v python3)"
+          done
+
+          A_INT=$(rsh A "curl -s -H 'Metadata-Flavor: Google' $MD/network-interfaces/0/ip")
+          B_INT=$(rsh B "curl -s -H 'Metadata-Flavor: Google' $MD/network-interfaces/0/ip")
+          echo "A: external=$A_IP internal=$A_INT"; echo "B: external=$B_IP internal=$B_INT"
+
+          echo "=== Install nc and start NFS-port listeners on B ==="
+          rsh B 'sudo dnf install -y -q nmap-ncat >/dev/null 2>&1; command -v nc'
+          for p in 2049 111 20048; do
+            rsh B "sudo bash -c 'nohup nc -l -k $p >/dev/null 2>&1 </dev/null &'"
+          done
+          sleep 3
+          rsh B 'sudo ss -ltn | grep -E ":(2049|111|20048)\b"'
+          rsh A 'sudo dnf install -y -q nmap-ncat >/dev/null 2>&1; command -v nc'
+
+          echo "=== A -> B reachability ==="
+          for target in "$B_INT" "$B_IP"; do
+            echo "--- target $target ---"
+            rsh A "ping -c 2 -W 3 $target 2>&1 | tail -2"
+            for p in 22 2049 111 20048; do
+              if rsh A "nc -z -w 5 $target $p"; then echo "OPEN   $target:$p"; else echo "CLOSED $target:$p"; fi
+            done
+          done
+
+          echo "=== B -> A reachability (22) ==="
+          for target in "$A_INT" "$A_IP"; do
+            if rsh B "nc -z -w 5 $target 22"; then echo "OPEN   $target:22"; else echo "CLOSED $target:22"; fi
+          done
+          exit 0
+
+      - name: Teardown (always)
+        if: always()
+        run: |
+          set +e
+          [ -f hosts.jsonl ] || exit 0
+          RUN_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          for u in $(python3 -c "import json;[print(json.loads(l)['uuid']) for l in open('hosts.jsonl')]"); do
+            CODE=$(curl -sS -m 300 -o /dev/null -w '%{http_code}' -X DELETE -H 'Content-Type: application/json' -d "{\"uuid\":\"$u\"}" "$SERVICE_URL")
+            echo "teardown $u -> HTTP $CODE"
+          done
