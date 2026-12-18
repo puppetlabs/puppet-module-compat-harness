@@ -37,10 +37,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ledger_lib import (  # noqa: E402
     acceptance_passed,
     acceptance_status,
+    collect_status_rows,
     known_issues_shape_errors,
+    load_known_majors,
+    load_modules_config,
     unit_passed,
 )
-from update_ledger import DEFAULT_MAJOR, collect_rows  # noqa: E402
+from update_ledger import DEFAULT_MAJOR  # noqa: E402
 
 
 def tested_unit_ids(rows, major):
@@ -84,6 +87,7 @@ def dump(issues):
 def main():
     ledger_file = os.environ.get('LEDGER_FILE', 'status/ledger.json')
     issues_file = os.environ.get('KNOWN_ISSUES_FILE', 'config/known-issues.json')
+    modules_file = os.environ.get('MODULES_FILE', 'config/modules.json')
     status_root = os.environ.get('STATUS_ROOT', 'all-artifacts')
     major = os.environ.get('PUPPET_MAJOR', '').strip() or DEFAULT_MAJOR
 
@@ -101,7 +105,9 @@ def main():
     with open(ledger_file, 'r', encoding='utf-8') as handle:
         ledger_modules = json.load(handle).get('modules', {})
 
-    cleared = clear_green(issues, ledger_modules, tested_unit_ids(collect_rows(status_root), major), major)
+    # Same validated, artifact-scoped collection update_ledger.py uses (untrusted module-status.json).
+    rows = collect_status_rows(status_root, known_ids=set(load_modules_config(modules_file)), valid_majors=load_known_majors())
+    cleared = clear_green(issues, ledger_modules, tested_unit_ids(rows, major), major)
     if not cleared:
         print(f'Known issues (Puppet {major}): nothing to clear.')
         return 0

@@ -75,7 +75,11 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ledger_lib import load_known_issues, load_modules_config  # noqa: E402
+from ledger_lib import (  # noqa: E402
+    load_known_issues,
+    load_modules_config,
+    sanitize_ledger_modules,
+)
 
 SHARED_MATERIAL_PATHS = [
     'lib', 'bin', 'profiles', 'scripts', 'Gemfile', 'Gemfile.lock',
@@ -191,7 +195,8 @@ def main():
     ledger_modules = {}
     if os.path.exists(ledger_file):
         with open(ledger_file, 'r', encoding='utf-8') as handle:
-            ledger_modules = json.load(handle).get('modules', {})
+            # Sanitized: a forged future tested_at must not make lean mode skip a module.
+            ledger_modules = sanitize_ledger_modules(json.load(handle).get('modules', {}))
 
     known_issues, known_issues_error = load_known_issues(known_issues_file)
     if known_issues_error:

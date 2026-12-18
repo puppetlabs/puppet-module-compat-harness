@@ -2,6 +2,13 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ledger_lib import (  # noqa: E402
+    collect_status_rows,
+    load_known_majors,
+    md_escape,
+)
+
 
 def escape_annotation(value: str) -> str:
     return value.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
@@ -59,25 +66,27 @@ def write_noop_summary(summary_path: str, manifest) -> None:
         write_run_mode(summary, manifest)
 
 
+def load_known_ids():
+    """Module ids from modules.json, used only to disambiguate artifact names."""
+    try:
+        from ledger_lib import load_modules_config
+        return set(load_modules_config(os.environ.get('MODULES_FILE', 'config/modules.json')))
+    except Exception:  # noqa: BLE001 - optional hint; never block the summary
+        return None
+
+
 def main() -> int:
     root = os.environ.get('STATUS_ROOT', 'all-artifacts')
     summary_path = os.environ['GITHUB_STEP_SUMMARY']
     manifest = load_skip_manifest()
 
-    rows = []
     unit_counts = {'clean': 0, 'warning': 0, 'failure': 0}
     acceptance_counts = {'clean': 0, 'warning': 0, 'failure': 0}
 
-    if os.path.isdir(root):
-        for current_root, _dirs, files in os.walk(root):
-            if 'module-status.json' not in files:
-                continue
-
-            path = os.path.join(current_root, 'module-status.json')
-            with open(path, 'r', encoding='utf-8') as handle:
-                row = json.load(handle)
-
-            rows.append(row)
+    # module-status.json is untrusted (written in jobs that run module code):
+    # only top-level files of matrix-named artifacts are read, identity comes from
+    # the artifact name, and every field is validated. See ledger_lib.
+    rows = collect_status_rows(root, known_ids=load_known_ids(), valid_majors=load_known_majors())
 
     # A lean run that selected no modules is a legitimate no-op, not a failure and
     # not a green "all modules pass" claim. Say so and stop before the results
@@ -97,7 +106,7 @@ def main() -> int:
             'status artifacts were found; test jobs may have failed to start.',
         )
 
-    rows.sort(key=lambda item: (item.get('lane', 'unit'), item['id'], item.get('acceptance_target', '')))
+    rows.sort(key=lambda item: (item['lane'], item['id'], item['acceptance_target']))
 
     unit_rows = [row for row in rows if row.get('lane', 'unit') == 'unit']
     acceptance_rows = [row for row in rows if row.get('lane', 'unit') == 'acceptance']
@@ -138,7 +147,7 @@ def main() -> int:
             summary.write('|---|---|---|---|---|---|---|\n')
             for row in acceptance_rows:
                 summary.write(
-                    f"| {row['id']} | {row.get('acceptance_target', 'n/a')} | {row['class']} | {row['compatibility_state']} | {row['metadata_status']} | {row['dependency_status']} | {row.get('documentation_status', 'unknown')} |\n"
+                    f"| {row['id']} | {row.get('acceptance_target') or 'n/a'} | {row['class']} | {row['compatibility_state']} | {row['metadata_status']} | {row['dependency_status']} | {row.get('documentation_status', 'unknown')} |\n"
                 )
 
             summary.write('\n')
@@ -152,22 +161,22 @@ def main() -> int:
         if unit_warning_rows:
             summary.write('\n## Unit Warnings\n\n')
             for row in unit_warning_rows:
-                summary.write(f"- {row['id']}: {row['message']}\n")
+                summary.write(f"- {row['id']}: {md_escape(row['message'])}\n")
 
         if unit_failure_rows:
             summary.write('\n## Unit Failures\n\n')
             for row in unit_failure_rows:
-                summary.write(f"- {row['id']}: {row['message']}\n")
+                summary.write(f"- {row['id']}: {md_escape(row['message'])}\n")
 
         if acceptance_warning_rows:
             summary.write('\n## Acceptance Warnings\n\n')
             for row in acceptance_warning_rows:
-                summary.write(f"- {row['id']} ({row.get('acceptance_target', 'n/a')}): {row['message']}\n")
+                summary.write(f"- {row['id']} ({row.get('acceptance_target') or 'n/a'}): {md_escape(row['message'])}\n")
 
         if acceptance_failure_rows:
             summary.write('\n## Acceptance Failures\n\n')
             for row in acceptance_failure_rows:
-                summary.write(f"- {row['id']} ({row.get('acceptance_target', 'n/a')}): {row['message']}\n")
+                summary.write(f"- {row['id']} ({row.get('acceptance_target') or 'n/a'}): {md_escape(row['message'])}\n")
 
     if manifest is not None:
         included = manifest.get('included', [])
@@ -200,11 +209,11 @@ def main() -> int:
     if acceptance_warning_rows or acceptance_failure_rows:
         print('Acceptance issues detected:')
         for row in acceptance_warning_rows:
-            print(f"- {row['id']} ({row.get('acceptance_target', 'n/a')}): {row['message']}")
-            emit('warning', f"{row['id']} acceptance {row.get('acceptance_target', 'n/a')}", row['message'])
+            print(f"- {row['id']} ({row.get('acceptance_target') or 'n/a'}): {row['message']}")
+            emit('warning', f"{row['id']} acceptance {row.get('acceptance_target') or 'n/a'}", row['message'])
         for row in acceptance_failure_rows:
-            print(f"- {row['id']} ({row.get('acceptance_target', 'n/a')}): {row['message']}")
-            emit('error', f"{row['id']} acceptance {row.get('acceptance_target', 'n/a')}", row['message'])
+            print(f"- {row['id']} ({row.get('acceptance_target') or 'n/a'}): {row['message']}")
+            emit('error', f"{row['id']} acceptance {row.get('acceptance_target') or 'n/a'}", row['message'])
 
     if unit_counts.get('warning', 0) > 0:
         emit(

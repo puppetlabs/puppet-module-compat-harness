@@ -282,12 +282,17 @@ class ClearKnownIssuesTests(TempDirCase):
             issues_path.write_text(json.dumps(issues), encoding="utf-8")
         ledger_path = self.write_json("ledger.json", {"modules": ledger_modules})
         root = self.dir / "all-artifacts"
-        for i, row in enumerate(rows):
-            d = root / f"r{i}"
-            d.mkdir(parents=True)
+        # Artifact names are matrix-assigned and authoritative for identity
+        # (ledger_lib.parse_artifact_name), so name them the way CI does.
+        ids = {row["id"] for row in rows} | set(ledger_modules) | set(issues or {})
+        modules = self.write_json("modules.json", modules_doc(*sorted(ids)))
+        for row in rows:
+            suffix = "unit" if row.get("lane", "unit") == "unit" else f"acceptance-{row['acceptance_target']}"
+            d = root / f"compatibility-{row['id']}-{suffix}"
+            d.mkdir(parents=True, exist_ok=True)
             (d / "module-status.json").write_text(json.dumps(row), encoding="utf-8")
         notes, summary = self.dir / "notes.txt", self.dir / "summary.md"
-        env = {"LEDGER_FILE": str(ledger_path), "KNOWN_ISSUES_FILE": str(issues_path),
+        env = {"LEDGER_FILE": str(ledger_path), "KNOWN_ISSUES_FILE": str(issues_path), "MODULES_FILE": str(modules),
                "STATUS_ROOT": str(root), "PUPPET_MAJOR": major,
                "CLEARED_NOTES_FILE": str(notes), "GITHUB_STEP_SUMMARY": str(summary)}
         stdout = io.StringIO()
@@ -355,14 +360,14 @@ class ClearKnownIssuesTests(TempDirCase):
         _, text, _, _, _ = self.run_clear(
             {"mod-a": {"8": issue("eight"), "9": issue("nine")}},
             {"mod-a": {"acceptance_status": "none", "puppet_majors": {"8": self.slice_("failure"), "9": self.slice_()}}},
-            [self.row("mod-a", major="9"), self.row("mod-a", major="8", cls="failure")])
+            [self.row("mod-a", major="9")])
         self.assertEqual(json.loads(text), {"mod-a": {"8": issue("eight")}})
 
     def test_other_major_label_untouched_even_if_green(self):
         issues = {"mod-a": {"8": issue("eight")}}
         _, text, _, _, _ = self.run_clear(
             issues, {"mod-a": {"acceptance_status": "none", "puppet_majors": {"8": self.slice_(), "9": self.slice_()}}},
-            [self.row("mod-a", major="9"), self.row("mod-a", major="8")])
+            [self.row("mod-a", major="9")])
         self.assertEqual(json.loads(text), issues)
 
     def test_never_adds_entries(self):
