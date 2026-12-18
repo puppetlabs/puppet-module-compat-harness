@@ -9,7 +9,7 @@
 design to a second dimension — Puppet major version — rather than replacing it.
 Section references like "§4.2 of the lean-testing design" point back there.
 
-> **Update 2026-12-18 — Ruby 4.0 for Puppet 9, and Debian 13 for acceptance.**
+> **Update 2026-12-18 — Ruby 4.0 for Puppet 9, and Debian 12 acceptance targets retired.**
 > This document's history below is preserved as written. Two facts have moved on:
 >
 > - **Puppet 9 profiles run Ruby 4.0**, per `profiles/puppet_profiles.json`
@@ -30,9 +30,11 @@ Section references like "§4.2 of the lean-testing design" point back there.
 >   module, so a target OS must be packaged by Puppet Core 9. Puppet Core 9
 >   publishes no Debian 12 (bookworm) release package
 >   (`puppet9-release-bookworm.deb` returns 404; `puppet8-release-trixie.deb` and
->   `puppet9-release-trixie.deb` both exist), which is why the former Debian 12
->   targets (`puppet-collectd`, `puppet-corosync`, `puppet-openldap`) moved to
->   Debian 13 (trixie) for both majors.
+>   `puppet9-release-trixie.deb` both exist), which is why Debian 12
+>   acceptance targets are retired. The three modules that used one moved to an
+>   OS each supports: `puppet-collectd` and `puppet-openldap` to Debian 13
+>   (trixie), `puppet-corosync` to Ubuntu 24.04 (its upstream CI and metadata
+>   cover Debian 11/12 and Ubuntu, not Debian 13).
 
 ---
 

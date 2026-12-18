@@ -250,8 +250,8 @@
         "status": "running",
         "targets": [
           {
-            "name": "debian13-systemd",
-            "setfile": "debian13-systemd",
+            "name": "ubuntu24-systemd",
+            "setfile": "ubuntu24-systemd",
             "docker_mode": "systemd"
           }
         ]
