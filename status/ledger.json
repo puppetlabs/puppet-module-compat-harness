@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:16:39Z",
+  "generated_at": "2026-12-19T03:35:51Z",
   "modules": {
     "overlookinfra-file_transfer-agent": {
       "acceptance_configured": false,
@@ -865,7 +865,6 @@
         },
         "9": {
           "acceptance": {
-            "class": "none",
             "targets": {},
             "tested_at": "2026-12-18T03:08:32Z"
           },
@@ -991,7 +990,6 @@
         },
         "9": {
           "acceptance": {
-            "class": "none",
             "targets": {},
             "tested_at": "2026-12-18T03:08:30Z"
           },
@@ -1566,24 +1564,25 @@
             },
             "tested_at": "2026-12-19T02:10:37Z"
           },
-          "coverage_state": "unit-failing",
+          "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
-          "metadata_status": "requires_manual_review",
+          "metadata_status": "unsupported_by_metadata",
           "puppet_core_version": "8.22.4",
           "unit": {
-            "class": "failure",
-            "compatibility_state": "harness_error",
+            "class": "warning",
+            "compatibility_state": "conditionally_compatible",
             "last_harness_sha": "04aeb66",
             "last_run_id": "50429857463",
-            "tested_at": "2026-12-19T02:10:38Z"
+            "tested_at": "2026-12-19T03:21:14Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:37Z",
             "8.21.0": "2026-09-10T02:21:09Z",
             "8.22.0": "2026-10-20T02:20:05Z",
             "8.22.2": "2026-11-19T02:14:06Z",
-            "8.22.3": "2026-12-09T02:13:21Z"
+            "8.22.3": "2026-12-09T02:13:21Z",
+            "8.22.4": "2026-12-19T03:21:14Z"
           }
         },
         "9": {
@@ -2132,24 +2131,25 @@
             },
             "tested_at": "2026-12-19T02:10:39Z"
           },
-          "coverage_state": "unit-failing",
+          "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
-          "metadata_status": "requires_manual_review",
+          "metadata_status": "unsupported_by_metadata",
           "puppet_core_version": "8.22.4",
           "unit": {
-            "class": "failure",
-            "compatibility_state": "harness_error",
+            "class": "warning",
+            "compatibility_state": "conditionally_compatible",
             "last_harness_sha": "04aeb66",
             "last_run_id": "50429857463",
-            "tested_at": "2026-12-19T02:10:37Z"
+            "tested_at": "2026-12-19T03:21:14Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:39Z",
             "8.21.0": "2026-09-10T02:21:15Z",
             "8.22.0": "2026-11-01T02:14:25Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:05Z"
+            "8.22.3": "2026-11-22T02:14:05Z",
+            "8.22.4": "2026-12-19T03:21:14Z"
           }
         },
         "9": {
@@ -2554,7 +2554,6 @@
         },
         "9": {
           "acceptance": {
-            "class": "none",
             "targets": {},
             "tested_at": "2026-12-18T03:08:45Z"
           },
@@ -3116,23 +3115,24 @@
             },
             "tested_at": "2026-12-19T02:10:40Z"
           },
-          "coverage_state": "unit-failing",
-          "dependency_status": "none",
+          "coverage_state": "unit+acceptance",
+          "dependency_status": "warning",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
           "puppet_core_version": "8.22.4",
           "unit": {
-            "class": "failure",
-            "compatibility_state": "not_compatible",
+            "class": "warning",
+            "compatibility_state": "conditionally_compatible",
             "last_harness_sha": "04aeb66",
             "last_run_id": "50429857463",
-            "tested_at": "2026-12-19T02:10:39Z"
+            "tested_at": "2026-12-19T03:21:15Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:35Z",
             "8.22.0": "2026-10-30T02:16:18Z",
             "8.22.2": "2026-11-19T02:14:09Z",
-            "8.22.3": "2026-11-22T02:14:02Z"
+            "8.22.3": "2026-11-22T02:14:02Z",
+            "8.22.4": "2026-12-19T03:21:15Z"
           }
         },
         "9": {
@@ -3541,23 +3541,24 @@
             },
             "tested_at": "2026-12-19T02:20:35Z"
           },
-          "coverage_state": "unit-failing",
+          "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
           "puppet_core_version": "8.22.4",
           "unit": {
-            "class": "failure",
-            "compatibility_state": "not_compatible",
+            "class": "warning",
+            "compatibility_state": "conditionally_compatible",
             "last_harness_sha": "04aeb66",
             "last_run_id": "50429857463",
-            "tested_at": "2026-12-19T02:10:42Z"
+            "tested_at": "2026-12-19T03:21:21Z"
           },
           "validated_versions": {
             "8.21.0": "2026-09-17T02:21:39Z",
             "8.22.0": "2026-10-18T02:25:05Z",
             "8.22.2": "2026-11-19T02:24:38Z",
-            "8.22.3": "2026-11-27T02:14:37Z"
+            "8.22.3": "2026-11-27T02:14:37Z",
+            "8.22.4": "2026-12-19T03:21:21Z"
           }
         },
         "9": {
@@ -3601,13 +3602,13 @@
       "puppet_majors": {
         "8": {
           "acceptance": {
-            "class": "failure",
+            "class": "warning",
             "targets": {
-              "el9-gcp": "failure"
+              "el9-gcp": "warning"
             },
-            "tested_at": "2026-12-19T02:28:02Z"
+            "tested_at": "2026-12-19T03:21:17Z"
           },
-          "coverage_state": "acceptance-failing",
+          "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
@@ -3623,7 +3624,8 @@
             "8.21.0": "2026-09-21T12:49:49Z",
             "8.22.0": "2026-10-28T02:16:04Z",
             "8.22.2": "2026-11-19T02:32:52Z",
-            "8.22.3": "2026-12-03T02:19:47Z"
+            "8.22.3": "2026-12-03T02:19:47Z",
+            "8.22.4": "2026-12-19T03:21:17Z"
           }
         },
         "9": {
