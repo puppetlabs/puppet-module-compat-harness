@@ -32,9 +32,9 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-boolean](https://github.com/voxpupuli/puppet-boolean) ⚠️ | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
 | [puppet-ca_cert](https://github.com/voxpupuli/puppet-ca_cert) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-chrony](https://github.com/voxpupuli/puppet-chrony) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-collectd](https://github.com/voxpupuli/puppet-collectd) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
+| [puppet-collectd](https://github.com/voxpupuli/puppet-collectd) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.5 |
 | [puppet-confluence](https://github.com/voxpupuli/puppet-confluence) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-corosync](https://github.com/voxpupuli/puppet-corosync) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ❌ |
+| [puppet-corosync](https://github.com/voxpupuli/puppet-corosync) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.5 |
 | [puppet-cron](https://github.com/voxpupuli/puppet-cron) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-dnsquery](https://github.com/voxpupuli/puppet-dnsquery) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-elastic_stack](https://github.com/voxpupuli/puppet-elastic_stack) | ✅ 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
@@ -59,7 +59,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-nginx](https://github.com/voxpupuli/puppet-nginx) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-nodejs](https://github.com/voxpupuli/puppet-nodejs) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-nsswitch](https://github.com/voxpupuli/puppet-nsswitch) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-openldap](https://github.com/voxpupuli/puppet-openldap) | ✅ 8.22.2, 8.22.3, 8.22.4 | ❌ |
+| [puppet-openldap](https://github.com/voxpupuli/puppet-openldap) | ✅ 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.5 |
 | [puppet-openssl](https://github.com/voxpupuli/puppet-openssl) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-patching_as_code](https://github.com/jst-cyr/puppet-patching_as_code) | ✅ 8.22.4 | ✅ 9.1.5 |
 | [puppet-php](https://github.com/voxpupuli/puppet-php) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
