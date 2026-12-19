@@ -1140,3 +1140,351 @@ class AdaptersGapTest < AdaptersAcceptanceTest
                  result[:stages].map(&:name)
   end
 end
+
+# ---- Failure diagnostics (docs/multi-host-acceptance-design.md §5.6) ----
+
+# Vm whose ssh calls are scripted: `script.call(index, argv)` returns
+# [output, exit_code, timed_out, seconds] (or raises); a fake clock advances by
+# the returned seconds so the per-host budget is testable without sleeping.
+class ScriptedDiagVm < ModuleTester::Vm
+  attr_reader :argvs, :timeouts
+
+  def initialize(workspace, &script)
+    super(FakeStageRunner.new, workspace)
+    @argvs = []
+    @timeouts = []
+    @now = 0.0
+    @script = script || ->(index, _argv) { ["output #{index}\n", 0, false, 0.1] }
+  end
+
+  def run_diagnostic_command(argv, timeout)
+    @argvs << argv
+    @timeouts << timeout
+    result = @script.call(@argvs.length - 1, argv)
+    @now += result[3]
+    result
+  end
+
+  private
+
+  def monotonic_now
+    @now
+  end
+end
+
+class VmDiagnosticsTest < Minitest::Test
+  include MultiHostHelpers
+
+  def setup
+    @saved_env = ENV.to_h
+    ENV['PUPPET_CORE_API_KEY'] = 'k-sekret-api-key'
+  end
+
+  def teardown
+    ENV.replace(@saved_env)
+  end
+
+  def diag(vm, name = 'nfs-server')
+    result = nil
+    capture_io { result = vm.collect_diagnostics(name, host('34.0.0.1', 'uuid-1'), '/keys/uuid-1_key') } # it also prints to the job log
+    result
+  end
+
+  def test_runs_every_hardcoded_command_over_ssh_with_the_per_host_key_and_external_address
+    vm = ScriptedDiagVm.new('/w')
+    result = diag(vm)
+
+    assert_equal 'diag_nfs-server', result.name
+    assert_equal 'passed', result.status
+    assert_equal ModuleTester::Vm::DIAG_COMMANDS.length, vm.argvs.length
+    vm.argvs.zip(ModuleTester::Vm::DIAG_COMMANDS).each do |argv, (label, command)|
+      assert_equal 'ssh', argv.first
+      assert_includes argv, '-i'
+      assert_equal '/keys/uuid-1_key', argv[argv.index('-i') + 1]
+      assert_includes argv, 'root@34.0.0.1'
+      assert_includes argv, 'BatchMode=yes'
+      assert_equal "timeout #{ModuleTester::Vm::DIAG_REMOTE_TIMEOUT} bash -c #{Shellwords.escape(command)}", argv.last
+      assert_includes result.output, "=== #{label} ==="
+    end
+    assert(vm.timeouts.all? { |t| t <= ModuleTester::Vm::DIAG_COMMAND_TIMEOUT })
+  end
+
+  def test_commands_are_read_only_constants
+    joined = ModuleTester::Vm::DIAG_COMMANDS.map(&:last).join("\n")
+    %w[systemctl\ --failed systemctl\ list-jobs journalctl exportfs\ -v firewall-cmd\ --list-all dmesg uptime].each { |c| assert_includes joined, c }
+    refute_match(/\b(rm|reboot|restart|start|stop|kill|systemctl\s+(?:enable|disable|mask)|exportfs\s+-[ar]|setenforce|>>?)\b/, joined)
+  end
+
+  def test_output_is_redacted_for_the_litmus_password_and_api_key
+    vm = ScriptedDiagVm.new('/w') { |_i, _argv| ["pw S3cretLitmusPw key k-sekret-api-key forge-key:abc123 ok\n", 0, false, 0.1] }
+    result = diag(vm)
+
+    refute_includes result.output, 'S3cretLitmusPw'
+    refute_includes result.output, 'k-sekret-api-key'
+    refute_includes result.output, 'abc123'
+    assert_includes result.output, '[REDACTED]'
+  end
+
+  def test_each_command_output_is_capped_to_the_tail
+    limit = ModuleTester::Vm::DIAG_OUTPUT_LIMIT
+    big = ('x' * (limit * 2)) + 'THE-END'
+    vm = ScriptedDiagVm.new('/w') { |_i, _argv| [big, 0, false, 0.1] }
+    result = diag(vm)
+
+    assert_includes result.output, 'THE-END'
+    assert_includes result.output, "truncated to the last #{limit} bytes"
+    assert_operator result.output.bytesize, :<, (limit + 500) * ModuleTester::Vm::DIAG_COMMANDS.length
+  end
+
+  def test_unreachable_host_fails_fast_after_the_first_command
+    [[nil, 255, false, 10.0], ['', nil, true, 25.0]].each do |first|
+      vm = ScriptedDiagVm.new('/w') { |_i, _argv| first }
+      result = diag(vm)
+
+      assert_equal 1, vm.argvs.length, 'a dead host must not burn its budget on every command'
+      assert_equal 'failed', result.status
+      assert_includes result.output, 'unreachable'
+    end
+  end
+
+  def test_hung_commands_cannot_exceed_the_per_host_budget
+    # Every command "takes" its full hard limit; the budget must cut the host off.
+    vm = ScriptedDiagVm.new('/w') { |i, _argv| i.zero? ? ['up', 0, false, 0.1] : ['', nil, true, 25.0] }
+    result = diag(vm)
+
+    assert_equal 'passed', result.status
+    assert_operator result.duration_seconds, :<=, ModuleTester::Vm::DIAG_HOST_BUDGET + ModuleTester::Vm::DIAG_COMMAND_TIMEOUT
+    assert_operator vm.argvs.length, :<, ModuleTester::Vm::DIAG_COMMANDS.length
+    assert_includes result.output, 'budget exhausted'
+    assert_includes result.output, 'TIMEOUT'
+    assert(vm.timeouts.each_with_index.all? { |t, i| t <= ModuleTester::Vm::DIAG_COMMAND_TIMEOUT && (i.zero? || t >= 1) })
+  end
+
+  def test_one_command_raising_does_not_stop_the_rest
+    vm = ScriptedDiagVm.new('/w') { |i, _argv| i == 2 ? raise('ssh blew up') : ["ok #{i}", 0, false, 0.1] }
+    result = diag(vm)
+
+    assert_equal ModuleTester::Vm::DIAG_COMMANDS.length, vm.argvs.length
+    assert_includes result.output, 'raised RuntimeError: ssh blew up'
+    assert_equal 'passed', result.status
+  end
+
+  def test_invalid_host_name_is_refused_before_any_ssh
+    vm = ScriptedDiagVm.new('/w')
+    assert_raises(ArgumentError) { diag(vm, "a\nb") }
+    assert_empty vm.argvs
+  end
+
+  # ---- the real bounded runner (a local ruby child stands in for ssh) ----
+
+  def real_vm
+    ModuleTester::Vm.new(FakeStageRunner.new, '/w')
+  end
+
+  def test_runner_returns_output_and_exit_code
+    out, code, timed_out, = real_vm.run_diagnostic_command([RbConfig.ruby, '-e', 'puts "hello"; exit 3'], 20)
+    assert_equal 3, code
+    refute timed_out
+    assert_includes out, 'hello'
+  end
+
+  def test_runner_kills_a_hung_child_at_the_deadline_and_keeps_partial_output
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    out, code, timed_out, = real_vm.run_diagnostic_command([RbConfig.ruby, '-e', '$stdout.sync = true; puts "partial"; sleep 60'], 1)
+    elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+
+    assert timed_out
+    assert_nil code
+    assert_includes out, 'partial'
+    assert_operator elapsed, :<, 15
+  end
+
+  def test_runner_bounds_memory_to_the_tail_of_a_huge_output
+    limit = ModuleTester::Vm::DIAG_OUTPUT_LIMIT
+    out, code, = real_vm.run_diagnostic_command([RbConfig.ruby, '-e', "print 'a' * #{limit * 6}; print 'TAIL'"], 30)
+    assert_equal 0, code
+    assert_operator out.bytesize, :<=, (limit * 2) + 100
+    assert out.end_with?('TAIL')
+    assert_includes out, 'earlier bytes dropped'
+  end
+end
+
+# Diagnostics wiring in Adapters#run_acceptance: when, for whom, in what order.
+class AdaptersDiagnosticsTest < AdaptersAcceptanceTest
+  undef_method(*AdaptersAcceptanceTest.public_instance_methods(false).grep(/\Atest_/))
+
+  # Records the order of diagnostics and teardown; per-host behaviour is scripted.
+  class DiagVm < FakeVm
+    attr_reader :diag_calls
+
+    def initialize(stage, workspace, events:, behaviour: {})
+      super(stage, workspace)
+      @events = events
+      @behaviour = behaviour
+      @diag_calls = []
+    end
+
+    def collect_diagnostics(name, host, key_path, **)
+      @events << "diag:#{name}"
+      @diag_calls << { name: name, ip: host.ip, key_path: key_path }
+      case (action = @behaviour[name])
+      when :raise then raise "diag boom on #{name}"
+      when :interrupt then raise Interrupt
+      when :unreachable
+        ModuleTester::StageResult.new(name: "diag_#{name}", status: 'failed', command: '', exit_code: 1, duration_seconds: 0, output: 'unreachable')
+      else
+        _ = action
+        ModuleTester::StageResult.new(name: "diag_#{name}", status: 'passed', command: '', exit_code: 0, duration_seconds: 0, output: "uptime of #{name}")
+      end
+    end
+  end
+
+  def setup
+    super
+    @events = []
+  end
+
+  def diag_run(acceptance: :fail, behaviour: {})
+    hosts, stages = provisioned
+    svc = FakeProvisionService.new(hosts: hosts, stages: stages)
+    events = @events
+    svc.define_singleton_method(:teardown) { |uuid| events << "teardown:#{uuid}"; super(uuid) }
+    @diag_vm = DiagVm.new(FakeStageRunner.new(internal_ips: PEER_IPS), @tmp, events: events, behaviour: behaviour)
+    adapters = build({ vm_hosts: HOST_SPECS }, provision_service: svc, vm: @diag_vm)
+    case acceptance
+    when :fail then @stage.instance_variable_set(:@fail, ['acceptance'])
+    when :timeout
+      @stage.define_singleton_method(:run_stage) do |name, command, *rest, **kw|
+        next super(name, command, *rest, **kw) unless name == 'acceptance'
+
+        ModuleTester::StageResult.new(name: name, status: 'failed', command: command.join(' '), exit_code: -1,
+                                      duration_seconds: 5405, output: 'Timeout after 5400s')
+      end
+    end
+    @svc = svc
+    run_adapters(adapters)
+  end
+
+  def classify(result)
+    ModuleTester::Classifier.resolve_state(result, { test_mode: 'acceptance' })
+  end
+
+  def test_not_run_when_acceptance_passes
+    result = diag_run(acceptance: :pass)
+
+    assert_empty @diag_vm.diag_calls
+    assert(result[:stages].none? { |s| s.name.start_with?('diag_') })
+    assert_equal 'compatible', classify(result)
+    assert_equal %w[teardown:uuid-1 teardown:uuid-2 teardown:uuid-3], @events
+  end
+
+  def test_runs_per_host_after_a_failed_acceptance_and_before_teardown
+    result = diag_run
+
+    assert_equal %w[nfs-server nfs-server2 nfs-client], @diag_vm.diag_calls.map { |c| c[:name] }
+    assert_equal %w[34.0.0.1 34.0.0.2 34.0.0.3], @diag_vm.diag_calls.map { |c| c[:ip] }
+    assert(@diag_vm.diag_calls.all? { |c| c[:key_path].end_with?('_key') })
+    assert_equal %w[diag:nfs-server diag:nfs-server2 diag:nfs-client teardown:uuid-1 teardown:uuid-2 teardown:uuid-3], @events
+
+    names = result[:stages].map(&:name)
+    assert_equal %w[acceptance diag_nfs-server diag_nfs-server2 diag_nfs-client teardown_vm teardown_vm teardown_vm], names.drop_while { |n| n != 'acceptance' }
+    assert_equal 'not_compatible', classify(result)
+  end
+
+  def test_runs_after_an_acceptance_timeout_too
+    result = diag_run(acceptance: :timeout)
+
+    assert_equal 3, @diag_vm.diag_calls.length
+    assert_equal %w[uuid-1 uuid-2 uuid-3], @svc.torn_down
+    assert_equal 'not_compatible', classify(result)
+  end
+
+  def test_one_hosts_failure_or_raise_does_not_block_the_others_or_teardown
+    result = diag_run(behaviour: { 'nfs-server' => :raise, 'nfs-server2' => :unreachable })
+
+    assert_equal 3, @diag_vm.diag_calls.length
+    by_name = result[:stages].select { |s| s.name.start_with?('diag_') }.to_h { |s| [s.name, s] }
+    assert_equal 'failed', by_name['diag_nfs-server'].status
+    assert_includes by_name['diag_nfs-server'].output, 'diag boom on nfs-server'
+    assert_equal 'failed', by_name['diag_nfs-server2'].status
+    assert_equal 'passed', by_name['diag_nfs-client'].status
+    assert_equal %w[uuid-1 uuid-2 uuid-3], @svc.torn_down
+    assert_equal 'not_compatible', classify(result), 'failed diagnostics must not turn a module failure into harness_error'
+  end
+
+  def test_interrupt_during_diagnostics_still_tears_everything_down
+    hosts, stages = provisioned
+    svc = FakeProvisionService.new(hosts: hosts, stages: stages)
+    vm = DiagVm.new(FakeStageRunner.new(internal_ips: PEER_IPS), @tmp, events: @events, behaviour: { 'nfs-server2' => :interrupt })
+    adapters = build({ vm_hosts: HOST_SPECS }, provision_service: svc, vm: vm)
+    @stage.instance_variable_set(:@fail, ['acceptance'])
+
+    assert_raises(Interrupt) { run_adapters(adapters) }
+    assert_equal %w[uuid-1 uuid-2 uuid-3], svc.torn_down
+  end
+
+  def test_single_vm_failure_collects_one_diag_vm_stage_before_teardown
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    events = @events
+    svc.define_singleton_method(:teardown) { |uuid| events << "teardown:#{uuid}"; super(uuid) }
+    adapters = single_vm(svc)
+    adapters.instance_variable_get(:@stage).instance_variable_set(:@fail, ['acceptance'])
+    adapters.instance_variable_get(:@vm).define_singleton_method(:collect_diagnostics) do |name, *_rest, **|
+      events << "diag:#{name}"
+      ModuleTester::StageResult.new(name: "diag_#{name}", status: 'passed', command: '', exit_code: 0, duration_seconds: 0, output: 'ok')
+    end
+    result = run_adapters(adapters)
+
+    assert_equal %w[diag:vm teardown:uuid-1], @events
+    assert_equal 1, result[:stages].count { |s| s.name == 'diag_vm' }
+    assert_equal 'not_compatible', classify(result)
+  end
+
+  def test_single_vm_success_stage_list_is_unchanged_and_has_no_diagnostics
+    svc = FakeProvisionService.new(hosts: created_hosts(1), stages: [])
+    result = run_adapters(single_vm(svc))
+    assert_equal %w[rake_tasks provision_vm prepare_vm_verify_root install_puppet_core_vm acceptance_env acceptance_runtime_probe acceptance teardown_vm],
+                 result[:stages].map(&:name)
+  end
+
+  def test_failures_before_acceptance_never_run_diagnostics
+    hosts, = provisioned(2)
+    stages = [stage('provision_vm_nfs-server'), stage('provision_vm_nfs-server2'), stage('provision_vm_nfs-client', 'failed', 'HTTP 500')]
+    svc = FakeProvisionService.new(hosts: hosts, stages: stages)
+    vm = DiagVm.new(FakeStageRunner.new, @tmp, events: @events)
+    run_adapters(build({ vm_hosts: HOST_SPECS }, provision_service: svc, vm: vm))
+
+    assert_empty vm.diag_calls
+  end
+end
+
+# Diagnostic stages are evidence only: whatever their status, they never change the verdict.
+class ClassifierDiagnosticsTest < Minitest::Test
+  include MultiHostHelpers
+
+  def state(*stages)
+    ModuleTester::Classifier.resolve_state({ auth_status: 'ok', stages: stages }, { test_mode: 'acceptance' })
+  end
+
+  def test_diag_stage_names_are_not_harness_stages
+    %w[diag_nfs-server diag_vm diag_provision-vm diag_collect].each do |name|
+      refute ModuleTester::Classifier.per_host_harness_stage?(name), name
+    end
+  end
+
+  def test_failed_or_passed_diag_stages_do_not_change_a_module_failure
+    failed = [stage('acceptance', 'failed', 'spec failure')]
+    assert_equal 'not_compatible', state(*failed)
+    assert_equal 'not_compatible', state(*failed, stage('diag_nfs-server', 'failed', 'unreachable'), stage('diag_nfs-client'))
+    assert_equal 'not_compatible', state(*failed, stage('diag_nfs-server'), stage('diag_nfs-client'))
+  end
+
+  def test_diag_stages_do_not_change_a_pass_or_an_inconclusive_run
+    assert_equal 'compatible', state(stage('acceptance'), stage('diag_nfs-server', 'failed', 'x'))
+    assert_equal 'inconclusive', state(stage('diag_nfs-server', 'failed', 'x'))
+  end
+
+  def test_diag_stages_do_not_mask_a_real_harness_error
+    assert_equal 'harness_error', state(stage('provision_vm_a', 'failed'), stage('acceptance', 'failed', 'x'), stage('diag_a'))
+  end
+end

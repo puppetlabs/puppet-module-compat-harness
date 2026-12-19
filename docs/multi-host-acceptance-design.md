@@ -311,11 +311,51 @@ file is unchanged; the single-VM setfile never has it.
   job timeout and the 3-hour TTL must be checked against the suite's runtime
   during Phase 3.
 
+### 5.6 Failure diagnostics
+
+Evidence for a live run (`simp/nfs`, run 50415202263): a `puppet apply` hung
+after a reboot until the 5400s stage timeout, the logs ended at "Applying
+configuration version", and the VMs were already torn down, so their state was
+unknowable. When the `acceptance` stage fails or times out (never on success),
+`run_acceptance` now collects diagnostics from every prepared VM before its
+`ensure` tears them down (the single-VM GCP path does the same, as `diag_vm`).
+
+- **Ordering.** `StageRunner#run_stage` enforces the timeout with
+  `Timeout.timeout` around `Open3.popen2e`, whose block form closes the pipes
+  and *joins* the child (it never signals it). So by the time `run_stage`
+  returns, the direct `bundle exec rake` child has exited, though descendants
+  such as its ssh sessions may linger. Diagnostics start after that and use
+  their own fresh ssh connections, so they depend on nothing the Beaker/rspec
+  process holds.
+- **Commands.** `Vm::DIAG_COMMANDS`: hardcoded, read-only constants (uptime,
+  `systemctl --failed` / `list-jobs`, the newest 60 processes, `journalctl`
+  warnings plus the nfs/rpcbind/firewalld units, nfs mounts, `exportfs -v`,
+  `firewall-cmd --list-all` when present, `dmesg` tail). Nothing comes from
+  config or module content; the host name is re-validated like everywhere else.
+  Each runs as `root` over the host's per-host key and external address, wrapped
+  in a remote `timeout 10`, with a 25s hard local limit.
+- **Bounds.** At most 60s of wall clock per host (a command is not started with
+  less than 5s left); hosts run one after another, each independent, so a dead
+  host costs at most its own budget. If the first command cannot connect (ssh
+  exit 255) or times out, the host is recorded as unreachable and the rest are
+  skipped. The local runner (`Vm#run_diagnostic_command`) TERMs then KILLs a
+  hung ssh and always reaps it, unlike `run_stage`.
+- **Output.** One stage per host, `diag_<host>`: `passed` if the host answered
+  (each command's exit code is in the output), `failed` if unreachable. Output
+  is redacted (`Redactor`, plus the litmus password) *before* a per-command
+  tail cap of 20 KB, printed to the job log and stored in the report.
+- **No effect on the result.** `diag_*` is not in the classifier's harness-stage
+  list or `PER_HOST_HARNESS_STAGE`, and in acceptance mode only those and the
+  `acceptance` stage matter, so any `diag_*` status leaves the state unchanged
+  (pinned in `tests/test_multi_host.rb`). A diagnostics exception becomes a
+  failed `diag_<host>` stage; an `Interrupt` still propagates and the `ensure`
+  still tears everything down.
+
 ## 6. What does not change
 
 - **Ledger:** a multi-host target is one entry in
   `acceptance.targets` keyed by `target.name`, exactly like today.
-- **Classifier and dashboard:** unchanged; failures classify the same way.
+- **Classifier and dashboard:** unchanged; failures classify the same way (`diag_*` stages are evidence only, §5.6).
 - **Dual-major (8/9):** the per-profile run loop is unchanged; each profile's
   job provisions its own topology.
 - **Docker acceptance:** untouched.

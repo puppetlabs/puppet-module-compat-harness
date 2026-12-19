@@ -488,7 +488,164 @@ module ModuleTester
       [stages, true, addresses]
     end
 
+    # Failure diagnostics (docs/multi-host-acceptance-design.md §5.6). Called
+    # only after the `acceptance` stage failed, to capture what a torn-down VM
+    # can no longer tell us (e.g. a `puppet apply` that hung after a reboot).
+    # Every command is a hardcoded, read-only constant — nothing here is derived
+    # from config or module content — run as `root` over the same per-host key
+    # and external address the other stages use. [label, shell command].
+    DIAG_COMMANDS = [
+      ['uptime', 'uptime'],
+      ['systemctl --failed', 'systemctl --failed --no-pager'],
+      ['systemctl list-jobs', 'systemctl list-jobs --no-pager'],
+      ['ps (newest 60)', 'ps -eo pid,ppid,stat,etime,args --sort=start_time | tail -n 60'],
+      ['journalctl warnings', 'journalctl -n 200 --no-pager -p warning'],
+      ['journalctl nfs/rpc/firewalld units', 'journalctl -u nfs-server -u nfs-idmapd -u rpcbind -u firewalld -n 100 --no-pager'],
+      ['nfs mounts', 'mount | grep nfs'],
+      ['exportfs -v', 'exportfs -v'],
+      ['firewall-cmd --list-all',
+       'if command -v firewall-cmd >/dev/null 2>&1; then firewall-cmd --list-all; else echo "firewall-cmd not installed"; fi'],
+      ['dmesg (tail 50)', 'dmesg | tail -n 50']
+    ].freeze
+    DIAG_REMOTE_TIMEOUT = 10  # seconds, enforced on the guest by `timeout`
+    DIAG_COMMAND_TIMEOUT = 25 # seconds, hard local limit (ssh connect + remote timeout + slack)
+    DIAG_HOST_BUDGET = 60     # seconds of wall clock per host, all commands together
+    DIAG_MIN_REMAINING = 5    # do not start a command with less budget than this
+    DIAG_OUTPUT_LIMIT = 20_000 # bytes kept per command (the tail)
+    DIAG_SSH_OPTS = %w[-o BatchMode=yes -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -o LogLevel=ERROR].freeze
+
+    # Returns one StageResult named `diag_<host_name>`: 'passed' once the host
+    # answered (individual command exit codes are data, listed in the output),
+    # 'failed' when it could not be reached. Never raises for a dead host or a
+    # hung command; the output is redacted and capped. Diagnostics are
+    # classification-neutral (Classifier only looks at the acceptance stage and
+    # an explicit list of harness stages, none of which is `diag_*`).
+    def collect_diagnostics(host_name, host, key_path, extra_secrets: [])
+      raise ArgumentError, "invalid host name #{host_name.inspect} (must match #{HOST_NAME_PATTERN.source})" unless Vm.valid_host_name?(host_name)
+
+      secrets = [host.password, *extra_secrets]
+      started = monotonic_now
+      deadline = started + DIAG_HOST_BUDGET
+      sections = []
+      reachable = true
+
+      DIAG_COMMANDS.each_with_index do |(label, command), index|
+        remaining = deadline - monotonic_now
+        if remaining < DIAG_MIN_REMAINING
+          sections << "=== #{label} ===\n(skipped: #{DIAG_HOST_BUDGET}s per-host diagnostics budget exhausted)"
+          next
+        end
+
+        argv = ['ssh', *SSH_OPTS, *DIAG_SSH_OPTS, '-i', key_path, "root@#{host.ip}",
+                "timeout #{DIAG_REMOTE_TIMEOUT} bash -c #{Shellwords.escape(command)}"]
+        out, exit_code, timed_out, elapsed = run_diagnostic_command(argv, [DIAG_COMMAND_TIMEOUT, remaining].min)
+        out = Redactor.redact_sensitive(out, secrets) # before the tail cap: a cut must not leave half a secret
+        # ssh itself exits 255 on connection failure; if the very first command
+        # cannot connect the host is gone — don't burn the budget on the rest.
+        if index.zero? && (timed_out || exit_code == 255)
+          reachable = false
+          sections << "=== #{label} ===\n#{describe_diag_result(out, exit_code, timed_out, elapsed)}"
+          break
+        end
+        sections << "=== #{label} ===\n#{describe_diag_result(out, exit_code, timed_out, elapsed)}"
+      rescue StandardError => e
+        sections << "=== #{label} ===\n(diagnostic command raised #{e.class}: #{e.message})"
+      end
+
+      header = reachable ? "diagnostics for #{host_name} (#{host.ip})" : "host #{host_name} (#{host.ip}) unreachable over ssh; no diagnostics collected"
+      text = Redactor.redact_sensitive([header, *sections].join("\n"), secrets)
+      puts "\n[diag] #{host_name}\n#{text}"
+      StageResult.new(
+        name: "diag_#{host_name}", status: reachable ? 'passed' : 'failed',
+        command: "read-only diagnostics over ssh (#{DIAG_COMMANDS.length} commands, #{DIAG_HOST_BUDGET}s budget)",
+        exit_code: reachable ? 0 : 1, duration_seconds: (monotonic_now - started).round(2), output: text
+      )
+    end
+
+    # Runs one local command with a hard wall-clock limit: the child is
+    # TERMed (then KILLed) at the deadline and always reaped, and only the last
+    # DIAG_OUTPUT_LIMIT bytes (x2 before redaction) are kept. Deliberately not
+    # StageRunner#run_stage — Open3's block form joins the child without ever
+    # killing it, so a hung ssh would outlive its timeout. Public so a test can
+    # replace it. Returns [output, exit_code_or_nil, timed_out, seconds].
+    def run_diagnostic_command(argv, timeout)
+      started = monotonic_now
+      deadline = started + timeout
+      reader, writer = IO.pipe
+      pid = Process.spawn(*argv, in: File::NULL, out: writer, err: writer)
+      writer.close
+      buffer = String.new(encoding: Encoding::BINARY)
+      dropped = 0
+      timed_out = false
+      status = nil
+      begin
+        loop do
+          remaining = deadline - monotonic_now
+          if remaining <= 0 || IO.select([reader], nil, nil, remaining).nil?
+            timed_out = true
+            break
+          end
+          begin
+            buffer << reader.read_nonblock(8192)
+          rescue IO::WaitReadable
+            next
+          rescue EOFError
+            break
+          end
+          if buffer.bytesize > DIAG_OUTPUT_LIMIT * 2
+            dropped += buffer.bytesize - (DIAG_OUTPUT_LIMIT * 2)
+            buffer = buffer.byteslice(-DIAG_OUTPUT_LIMIT * 2, DIAG_OUTPUT_LIMIT * 2)
+          end
+        end
+      ensure
+        status = reap_diagnostic_child(pid, timed_out || $!)
+        reader.close unless reader.closed?
+      end
+      text = buffer.force_encoding(Encoding::UTF_8).scrub('?')
+      text = "[... #{dropped} earlier bytes dropped ...]\n#{text}" if dropped.positive?
+      [text, timed_out ? nil : status&.exitstatus, timed_out, (monotonic_now - started).round(2)]
+    end
+
     private
+
+    def monotonic_now
+      Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    end
+
+    # Waits for `pid`; when `kill` is truthy (deadline hit, or an exception —
+    # incl. Interrupt — is propagating) it TERMs first and KILLs after 2s.
+    def reap_diagnostic_child(pid, kill)
+      if kill
+        begin
+          Process.kill(Gem.win_platform? ? 'KILL' : 'TERM', pid) # Windows has no TERM
+        rescue Errno::ESRCH
+          nil
+        end
+        stop_at = monotonic_now + 2
+        while monotonic_now < stop_at
+          done = Process.wait2(pid, Process::WNOHANG)
+          return done[1] if done
+
+          sleep 0.05
+        end
+        begin
+          Process.kill('KILL', pid)
+        rescue Errno::ESRCH
+          nil
+        end
+      end
+      Process.wait2(pid)[1]
+    rescue Errno::ECHILD
+      nil
+    end
+
+    # One command's section body: tail-capped, with its exit code or timeout noted.
+    def describe_diag_result(output, exit_code, timed_out, elapsed)
+      text = output.to_s
+      text = "[... truncated to the last #{DIAG_OUTPUT_LIMIT} bytes ...]\n#{text.byteslice(-DIAG_OUTPUT_LIMIT, DIAG_OUTPUT_LIMIT).to_s.scrub('?')}" if text.bytesize > DIAG_OUTPUT_LIMIT
+      verdict = timed_out ? "TIMEOUT after #{elapsed}s (killed)" : "exit #{exit_code.inspect}, #{elapsed}s"
+      "(#{verdict})\n#{text}".chomp
+    end
 
     # {"BEAKER_FACTER_memory.system.total" => "300 MiB"} ->
     # {"memory" => {"system" => {"total" => "300 MiB"}}}

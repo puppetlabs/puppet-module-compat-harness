@@ -99,6 +99,7 @@ flowchart TD
             end
             PACG["Pre-acceptance setup (optional)<br/>same mechanism as the Docker path"]
             ACCVM["Run acceptance<br/>bundle exec rake beaker<br/>(or the target's acceptance_rake_task)"]
+            DG["diag_&lt;host&gt; (only if acceptance failed)<br/>fixed read-only ssh commands per VM,<br/>redacted + capped; never affects classification"]
             TD["teardown_vm<br/>DELETE provision service — best-effort, one per uuid<br/>backed by the service's reaper + 3h VM TTL"]
 
             FOSS["FOSS Fallback<br/>Public puppet-agent — no API key needed<br/>bundle exec rake beaker"]
@@ -150,6 +151,8 @@ flowchart TD
     MH -- "no (single image)" --> PV
     PV --> PVM --> IPC --> VSC --> WFO --> WSF --> PACG --> ACCVM --> CL
     MH -- "yes (multi-host)" --> MPV --> MPR --> MCP --> MSF --> PACG
+    ACCVM -.->|"acceptance failed or timed out"| DG
+    DG -.-> TD
     PV -.->|"always, ensure-wrapped"| TD
     MPV -.->|"every created uuid, even on partial failure or Interrupt"| TD
 
@@ -462,12 +465,16 @@ for the rationale and the Phase 0 measurements behind each step. With no
    `File.realpath`) inside the module, checked before any directory is created,
    and the file is created with `O_EXCL` (plus `O_NOFOLLOW` where available).
    A symlinked `nodesets` directory pointing inside the module still works.
-5. `acceptance`, then **`teardown_vm`** once per created uuid (all attempted,
-   even if one fails).
+5. `acceptance`. If it fails or times out (never on success), **`diag_<host>`**
+   — one stage per prepared VM, run before teardown (see
+   [`multi-host-acceptance-design.md`](multi-host-acceptance-design.md) §5.6;
+   the single-VM path records `diag_vm` the same way). Then **`teardown_vm`**
+   once per created uuid (all attempted, even if one fails).
 
 `configure_peers_*`, `write_multi_host_setfile`, `multi_host_setup` (an
 unexpected exception during setup) and every `<stage>_<host>` form of the
-per-VM harness stages are classified as harness errors.
+per-VM harness stages are classified as harness errors. `diag_<host>` stages
+are not in that list and never change the result, whatever their status.
 
 #### FOSS Fallback
 

@@ -114,6 +114,7 @@ module ModuleTester
 
     def run_acceptance(module_dir, env, result, profile)
       teardown_uuids = []
+      diag_targets = [] # {name:, host:, key_path:} per prepared VM, for failure diagnostics only
       return unless @options[:allow_acceptance]
       return unless File.exist?(File.join(module_dir, 'Rakefile')) && @stage.command_available?('bundle')
 
@@ -137,7 +138,7 @@ module ModuleTester
         # The multi-host path appends each uuid to `teardown_uuids` as soon as
         # its VM exists, so the `ensure` below covers VMs created before an
         # exception (including a non-StandardError such as Interrupt).
-        acceptance_env, teardown_uuid = prepare_gcp_acceptance_env(module_dir, env, result, profile, teardown_uuids)
+        acceptance_env, teardown_uuid = prepare_gcp_acceptance_env(module_dir, env, result, profile, teardown_uuids, diag_targets)
         # Single-VM path yields one uuid (or nil), multi-host the same list.
         teardown_uuids |= Array(teardown_uuid)
       else
@@ -163,7 +164,11 @@ module ModuleTester
       end
 
       result[:stages] << probe_runtime_versions(module_dir, acceptance_env, 'acceptance_runtime_probe')
-      result[:stages] << @stage.run_stage('acceptance', ['bundle', 'exec', 'rake', rake_task.empty? ? 'beaker' : rake_task], module_dir, acceptance_env)
+      acceptance_stage = @stage.run_stage('acceptance', ['bundle', 'exec', 'rake', rake_task.empty? ? 'beaker' : rake_task], module_dir, acceptance_env)
+      result[:stages] << acceptance_stage
+      # Only on failure/timeout, and only here — after run_stage has returned,
+      # i.e. after its child was reaped — but before the teardown below.
+      collect_failure_diagnostics(result, diag_targets) unless acceptance_stage.status == 'passed'
     ensure
       # Best-effort — a failed teardown is not a compatibility concern (see
       # ProvisionService#teardown and docs/vm-based-acceptance-testing.md §9);
@@ -222,8 +227,8 @@ module ModuleTester
     # [acceptance_env_or_nil, uuid_or_nil] — the uuid is returned (for
     # teardown) as soon as a VM exists, even if a later stage in this method
     # fails, so a partially-set-up VM is still torn down.
-    def prepare_gcp_acceptance_env(module_dir, env, result, profile, created_uuids = [])
-      return prepare_gcp_multi_host_env(module_dir, env, result, profile, created_uuids) unless Array(@options[:vm_hosts]).empty?
+    def prepare_gcp_acceptance_env(module_dir, env, result, profile, created_uuids = [], diag_targets = [])
+      return prepare_gcp_multi_host_env(module_dir, env, result, profile, created_uuids, diag_targets) unless Array(@options[:vm_hosts]).empty?
 
       puppet_core_api_key = ENV.fetch('PUPPET_CORE_API_KEY', '').strip
       if puppet_core_api_key.empty?
@@ -264,6 +269,7 @@ module ModuleTester
       result[:stages] << prepare_stage
       return [nil, uuid] if key_path.nil?
 
+      diag_targets << { name: 'vm', host: host, key_path: key_path }
       install_stage = @vm.install_puppet_core_vm(
         host, key_path, platform, profile.fetch('puppet_major'), puppet_core_api_key, module_dir,
         install_puppetserver: @options[:install_puppetserver]
@@ -307,7 +313,7 @@ module ModuleTester
     # a StandardError, or an Interrupt/SignalException that never returns here.
     # Per-host prep reuses the single-VM Vm methods unchanged (through
     # Vm#for_host, which only adds the host name to stage names), sequentially.
-    def prepare_gcp_multi_host_env(module_dir, env, result, profile, uuids = [])
+    def prepare_gcp_multi_host_env(module_dir, env, result, profile, uuids = [], diag_targets = [])
       puppet_core_api_key = ENV.fetch('PUPPET_CORE_API_KEY', '').strip
       if puppet_core_api_key.empty?
         result[:stages] << Result.failed_stage('provision_vm', 'PUPPET_CORE_API_KEY is required for provisioner=gcp (no FOSS fallback for the VM path)')
@@ -378,6 +384,7 @@ module ModuleTester
           end
 
           entries << { name: name, roles: spec['roles'], host: host, key_path: key_path }
+          diag_targets << { name: name, host: host, key_path: key_path }
         end
 
         peer_stages, peers_ok, internal_ips = @vm.configure_peers(entries, module_dir)
@@ -445,6 +452,20 @@ module ModuleTester
       return if real == root || real.start_with?(File.join(root, ''))
 
       raise "#{File.dirname(HARNESS_NODESET)} resolves outside the module directory (#{real}); refusing to write there"
+    end
+
+    # Read-only, best-effort evidence from every prepared VM after a failed
+    # `acceptance` stage (Vm#collect_diagnostics). Each host is isolated: a dead
+    # or hung host costs at most its own budget and a raise is recorded as a
+    # failed `diag_<host>` stage (which the classifier ignores) — nothing here
+    # may stop the next host or run_acceptance's teardown. Interrupt and
+    # SignalException still propagate; the caller's `ensure` tears down regardless.
+    def collect_failure_diagnostics(result, targets)
+      targets.each do |target|
+        result[:stages] << @vm.collect_diagnostics(target.fetch(:name), target.fetch(:host), target.fetch(:key_path))
+      rescue StandardError => e
+        result[:stages] << Result.failed_stage("diag_#{target[:name]}", "Diagnostics for #{target[:name]} raised #{e.class}: #{Redactor.redact_sensitive(e.message)}")
+      end
     end
 
     def record_provisioned_uuid(uuids, host)
