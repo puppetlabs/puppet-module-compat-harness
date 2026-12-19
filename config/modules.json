@@ -1073,7 +1073,7 @@
       "acceptance": {
         "enabled": true,
         "status": "running",
-        "reason": "Multi-host GCP VM acceptance (docs/multi-host-acceptance-design.md): the default suite needs a 3-host nodeset (nfs_server, nfs_server_and_client, nfs_client roles) with real kernel NFS services and reboots, which single-SUT Docker cannot provide. Only the default suite is run; the krb5 and stunnel suites need a KDC / TLS setup and are deferred. The harness generates its own nodeset (harness-multihost.yml) and runs it through SIMP's beaker:suites rake task because that task overrides BEAKER_SETFILE; BEAKER_provision=no makes spec_helper_acceptance.rb skip install_puppet, since Puppet Core is already installed on each VM.",
+        "reason": "Multi-host GCP VM acceptance (docs/multi-host-acceptance-design.md): the default suite needs a 3-host nodeset (nfs_server, nfs_server_and_client, nfs_client roles) with real kernel NFS services and reboots, which single-SUT Docker cannot provide. Only the default suite is run; the krb5 and stunnel suites need a KDC / TLS setup and are deferred. The harness generates its own nodeset (harness-multihost.yml) and runs it through SIMP's beaker:suites rake task because that task overrides BEAKER_SETFILE; BEAKER_provision=no makes spec_helper_acceptance.rb skip install_puppet, since Puppet Core is already installed on each VM. Upstream sets simp_options::trusted_nets to host_networks(hosts[0]); GCP VM interfaces are /32, so that trusts only the first server and SIMP's firewall drops the client's NFS mount (live run 50411587866: mount.nfs connection timed out). pre_acceptance_commands widens it to 10.0.0.0/8 in the three default-suite specs.",
         "targets": [
           {
             "name": "el9-gcp-3host",
@@ -1112,7 +1112,10 @@
             "acceptance_rake_task": "beaker:suites[default,harness-multihost]",
             "beaker_env": {
               "BEAKER_provision": "no"
-            }
+            },
+            "pre_acceptance_commands": [
+              "sed -i 's|host_networks(hosts\\[0\\])|[\"10.0.0.0/8\"]|g' spec/acceptance/suites/default/00_basic_test_spec.rb spec/acceptance/suites/default/10_cross_server_mounts_test_spec.rb spec/acceptance/suites/default/20_idmapd_test_spec.rb"
+            ]
           }
         ]
       }
