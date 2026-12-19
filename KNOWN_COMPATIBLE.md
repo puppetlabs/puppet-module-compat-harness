@@ -44,7 +44,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-filemapper](https://github.com/voxpupuli/puppet-filemapper) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-firewalld](https://github.com/voxpupuli/puppet-firewalld) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-format](https://github.com/voxpupuli/puppet-format) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-gitlab](https://github.com/voxpupuli/puppet-gitlab) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.4, 9.1.5 |
+| [puppet-gitlab](https://github.com/voxpupuli/puppet-gitlab) | ❌ | ✅ 9.1.4, 9.1.5 |
 | [puppet-gitlab_ci_runner](https://github.com/voxpupuli/puppet-gitlab_ci_runner) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-grafana](https://github.com/voxpupuli/puppet-grafana) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-hdm](https://github.com/voxpupuli/puppet-hdm) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
@@ -53,7 +53,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-keepalived](https://github.com/voxpupuli/puppet-keepalived) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-kibana](https://github.com/jst-cyr/puppet-kibana) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-kmod](https://github.com/voxpupuli/puppet-kmod) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-logrotate](https://github.com/voxpupuli/puppet-logrotate) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
+| [puppet-logrotate](https://github.com/voxpupuli/puppet-logrotate) | ❌ | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-nfs](https://github.com/voxpupuli/puppet-nfs) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-nftables](https://github.com/voxpupuli/puppet-nftables) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-nginx](https://github.com/voxpupuli/puppet-nginx) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
@@ -73,8 +73,8 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-snmp](https://github.com/voxpupuli/puppet-snmp) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-squid](https://github.com/voxpupuli/puppet-squid) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-sssd](https://github.com/voxpupuli/puppet-sssd) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ✅ 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ✅ 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
+| [puppet-swap_file](https://github.com/voxpupuli/puppet-swap_file) | ❌ | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
+| [puppet-systemd](https://github.com/voxpupuli/puppet-systemd) | ❌ | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-telegraf](https://github.com/voxpupuli/puppet-telegraf) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-unattended_upgrades](https://github.com/voxpupuli/puppet-unattended_upgrades) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-windows_firewall](https://github.com/voxpupuli/puppet-windows_firewall) | ✅ 8.22.2, 8.22.3, 8.22.4 | ✅ 9.1.3, 9.1.4, 9.1.5 |
