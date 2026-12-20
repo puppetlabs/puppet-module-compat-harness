@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:04:28Z",
+  "generated_at": "2026-12-20T03:08:56Z",
   "modules": {
     "overlookinfra-file_transfer-agent": {
       "acceptance_configured": false,
@@ -2202,13 +2202,13 @@
       "puppet_majors": {
         "8": {
           "acceptance": {
-            "class": "failure",
+            "class": "warning",
             "targets": {
-              "el9-systemd": "failure"
+              "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-20T02:11:55Z"
+            "tested_at": "2026-12-20T03:05:56Z"
           },
-          "coverage_state": "acceptance-failing",
+          "coverage_state": "unit+acceptance",
           "dependency_status": "none",
           "documentation_status": "none",
           "metadata_status": "unsupported_by_metadata",
@@ -2225,7 +2225,8 @@
             "8.21.0": "2026-09-10T02:21:26Z",
             "8.22.0": "2026-10-23T02:21:55Z",
             "8.22.2": "2026-11-19T02:14:33Z",
-            "8.22.3": "2026-11-22T02:14:21Z"
+            "8.22.3": "2026-11-22T02:14:21Z",
+            "8.22.4": "2026-12-20T03:05:56Z"
           }
         },
         "9": {
