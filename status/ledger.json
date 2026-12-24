@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T04:10:41Z",
+  "generated_at": "2026-12-24T03:14:04Z",
   "modules": {
     "overlookinfra-file_transfer-agent": {
       "acceptance_configured": false,
@@ -16,12 +16,12 @@
           "unit": {
             "class": "clean",
             "compatibility_state": "compatible",
-            "last_harness_sha": "2a7e6e1",
-            "last_run_id": "51225638417",
-            "tested_at": "2026-12-23T02:12:47Z"
+            "last_harness_sha": "8426e68",
+            "last_run_id": "51489225504",
+            "tested_at": "2026-12-24T02:12:53Z"
           },
           "validated_versions": {
-            "8.22.4": "2026-12-23T02:12:47Z"
+            "8.22.4": "2026-12-24T02:12:53Z"
           }
         },
         "9": {
@@ -2340,7 +2340,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-23T02:12:46Z"
+            "tested_at": "2026-12-24T02:12:57Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -2350,9 +2350,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "2a7e6e1",
-            "last_run_id": "51225638417",
-            "tested_at": "2026-12-23T02:12:45Z"
+            "last_harness_sha": "8426e68",
+            "last_run_id": "51489225504",
+            "tested_at": "2026-12-24T02:12:54Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:42Z",
@@ -2360,7 +2360,7 @@
             "8.22.0": "2026-10-21T02:21:31Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-23T02:12:46Z"
+            "8.22.4": "2026-12-24T02:12:57Z"
           }
         },
         "9": {
@@ -3367,7 +3367,7 @@
             "targets": {
               "el9-systemd": "warning"
             },
-            "tested_at": "2026-12-23T02:12:44Z"
+            "tested_at": "2026-12-24T02:12:57Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3377,9 +3377,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "2a7e6e1",
-            "last_run_id": "51225638417",
-            "tested_at": "2026-12-23T02:12:45Z"
+            "last_harness_sha": "8426e68",
+            "last_run_id": "51489225504",
+            "tested_at": "2026-12-24T02:12:55Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:41Z",
@@ -3387,7 +3387,7 @@
             "8.22.0": "2026-10-31T02:13:27Z",
             "8.22.2": "2026-11-19T02:14:06Z",
             "8.22.3": "2026-11-22T02:14:03Z",
-            "8.22.4": "2026-12-23T02:12:45Z"
+            "8.22.4": "2026-12-24T02:12:57Z"
           }
         },
         "9": {
@@ -3754,7 +3754,7 @@
             "targets": {
               "ubuntu24-systemd": "warning"
             },
-            "tested_at": "2026-12-23T02:12:42Z"
+            "tested_at": "2026-12-24T02:12:55Z"
           },
           "coverage_state": "unit+acceptance",
           "dependency_status": "none",
@@ -3764,9 +3764,9 @@
           "unit": {
             "class": "warning",
             "compatibility_state": "conditionally_compatible",
-            "last_harness_sha": "2a7e6e1",
-            "last_run_id": "51225638417",
-            "tested_at": "2026-12-23T02:12:46Z"
+            "last_harness_sha": "8426e68",
+            "last_run_id": "51489225504",
+            "tested_at": "2026-12-24T02:12:53Z"
           },
           "validated_versions": {
             "8.20.0": "2026-08-02T18:02:44Z",
@@ -3774,7 +3774,7 @@
             "8.22.0": "2026-10-31T02:13:17Z",
             "8.22.2": "2026-11-19T02:14:05Z",
             "8.22.3": "2026-11-22T02:14:05Z",
-            "8.22.4": "2026-12-23T02:12:46Z"
+            "8.22.4": "2026-12-24T02:12:55Z"
           }
         },
         "9": {
