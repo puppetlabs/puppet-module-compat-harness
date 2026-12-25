@@ -64,7 +64,7 @@ All but the last-listed version are historical: each one reflects the last time 
 | [puppet-patching_as_code](https://github.com/jst-cyr/puppet-patching_as_code) | ✅ 8.22.4 | ✅ 9.1.5 |
 | [puppet-php](https://github.com/voxpupuli/puppet-php) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-posix_acl](https://github.com/voxpupuli/puppet-posix_acl) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
-| [puppet-postfix](https://github.com/voxpupuli/puppet-postfix) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
+| [puppet-postfix](https://github.com/voxpupuli/puppet-postfix) | ❌ | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-prometheus](https://github.com/voxpupuli/puppet-prometheus) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-prometheus_reporter](https://github.com/voxpupuli/puppet-prometheus_reporter) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
 | [puppet-python](https://github.com/voxpupuli/puppet-python) | ✅ 8.20.0, 8.21.0, 8.22.0, 8.22.2, 8.22.3, 8.22.4 | ✅ 9.0.0, 9.1.0, 9.1.3, 9.1.4, 9.1.5 |
